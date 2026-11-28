@@ -1126,8 +1126,12 @@ el("evaluate-heldout").addEventListener("click", async () => {
   const set = ["c", "d"].includes(requested) ? requested : "b";
   const response = await fetch(`./heldout/cases-${set}.json`);
   if (!response.ok) { el("eval-layout-status").textContent = "The held-out set could not be loaded."; return; }
-  const { documents } = await response.json();
+  const { documents, variants = [] } = await response.json();
   const fixtures = documents.map(doc => ({ file: doc.file, label: `${doc.file} · ${doc.note}`, expected: doc.expected }));
+  // ?variants=1 also runs the blurred, low-resolution and skewed copies.
+  if (new URLSearchParams(location.search).get("variants") === "1") {
+    for (const variant of variants) fixtures.push({ file: variant.file, label: `${variant.file} · ${variant.kind} copy of ${variant.of}`, expected: variant.expected });
+  }
   await runLayout(fixtures, async fixture => {
     const image = await fetch(`./heldout/${fixture.file}`);
     if (!image.ok) throw new Error("missing");
