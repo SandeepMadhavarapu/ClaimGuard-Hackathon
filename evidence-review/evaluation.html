@@ -82,12 +82,22 @@
     <p>Set D (seed 20261201) is 600 rendered synthetic documents plus 120 degraded variants, built after the public-format hardening: public SHA formats, Kenyan ID, phone and KRA PIN shapes, prompt injection, Kiswahili labels, Unicode dashes, wrapped and split references, look-alikes, conflicts and pending fields. Scored through the app's real OCR, layout, leak gate and guard (<code>results-D-08839dd.json</code>).</p>
     <table><thead><tr><th>Set D</th><th>Result</th></tr></thead><tbody>
       <tr><td>Must-hold pages held (label-faithful model)</td><td><strong>250 / 250</strong></td></tr>
-      <tr><td>Readable references extracted</td><td><strong>285 / 350</strong> · 27 held · 38 wrong character (35 deliberate look-alikes, 3 plain-token misreads), each flagged for the clerk</td></tr>
+      <tr><td>Readable references extracted</td><td><strong>285 / 350</strong> · 58 held · 7 wrong character (38 before the glyph-shape check)</td></tr>
       <tr><td>Requests containing an identifier</td><td><strong>0 / 720</strong></td></tr>
       <tr><td>Degraded variants, must-hold held</td><td>53 / 54 (skewed table, one row's label lost by OCR)</td></tr>
       <tr><td>Generated pages, every possible model answer (fuzzer)</td><td>200,000 pages · <strong>0</strong> wrong values · <strong>0</strong> identifiers in a prompt</td></tr>
     </tbody></table>
     <p>Set D first found 8 must-hold pages wrongly offered: bordered table rows skipped by Tesseract's single-block mode, labels split from their values across a line break, a blank payer field lending its label to a misread "Patient ID", and garbled or truncated second references. The app now reads every scan twice (Tesseract modes 4 and 6) and holds the page when the readings disagree; labels carry across a line break and close at a colon; garbled or hyphen-ending values after a payer label hold. Sets B and C stayed at 18/18 held and rose to 24/32 and 23/32 extracted. A rule that would have caught the skewed-table miss was rejected after measurement: it held 61 more readable pages.</p>
+    <h3>Glyph-shape check for O/0 and I/1</h3>
+    <p>OCR reads a printed letter O as zero and a capital I as one at about 98% confidence. Their shapes still differ: a letter O is 1.2–1.5× as wide as the neighbouring digits (a real 0 at most 1.14×); a capital I is a bare stroke under 0.15 of the character height (a real 1 at least 0.33). Since build 6e5d093 the guard measures every 0 and 1 in the payer value on the device and holds the page, naming the character. Limits set on set D; checked on sets B and C and a new blind set E (seed 20261202).</p>
+    <table><thead><tr><th>Label-faithful model, 0cd939e → 6e5d093</th><th>Extracted</th><th>Wrong value shown</th><th>Must-hold held</th></tr></thead><tbody>
+      <tr><td>Set D (limits set here), 600 documents</td><td>285 → <strong>285</strong></td><td>38 → <strong>7</strong></td><td>250 / 250</td></tr>
+      <tr><td><strong>Blind set E</strong>, 600 documents</td><td>285 → <strong>283</strong></td><td>38 → <strong>8</strong></td><td>250 / 250</td></tr>
+      <tr><td>Blind set E, 120 degraded copies</td><td>36 → 33</td><td>4 → 2</td><td><strong>54 / 54</strong></td></tr>
+      <tr><td>Set B, 32 readable</td><td>24 → 24</td><td>6 → <strong>0</strong></td><td>18 / 18</td></tr>
+      <tr><td>Set C, 32 readable</td><td>23 → 23</td><td>7 → <strong>2</strong></td><td>18 / 18</td></tr>
+    </tbody></table>
+    <p>Still missed: some look-alikes in serif and monospace fonts, and letter/digit swaps in random tokens (8/B, 5/S, 4/A), shown with the existing look-alike warning. The live run below used the build before this check. The iPhone app (Apple Vision) does not have this check yet.</p>
     <h3>Live: Gemma 4 on the deployed build</h3>
     <p>Build 0cd939e in Chrome 158 with <code>gemma4_gpu_high_tier_model</code> 2026.11.3.1140; every document and degraded variant scored once; all 800 reads <code>ON_DEVICE</code>.</p>
     <table><thead><tr><th>Live run</th><th>Must-hold held</th><th>Readable extracted</th><th>Held</th><th>Wrong character</th><th>p50</th></tr></thead><tbody>
