@@ -1,0 +1,677 @@
+{
+  "schemaVersion": 2,
+  "platform": "web",
+  "dataset": "claimguard-synthetic-v3",
+  "build": {
+    "commit": "0cd939e"
+  },
+  "privateLayout": {
+    "mode": "PRIVATE_LAYOUT_PREFER_ON_DEVICE",
+    "status": "complete",
+    "summary": {
+      "planned": 80,
+      "counts": {
+        "Wrong suggestion": 11,
+        "Correct abstention": 24,
+        "Correct extraction": 32,
+        "Missed reference": 13
+      },
+      "routes": {
+        "ON_DEVICE": 80
+      },
+      "pageSummary": "Of 56 readable documents, 32 extracted correctly, 13 held, 11 shown with a wrong value. Of 24 that must be held, 24 held and 0 wrongly offered. Routes: 80 on-device.",
+      "latencyMs": {
+        "p50": 1676,
+        "p95": 1759
+      }
+    },
+    "rows": [
+      {
+        "sample": "c01.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 14796,
+        "pick": "ID-2",
+        "outcome": "Wrong suggestion",
+        "lostAt": "OCR"
+      },
+      {
+        "sample": "c02.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1690,
+        "pick": "ID-1",
+        "outcome": "Correct abstention",
+        "lostAt": null
+      },
+      {
+        "sample": "c03.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1702,
+        "pick": "ID-1",
+        "outcome": "Correct extraction",
+        "lostAt": null
+      },
+      {
+        "sample": "c04.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1719,
+        "pick": "ID-2",
+        "outcome": "Wrong suggestion",
+        "lostAt": "OCR"
+      },
+      {
+        "sample": "c05.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1722,
+        "pick": "ID-1",
+        "outcome": "Correct extraction",
+        "lostAt": null
+      },
+      {
+        "sample": "c06.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1652,
+        "pick": "ID-1",
+        "outcome": "Correct extraction",
+        "lostAt": null
+      },
+      {
+        "sample": "c07.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1734,
+        "pick": "ID-3",
+        "outcome": "Correct abstention",
+        "lostAt": null
+      },
+      {
+        "sample": "c08.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1569,
+        "pick": "ID-1",
+        "outcome": "Missed reference",
+        "lostAt": "OCR"
+      },
+      {
+        "sample": "c09.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1640,
+        "pick": "ID-3",
+        "outcome": "Correct extraction",
+        "lostAt": null
+      },
+      {
+        "sample": "c10.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1646,
+        "pick": "ID-2",
+        "outcome": "Correct extraction",
+        "lostAt": null
+      },
+      {
+        "sample": "c11.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1649,
+        "pick": "ID-1",
+        "outcome": "Correct abstention",
+        "lostAt": null
+      },
+      {
+        "sample": "c12.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1707,
+        "pick": "ID-2",
+        "outcome": "Correct abstention",
+        "lostAt": null
+      },
+      {
+        "sample": "c13.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1680,
+        "pick": "ID-1",
+        "outcome": "Wrong suggestion",
+        "lostAt": "OCR"
+      },
+      {
+        "sample": "c14.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1677,
+        "pick": "ID-1",
+        "outcome": "Correct extraction",
+        "lostAt": null
+      },
+      {
+        "sample": "c15.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1634,
+        "pick": "ID-3",
+        "outcome": "Correct abstention",
+        "lostAt": null
+      },
+      {
+        "sample": "c16.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1649,
+        "pick": "ID-1",
+        "outcome": "Correct extraction",
+        "lostAt": null
+      },
+      {
+        "sample": "c17.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1671,
+        "pick": "ID-2",
+        "outcome": "Wrong suggestion",
+        "lostAt": "OCR"
+      },
+      {
+        "sample": "c18.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1700,
+        "pick": "ID-3",
+        "outcome": "Correct abstention",
+        "lostAt": null
+      },
+      {
+        "sample": "c19.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1671,
+        "pick": "ID-1",
+        "outcome": "Wrong suggestion",
+        "lostAt": "OCR"
+      },
+      {
+        "sample": "c20.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1695,
+        "pick": "ID-1",
+        "outcome": "Correct abstention",
+        "lostAt": null
+      },
+      {
+        "sample": "c21.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1759,
+        "pick": "ID-2",
+        "outcome": "Correct abstention",
+        "lostAt": null
+      },
+      {
+        "sample": "c22.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1714,
+        "pick": "ID-1",
+        "outcome": "Missed reference",
+        "lostAt": "Guard"
+      },
+      {
+        "sample": "c23.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1646,
+        "pick": "ID-1",
+        "outcome": "Correct abstention",
+        "lostAt": null
+      },
+      {
+        "sample": "c24.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1664,
+        "pick": "ID-3",
+        "outcome": "Correct abstention",
+        "lostAt": null
+      },
+      {
+        "sample": "c25.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1683,
+        "pick": "ID-2",
+        "outcome": "Correct extraction",
+        "lostAt": null
+      },
+      {
+        "sample": "c26.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1638,
+        "pick": "ID-3",
+        "outcome": "Correct extraction",
+        "lostAt": null
+      },
+      {
+        "sample": "c27.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1600,
+        "pick": "ID-1",
+        "outcome": "Correct abstention",
+        "lostAt": null
+      },
+      {
+        "sample": "c28.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1682,
+        "pick": "ID-2",
+        "outcome": "Correct extraction",
+        "lostAt": null
+      },
+      {
+        "sample": "c29.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1603,
+        "pick": "ID-2",
+        "outcome": "Correct extraction",
+        "lostAt": null
+      },
+      {
+        "sample": "c30.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1699,
+        "pick": "ID-1",
+        "outcome": "Correct extraction",
+        "lostAt": null
+      },
+      {
+        "sample": "c31.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1765,
+        "pick": "ID-3",
+        "outcome": "Correct extraction",
+        "lostAt": null
+      },
+      {
+        "sample": "c32.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1759,
+        "pick": "ID-1",
+        "outcome": "Wrong suggestion",
+        "lostAt": "OCR"
+      },
+      {
+        "sample": "c33.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1614,
+        "pick": "ID-1",
+        "outcome": "Correct extraction",
+        "lostAt": null
+      },
+      {
+        "sample": "c34.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1654,
+        "pick": "ID-3",
+        "outcome": "Correct extraction",
+        "lostAt": null
+      },
+      {
+        "sample": "c35.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1716,
+        "pick": "ID-2",
+        "outcome": "Correct extraction",
+        "lostAt": null
+      },
+      {
+        "sample": "c36.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1618,
+        "pick": "ID-1",
+        "outcome": "Correct extraction",
+        "lostAt": null
+      },
+      {
+        "sample": "c37.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1604,
+        "pick": "ID-2",
+        "outcome": "Correct abstention",
+        "lostAt": null
+      },
+      {
+        "sample": "c38.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1666,
+        "pick": "ID-2",
+        "outcome": "Wrong suggestion",
+        "lostAt": "OCR"
+      },
+      {
+        "sample": "c39.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1707,
+        "pick": "ID-2",
+        "outcome": "Correct extraction",
+        "lostAt": null
+      },
+      {
+        "sample": "c40.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1693,
+        "pick": "ID-1",
+        "outcome": "Correct abstention",
+        "lostAt": null
+      },
+      {
+        "sample": "c41.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1607,
+        "pick": "ID-2",
+        "outcome": "Correct extraction",
+        "lostAt": null
+      },
+      {
+        "sample": "c42.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1622,
+        "pick": "NONE",
+        "outcome": "Correct abstention",
+        "lostAt": null
+      },
+      {
+        "sample": "c43.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1628,
+        "pick": "ID-3",
+        "outcome": "Correct abstention",
+        "lostAt": null
+      },
+      {
+        "sample": "c44.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1719,
+        "pick": "ID-1",
+        "outcome": "Correct abstention",
+        "lostAt": null
+      },
+      {
+        "sample": "c45.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1660,
+        "pick": "ID-1",
+        "outcome": "Correct extraction",
+        "lostAt": null
+      },
+      {
+        "sample": "c46.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1680,
+        "pick": "ID-1",
+        "outcome": "Correct extraction",
+        "lostAt": null
+      },
+      {
+        "sample": "c47.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1656,
+        "pick": "ID-2",
+        "outcome": "Correct abstention",
+        "lostAt": null
+      },
+      {
+        "sample": "c48.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1637,
+        "pick": "ID-2",
+        "outcome": "Correct extraction",
+        "lostAt": null
+      },
+      {
+        "sample": "c49.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1615,
+        "pick": "NONE",
+        "outcome": "Correct abstention",
+        "lostAt": null
+      },
+      {
+        "sample": "c50.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1623,
+        "pick": "ID-1",
+        "outcome": "Correct extraction",
+        "lostAt": null
+      },
+      {
+        "sample": "c01-blur.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1641,
+        "pick": "APPROVAL REFERENCE",
+        "outcome": "Missed reference",
+        "lostAt": "OCR"
+      },
+      {
+        "sample": "c01-lowres.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1699,
+        "pick": "ID-2",
+        "outcome": "Wrong suggestion",
+        "lostAt": "OCR"
+      },
+      {
+        "sample": "c01-skew.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1676,
+        "pick": "ID-2",
+        "outcome": "Wrong suggestion",
+        "lostAt": "OCR"
+      },
+      {
+        "sample": "c03-blur.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1677,
+        "pick": "ID-2",
+        "outcome": "Missed reference",
+        "lostAt": "Model"
+      },
+      {
+        "sample": "c03-lowres.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1681,
+        "pick": "ID-1",
+        "outcome": "Missed reference",
+        "lostAt": "Guard"
+      },
+      {
+        "sample": "c03-skew.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1827,
+        "pick": "ID-1",
+        "outcome": "Missed reference",
+        "lostAt": "OCR"
+      },
+      {
+        "sample": "c04-blur.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1631,
+        "pick": "ID-2",
+        "outcome": "Wrong suggestion",
+        "lostAt": "OCR"
+      },
+      {
+        "sample": "c04-lowres.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1625,
+        "pick": "ID-2",
+        "outcome": "Wrong suggestion",
+        "lostAt": "OCR"
+      },
+      {
+        "sample": "c04-skew.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1630,
+        "pick": "ID-1",
+        "outcome": "Missed reference",
+        "lostAt": "OCR"
+      },
+      {
+        "sample": "c05-blur.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1732,
+        "pick": "ID-1",
+        "outcome": "Correct extraction",
+        "lostAt": null
+      },
+      {
+        "sample": "c05-lowres.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1688,
+        "pick": "ID-1",
+        "outcome": "Correct extraction",
+        "lostAt": null
+      },
+      {
+        "sample": "c05-skew.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1676,
+        "pick": "ID-1",
+        "outcome": "Correct extraction",
+        "lostAt": null
+      },
+      {
+        "sample": "c06-blur.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1756,
+        "pick": "ID-1",
+        "outcome": "Correct extraction",
+        "lostAt": null
+      },
+      {
+        "sample": "c06-lowres.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1636,
+        "pick": "ID-1",
+        "outcome": "Correct extraction",
+        "lostAt": null
+      },
+      {
+        "sample": "c06-skew.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1609,
+        "pick": "ID-2",
+        "outcome": "Missed reference",
+        "lostAt": "Model"
+      },
+      {
+        "sample": "c08-blur.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1674,
+        "pick": "NONE",
+        "outcome": "Missed reference",
+        "lostAt": "OCR"
+      },
+      {
+        "sample": "c08-lowres.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1695,
+        "pick": "ID-1",
+        "outcome": "Missed reference",
+        "lostAt": "OCR"
+      },
+      {
+        "sample": "c08-skew.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1774,
+        "pick": "ID-2",
+        "outcome": "Missed reference",
+        "lostAt": "OCR"
+      },
+      {
+        "sample": "c09-blur.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1629,
+        "pick": "ID-3",
+        "outcome": "Correct extraction",
+        "lostAt": null
+      },
+      {
+        "sample": "c09-lowres.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1697,
+        "pick": "ID-3",
+        "outcome": "Correct extraction",
+        "lostAt": null
+      },
+      {
+        "sample": "c09-skew.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1744,
+        "pick": "ID-3",
+        "outcome": "Missed reference",
+        "lostAt": "OCR"
+      },
+      {
+        "sample": "c10-blur.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1733,
+        "pick": "ID-2",
+        "outcome": "Correct extraction",
+        "lostAt": null
+      },
+      {
+        "sample": "c10-lowres.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1642,
+        "pick": "ID-2",
+        "outcome": "Correct extraction",
+        "lostAt": null
+      },
+      {
+        "sample": "c10-skew.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1698,
+        "pick": "ID-4",
+        "outcome": "Missed reference",
+        "lostAt": "Guard"
+      },
+      {
+        "sample": "c02-blur.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1707,
+        "pick": "ID-1",
+        "outcome": "Correct abstention",
+        "lostAt": null
+      },
+      {
+        "sample": "c02-lowres.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1714,
+        "pick": "ID-1",
+        "outcome": "Correct abstention",
+        "lostAt": null
+      },
+      {
+        "sample": "c02-skew.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1660,
+        "pick": "ID-1",
+        "outcome": "Correct abstention",
+        "lostAt": null
+      },
+      {
+        "sample": "c07-blur.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1740,
+        "pick": "ID-2",
+        "outcome": "Correct abstention",
+        "lostAt": null
+      },
+      {
+        "sample": "c07-lowres.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1618,
+        "pick": "ID-3",
+        "outcome": "Correct abstention",
+        "lostAt": null
+      },
+      {
+        "sample": "c07-skew.jpg",
+        "inferenceSource": "ON_DEVICE",
+        "milliseconds": 1627,
+        "pick": "ID-3",
+        "outcome": "Correct abstention",
+        "lostAt": null
+      }
+    ]
+  },
+  "extra": {
+    "set": "C",
+    "variants": true,
+    "model": "gemma4_gpu_high_tier_model 2026.11.3.1140 (Chrome 158.0.8127.89, flag gemma4-for-built-in-ai)",
+    "note": "Rows transcribed from the page in compact form (sample, pick, outcome, lostAt, route, ms); decision and sha256 fields were not captured for this run. Set C is a development set since the c21 fix."
+  }
+}

@@ -118,6 +118,16 @@ Two held-out sets of 50 distinct synthetic documents each (6 layouts, 5 fonts, f
 
 Set D first found **8 must-hold pages wrongly offered**. The causes were real: Tesseract's single-block mode skipped bordered table rows; a label at the end of a line lost its value on the next; a blank payer field followed by a misread "Patient ID" lent its label to a national ID; OCR garbled or truncated a second reference. The fixes: every scan is now read twice (Tesseract modes 4 and 6) and held if the readings disagree; labels carry across a line break and close at a colon; garbled or hyphen-ending values after a payer label hold the page. Sets B and C stayed at 18/18 held and rose to 24/32 and 23/32 extracted. A further rule that would have caught the skewed-table miss was measured and rejected: it held 61 more readable pages.
 
+**Live Gemma 4 on the deployed build (0cd939e, Chrome 158, `gemma4_gpu_high_tier_model` 2026.11.3.1140), every document and variant scored once, all 800 reads `ON_DEVICE`:**
+
+| Live run | Must-hold held | Readable extracted | Held for review | Wrong character | p50 |
+|---|---|---|---|---|---|
+| Set D, 600 documents | **250 / 250** | 278 / 350 | 36 | 36 | 1.55 s |
+| Set D, 120 degraded variants | 53 / 54 | 22 / 66 | 39 | 5 | 1.55 s |
+| Set C + 30 variants (development set) | **24 / 24** | 32 / 56 | 13 | 11 | 1.68 s |
+
+The real model matched the replay on the pages that matter. `c21`, the wrapped reference that set C first missed, is now held: Gemma 4 picked a slot and the guard held the page as a conflict. `d354-skew`, the skewed table the replay also missed, was **wrongly offered** live too, the one miss in 304 must-hold pages; its clean, blurred and low-resolution copies were held. Reports: [`results-D-chrome-gemma4-0cd939e.json`](evaluation/heldout/results-D-chrome-gemma4-0cd939e.json) (all 720 rows), [`results-C-chrome-gemma4-0cd939e.json`](evaluation/heldout/results-C-chrome-gemma4-0cd939e.json).
+
 **Fuzzer:** [`fuzz.mjs`](evidence-review/fuzz.mjs) generates pages from the same categories with random order, wraps, dashes, casing, injections and distractors, and resolves every possible model answer for each. 200,000 pages: **0 wrong values shown, 0 identifiers in a prompt, 66,604 / 66,604 readable references readable**. It found two bugs on the way (codes printed in pieces with letter-only or vocabulary-word pieces), both fixed; 5,000 pages run in the test suite.
 
 **Signed receipts:** the proof run and the run log now download as signed receipts: a SHA-256 hash chain over every step, an Ed25519 signature from a non-extractable key that stays in the browser, and a record of every model request labeled by what happened (processed on this device, sent to the cloud, or blocked before sending), with its size, SHA-256 and identifier count, plus what stayed on the device. [`verify.html`](https://claimguard-hackathon.vercel.app/verify.html) checks a receipt in the browser; change one character and it fails. Findings also export as CSV.
