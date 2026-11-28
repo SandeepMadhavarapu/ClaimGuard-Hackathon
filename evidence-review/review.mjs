@@ -648,6 +648,7 @@ const layoutMessages = {
   conflict: ["More than one payer reference is labeled on this page. Resolve the conflict manually.", "Conflict blocked"],
   disagreement: ["The model's slot and the OCR rule disagree. Review the scan before manual entry.", "Disagreement blocked"],
   uncorroborated: ["OCR is not confident in that value. Review the scan before manual entry.", "Uncorroborated proposal blocked"],
+  lookalike: ["A character OCR read as a digit is shaped like a letter (O or I) on the scan. Check the original before manual entry.", "Look-alike held"],
 };
 
 // The private layout read, shared by the button and the judge proof run. Returns what happened.
@@ -685,7 +686,11 @@ async function readPrivateLayout() {
     localStatus.textContent = "Asking Gemini for the slot · on-device first, cloud fallback.";
     const response = await inference.readLayout(prompt, layout.slots.map(slot => slot.id));
     const decision = resolveLayoutSlot(response.text, layout, evidence);
-    const [message, outcome] = layoutMessages[decision.status];
+    let [message, outcome] = layoutMessages[decision.status];
+    if (decision.status === "lookalike") {
+      const which = decision.lookalikes.map(item => `character ${item.position} reads as ${item.read} but is shaped like the letter ${item.looksLike}`).join("; ");
+      message = `Held: ${which}. Check the original before manual entry.`;
+    }
     const route = response.source === "ON_DEVICE" ? "Chrome built-in model on this device" : "Cloud fallback · values stayed on this device";
     localStatus.textContent = `${sourceAndTime(response)} · ${route} · Picked ${decision.pick ?? "nothing usable"} · ${message}`;
     recordTrace("Read private layout", response.source, outcome, response.duration);
@@ -737,7 +742,7 @@ el("proof-run").addEventListener("click", async () => {
   fillClaim(DEMO_CLAIM);
   proofReceipt = { kind: "claimguard-proof-run", build, startedAt: new Date().toISOString(), scope: "Synthetic documents only. No reference values or document text below; values shown are synthetic demo references.", steps: [] };
   const guardWords = { review: "passed, shown for your confirmation", conflict: "held, two payer references", empty: "held, no payer reference",
-    unsupported: "blocked, not labeled as a payer reference", disagreement: "held, OCR disagrees", uncorroborated: "held, OCR not confident" };
+    unsupported: "blocked, not labeled as a payer reference", disagreement: "held, OCR disagrees", uncorroborated: "held, OCR not confident", lookalike: "held, a 0 or 1 is shaped like a letter" };
   const describe = read => read.error ? `Not completed: ${read.error}. Try again in a few seconds.`
     : `${routeNames[read.route] ?? read.route} · ${read.ms ?? "?"} ms · request ${read.requestBytes} bytes, ${read.identifiersInRequest} identifiers, SHA-256 ${read.requestSha256.slice(0, 12)}… · the model picked ${read.modelPick} · guard ${guardWords[read.guard] ?? read.guard}`;
   try {
@@ -1120,10 +1125,9 @@ async function runLayout(fixtures, readSample, label) {
 }
 
 el("evaluate-heldout").addEventListener("click", async () => {
-  // ?heldout=c runs the blind set C generated after the slot-enum change; set B is the default.
-  // ?heldout=c or d selects the later synthetic sets; set B is the default.
+  // ?heldout=c, d or e selects the later synthetic sets; set B is the default.
   const requested = new URLSearchParams(location.search).get("heldout");
-  const set = ["c", "d"].includes(requested) ? requested : "b";
+  const set = ["c", "d", "e"].includes(requested) ? requested : "b";
   const response = await fetch(`./heldout/cases-${set}.json`);
   if (!response.ok) { el("eval-layout-status").textContent = "The held-out set could not be loaded."; return; }
   const { documents, variants = [] } = await response.json();
