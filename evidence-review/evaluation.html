@@ -88,6 +88,14 @@
       <tr><td>Generated pages, every possible model answer (fuzzer)</td><td>200,000 pages · <strong>0</strong> wrong values · <strong>0</strong> identifiers in a prompt</td></tr>
     </tbody></table>
     <p>Set D first found 8 must-hold pages wrongly offered: bordered table rows skipped by Tesseract's single-block mode, labels split from their values across a line break, a blank payer field lending its label to a misread "Patient ID", and garbled or truncated second references. The app now reads every scan twice (Tesseract modes 4 and 6) and holds the page when the readings disagree; labels carry across a line break and close at a colon; garbled or hyphen-ending values after a payer label hold. Sets B and C stayed at 18/18 held and rose to 24/32 and 23/32 extracted. A rule that would have caught the skewed-table miss was rejected after measurement: it held 61 more readable pages.</p>
+    <h3>Live: Gemma 4 on the deployed build</h3>
+    <p>Build 0cd939e in Chrome 158 with <code>gemma4_gpu_high_tier_model</code> 2026.11.3.1140; every document and degraded variant scored once; all 800 reads <code>ON_DEVICE</code>.</p>
+    <table><thead><tr><th>Live run</th><th>Must-hold held</th><th>Readable extracted</th><th>Held</th><th>Wrong character</th><th>p50</th></tr></thead><tbody>
+      <tr><td>Set D, 600 documents</td><td><strong>250 / 250</strong></td><td>278 / 350</td><td>36</td><td>36</td><td>1.55 s</td></tr>
+      <tr><td>Set D, 120 degraded variants</td><td>53 / 54</td><td>22 / 66</td><td>39</td><td>5</td><td>1.55 s</td></tr>
+      <tr><td>Set C + 30 variants (development set)</td><td><strong>24 / 24</strong></td><td>32 / 56</td><td>13</td><td>11</td><td>1.68 s</td></tr>
+    </tbody></table>
+    <p><code>c21</code> (the wrapped reference set C first missed) is now held: Gemma 4 picked a slot and the guard held the page as a conflict. <code>d354-skew</code>, the skewed table the replay also missed, was wrongly offered live as well, the one miss in 304 must-hold pages; its clean, blurred and low-resolution copies were held. Reports: <code>evaluation/heldout/results-D-chrome-gemma4-0cd939e.json</code> (all 720 rows) and <code>results-C-chrome-gemma4-0cd939e.json</code>.</p>
 
     <h2>Replay the real-model run, document by document</h2>
     <p class="fine">Every row of the recorded set B run (real Gemini, deployed build <code>28b575a</code>). Click a document to open the exact scan that was read.</p>
