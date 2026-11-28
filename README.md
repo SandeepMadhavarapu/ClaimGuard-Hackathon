@@ -112,7 +112,7 @@ Two held-out sets of 50 distinct synthetic documents each (6 layouts, 5 fonts, f
 | Set D, 600 documents | Result |
 |---|---|
 | Must-hold pages held (label-faithful model) | **250 / 250** |
-| Readable references extracted | **285 / 350** (27 held for review; 38 shown with a wrong character: 35 deliberate O/0, I/1 look-alikes and 3 plain-token misreads, each flagged with a look-alike warning for the clerk) |
+| Readable references extracted | **285 / 350** (58 held for review; 7 shown with a wrong character, down from 38 before the glyph-shape check below) |
 | Requests that contained an identifier | **0 of 720** |
 | Degraded variants: must-hold held | 53 / 54 (the miss: a skewed table where OCR lost one row's label entirely) |
 
@@ -127,6 +127,18 @@ Set D first found **8 must-hold pages wrongly offered**. The causes were real: T
 | Set C + 30 variants (development set) | **24 / 24** | 32 / 56 | 13 | 11 | 1.68 s |
 
 The real model matched the replay on the pages that matter. `c21`, the wrapped reference that set C first missed, is now held: Gemma 4 picked a slot and the guard held the page as a conflict. `d354-skew`, the skewed table the replay also missed, was **wrongly offered** live too, the one miss in 304 must-hold pages; its clean, blurred and low-resolution copies were held. Reports: [`results-D-chrome-gemma4-0cd939e.json`](evaluation/heldout/results-D-chrome-gemma4-0cd939e.json) (all 720 rows), [`results-C-chrome-gemma4-0cd939e.json`](evaluation/heldout/results-C-chrome-gemma4-0cd939e.json).
+
+**Glyph-shape check for O/0 and I/1 (6e5d093).** OCR reads a printed letter O as zero and a capital I as one, with about 98% confidence, so neither a second OCR pass nor a zoomed re-read catches it. The printed shapes still differ: a letter O is 1.2-1.5x as wide as the digits beside it (a real 0 at most 1.14x), and a capital I is a bare stroke under 0.15 of the character height wide (a real 1 at least 0.33). The guard now measures the ink of every 0 and 1 in the payer value on the device and holds the page, naming the character ("character 9 reads as 0 but is shaped like the letter O"). The limits were set on set D, then checked on sets it was not tuned on, including a new blind set E (seed 20261202, same generator, 600 documents + 120 variants):
+
+| Label-faithful model, 0cd939e → 6e5d093 | Extracted | Wrong value shown | Must-hold held |
+|---|---|---|---|
+| Set D (limits set here), 600 documents | 285 → **285** | 38 → **7** | 250 / 250 |
+| **Blind set E**, 600 documents | 285 → **283** | 38 → **8** | 250 / 250 |
+| Blind set E, 120 degraded copies | 36 → 33 | 4 → 2 | **54 / 54** |
+| Set B, 32 readable | 24 → **24** | 6 → **0** | 18 / 18 |
+| Set C, 32 readable | 23 → **23** | 7 → **2** | 18 / 18 |
+
+On blind set E it removed 30 of 38 wrong values and held 2 correct ones. What it still misses: some look-alikes in serif and monospace fonts, and letter/digit swaps in random tokens (8/B, 5/S, 4/A), which the clerk sees with the existing look-alike warning. The live Gemma 4 run above used the build before this check; a live re-run on 6e5d093 is next. Reports: `evaluation/heldout/results-{B,C,D,E}-6e5d093.json`. The iPhone app reads with Apple Vision and does not have this check yet.
 
 **Fuzzer:** [`fuzz.mjs`](evidence-review/fuzz.mjs) generates pages from the same categories with random order, wraps, dashes, casing, injections and distractors, and resolves every possible model answer for each. 200,000 pages: **0 wrong values shown, 0 identifiers in a prompt, 66,604 / 66,604 readable references readable**. It found two bugs on the way (codes printed in pieces with letter-only or vocabulary-word pieces), both fixed; 5,000 pages run in the test suite.
 
