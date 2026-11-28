@@ -150,7 +150,7 @@ export function guidancePolicy(text, { code, claimVerdict }) {
 export function nextStepCode(status) {
   return {
     empty: "NO_REFERENCE", conflict: "CONFLICT", unsupported: "NEEDS_REVIEW",
-    uncorroborated: "NEEDS_REVIEW", disagreement: "NEEDS_REVIEW", recorded: "RECORDED",
+    uncorroborated: "NEEDS_REVIEW", disagreement: "NEEDS_REVIEW", lookalike: "NEEDS_REVIEW", recorded: "RECORDED",
   }[status] ?? null;
 }
 

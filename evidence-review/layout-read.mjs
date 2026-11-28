@@ -77,6 +77,7 @@ export function joinWrappedIdentifiers(lines) {
       ...head,
       text: `${String(head.text).trim()}${String(tail.text).trim()}`,
       confidence: Math.min(head.confidence ?? 0, tail.confidence ?? 0),
+      symbols: head.symbols && tail.symbols ? [...head.symbols, ...tail.symbols] : undefined,
       bbox: boxes.length === 2 ? { x0: Math.min(boxes[0].x0, boxes[1].x0), y0: Math.min(boxes[0].y0, boxes[1].y0),
         x1: Math.max(boxes[0].x1, boxes[1].x1), y1: Math.max(boxes[0].y1, boxes[1].y1) } : head.bbox,
     };
@@ -262,6 +263,10 @@ export function resolveLayoutSlot(output, layoutResult, ocrEvidence = { referenc
   if (words.some(word => !Number.isFinite(word.confidence) || word.confidence < 55)) {
     return { status: "uncorroborated", candidate: null, pick };
   }
+  // OCR reads a printed letter O as zero and a capital I as one with full confidence. The shapes still
+  // differ on the page: measure each 0 and 1 the OCR read, and hold when one is shaped like a letter.
+  const lookalikes = ocrEvidence.pixels ? glyphLookalikes(words, ocrEvidence.pixels) : [];
+  if (lookalikes.length) return { status: "lookalike", candidate: null, pick, lookalikes };
   const box = words[0]?.bbox && {
     x0: Math.min(...words.map(word => word.bbox.x0)), y0: Math.min(...words.map(word => word.bbox.y0)),
     x1: Math.max(...words.map(word => word.bbox.x1)), y1: Math.max(...words.map(word => word.bbox.y1)),
@@ -272,6 +277,67 @@ export function resolveLayoutSlot(output, layoutResult, ocrEvidence = { referenc
     candidate: { reference: slot.value, quote: layoutResult.layout.split("\n").find(line => line.includes(`[${slot.id}]`)) ?? "" },
     box: ocrEvidence.candidate?.box ?? box,
   };
+}
+
+// Ink extent of one glyph box in a grayscale page ({ width, height, gray }).
+function inkExtent(pixels, box) {
+  const x0 = Math.max(0, Math.floor(box.x0)), y0 = Math.max(0, Math.floor(box.y0));
+  const x1 = Math.min(pixels.width - 1, Math.ceil(box.x1)), y1 = Math.min(pixels.height - 1, Math.ceil(box.y1));
+  if (x1 <= x0 || y1 <= y0) return null;
+  let min = 255, max = 0;
+  for (let y = y0; y <= y1; y += 1) for (let x = x0; x <= x1; x += 1) {
+    const value = pixels.gray[y * pixels.width + x];
+    if (value < min) min = value;
+    if (value > max) max = value;
+  }
+  if (max - min < 40) return null;
+  const cut = (min + max) / 2;
+  let left = Infinity, right = -1, top = Infinity, bottom = -1;
+  for (let y = y0; y <= y1; y += 1) for (let x = x0; x <= x1; x += 1) {
+    if (pixels.gray[y * pixels.width + x] >= cut) continue;
+    if (x < left) left = x;
+    if (x > right) right = x;
+    if (y < top) top = y;
+    if (y > bottom) bottom = y;
+  }
+  return right < 0 ? null : { width: right - left + 1, height: bottom - top + 1 };
+}
+
+const median = values => [...values].sort((a, b) => a - b)[Math.floor(values.length / 2)];
+// Thresholds measured on set D's 600 synthetic documents (6 fonts): a real 0 is at most 1.14x as wide
+// (for its height) as the other digits, a letter O 1.2-1.5x; a real 1 is at least 0.33 of the
+// character height wide, a capital I at most 0.15.
+export const GLYPH_LIMITS = Object.freeze({ zeroWidth: 1.17, oneWidth: 0.22 });
+
+// Characters the OCR read as 0 or 1 whose printed shape is a letter O or I. Returns
+// [{ position, read, looksLike }], position counted from 1 in the value.
+export function glyphLookalikes(words, pixels, limits = GLYPH_LIMITS) {
+  const glyphs = [];
+  for (const word of words) {
+    const symbols = word.symbols ?? [];
+    const text = String(word.text ?? "").trim();
+    if (!symbols.length || symbols.map(symbol => symbol.text).join("") !== text) return [];
+    for (const symbol of symbols) glyphs.push({ char: symbol.text, extent: symbol.bbox ? inkExtent(pixels, symbol.bbox) : null });
+  }
+  const measured = glyphs.filter(glyph => glyph.extent && /^[A-Za-z0-9]$/.test(glyph.char));
+  if (measured.length < 4) return [];
+  const height = median(measured.map(glyph => glyph.extent.height));
+  const digits = measured.filter(glyph => /[2-9]/.test(glyph.char)).map(glyph => glyph.extent.width / glyph.extent.height);
+  const digitShape = digits.length >= 2 ? median(digits) : null;
+  const found = [];
+  let position = 0;
+  for (const glyph of glyphs) {
+    if (/^[A-Za-z0-9-]$/.test(glyph.char)) position += 1;
+    if (!glyph.extent) continue;
+    const { width, height: own } = glyph.extent;
+    if (glyph.char === "0" && digitShape && own >= height * 0.8 && width / own / digitShape > limits.zeroWidth) {
+      found.push({ position, read: "0", looksLike: "O" });
+    }
+    if (glyph.char === "1" && own >= height * 0.8 && width / height < limits.oneWidth) {
+      found.push({ position, read: "1", looksLike: "I" });
+    }
+  }
+  return found;
 }
 
 // Adversarial sweep: pretend the model picked each slot in turn and count wrong values the guard

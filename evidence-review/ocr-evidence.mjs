@@ -95,10 +95,28 @@ export async function locateOnScan(image, reference) {
   return locateReference(await readScanLines(image), reference);
 }
 
+// The scan as grayscale pixels, so the guard can measure the shape of a character OCR read.
+async function grayPixels(image) {
+  try {
+    const bitmap = await createImageBitmap(image);
+    const canvas = new OffscreenCanvas(bitmap.width, bitmap.height);
+    const context = canvas.getContext("2d");
+    context.drawImage(bitmap, 0, 0);
+    const { data, width, height } = context.getImageData(0, 0, bitmap.width, bitmap.height);
+    const gray = new Uint8Array(width * height);
+    for (let index = 0; index < gray.length; index += 1) {
+      gray[index] = (data[index * 4] * 299 + data[index * 4 + 1] * 587 + data[index * 4 + 2] * 114) / 1000;
+    }
+    return { width, height, gray };
+  } catch {
+    return null;
+  }
+}
+
 // Lines plus the OCR rule's own reading, for the private layout read.
 export async function readScanLayoutEvidence(image) {
   const lines = await readScanLines(image, "4");
   const alternate = await readScanLines(image, "6");
-  return { lines, alternate, candidate: readOcrCandidate(lines),
+  return { lines, alternate, candidate: readOcrCandidate(lines), pixels: await grayPixels(image),
     references: Math.max(countOcrReferences(lines), countOcrReferences(alternate)) };
 }
