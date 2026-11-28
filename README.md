@@ -120,7 +120,7 @@ Set D first found **8 must-hold pages wrongly offered**. The causes were real: T
 
 **Fuzzer:** [`fuzz.mjs`](evidence-review/fuzz.mjs) generates pages from the same categories with random order, wraps, dashes, casing, injections and distractors, and resolves every possible model answer for each. 200,000 pages: **0 wrong values shown, 0 identifiers in a prompt, 66,604 / 66,604 readable references readable**. It found two bugs on the way (codes printed in pieces with letter-only or vocabulary-word pieces), both fixed; 5,000 pages run in the test suite.
 
-**Signed receipts:** the proof run and the run log now download as signed receipts: a SHA-256 hash chain over every step, an Ed25519 signature from a non-extractable key that stays in the browser, and an egress manifest of every request that left the device (bytes, SHA-256, identifiers: 0) and what stayed. [`verify.html`](https://claimguard-hackathon.vercel.app/verify.html) checks a receipt in the browser; change one character and it fails. Findings also export as CSV.
+**Signed receipts:** the proof run and the run log now download as signed receipts: a SHA-256 hash chain over every step, an Ed25519 signature from a non-extractable key that stays in the browser, and a record of every model request labeled by what happened (processed on this device, sent to the cloud, or blocked before sending), with its size, SHA-256 and identifier count, plus what stayed on the device. [`verify.html`](https://claimguard-hackathon.vercel.app/verify.html) checks a receipt in the browser; change one character and it fails. Findings also export as CSV.
 
 ## Measured results (Web)
 

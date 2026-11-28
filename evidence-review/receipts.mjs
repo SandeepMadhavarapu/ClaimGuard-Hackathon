@@ -101,25 +101,38 @@ export async function verifyReceipt(receipt) {
     const key = await crypto.subtle.importKey("jwk", body.signer.publicKeyJwk, algorithm.import, false, ["verify"]);
     const valid = await crypto.subtle.verify(algorithm.sign, key, unb64(signature), encoder.encode(canonicalJson(body)));
     add("Signature is valid for this exact content", valid);
-    const egress = body.egress ?? [];
-    const leaks = egress.filter(entry => entry.identifiers !== 0);
-    add("Egress manifest: 0 identifiers in every outbound request", egress.length === 0 || leaks.length === 0,
-      `${egress.length} outbound request${egress.length === 1 ? "" : "s"}`);
+    const requests = body.modelRequests ?? body.egress ?? [];
+    const left = requests.filter(entry => (entry.outcome ?? "sent to the cloud") === "sent to the cloud");
+    const consistent = requests.every(entry => !entry.outcome || entry.outcome === requestOutcome({ route: entry.route, blocked: entry.outcome === "blocked before sending" }));
+    add("Every request's outcome matches its reported route", consistent);
+    add("0 identifiers in every request that reached a model; any request with one was blocked",
+      requests.every(entry => entry.identifiers === 0 || entry.outcome === "blocked before sending"),
+      `${requests.length} model request${requests.length === 1 ? "" : "s"} · ${left.length} left the device`);
   } catch (error) {
     add("Receipt could be parsed", false, String(error?.message ?? error));
   }
   return { ok: checks.every(check => check.ok), checks };
 }
 
-// What left the device and what stayed, for a list of private-layout steps.
+// What happened to each model request: processed on this device, sent to the cloud, or blocked
+// before sending. Only requests the SDK reports as IN_CLOUD left the device.
+export function requestOutcome(step) {
+  if (step.blocked) return "blocked before sending";
+  if (step.route === "IN_CLOUD") return "sent to the cloud";
+  if (step.route === "ON_DEVICE") return "processed on this device";
+  return "not completed (no route reported)";
+}
+
 export function egressManifest(steps) {
-  const egress = steps.filter(step => step.requestSha256).map(step => ({
-    step: step.step, route: step.route ?? null, bytes: step.requestBytes ?? null,
+  const modelRequests = steps.filter(step => step.requestSha256).map(step => ({
+    step: step.step, outcome: requestOutcome(step), route: step.route ?? null, bytes: step.requestBytes ?? null,
     sha256: step.requestSha256, identifiers: step.identifiersInRequest ?? null,
     contains: "Form words from a fixed public vocabulary and slot names ([ID-n]). No identifier values, names or free text.",
   }));
   return {
-    egress,
+    modelRequests,
+    // Requests that actually left the device.
+    egress: modelRequests.filter(request => request.outcome === "sent to the cloud"),
     stayedOnDevice: ["The scan image", "All OCR text", "Every identifier value (only slot names are sent)",
       "The reference shown to the clerk and the clerk's confirmation", "The claim fields and the claim pre-check"],
   };
