@@ -29,7 +29,7 @@ async () => {
     const layout = L.buildLayout(ev.lines);
     const prompt = L.layoutPrompt(layout.layout);
     const gate = L.leakGate(prompt, layout);
-    const questionGate = (L.labelQuestions ? L.labelQuestions(layout, ev) : []).every(q => L.leakGate(L.labelQuestion(q), layout).ok);
+    const questionGate = (L.labelQuestions ? L.labelQuestions(layout, ev) : []).every(q => (L.LABEL_QUESTION_KINDS ?? ['what']).every(k => L.leakGate(L.labelQuestion(q, k), layout).ok));
     const ocrShown = ev.references > 1 ? null : ev.candidate?.reference ?? null;
     const right = layout.slots.find(s => s.value === item.expected);
     // Label check answers: a perfect model says A only for the expected value's label; the approval-word

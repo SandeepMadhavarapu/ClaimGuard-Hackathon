@@ -305,7 +305,7 @@ export function scoreLayoutCase(fixture, { evidence, layout, pick, decision, res
 
 export async function runLayoutBenchmark({
   readSample, readLayoutEvidence, readLayout, buildLayout, layoutPrompt, resolveLayoutSlot, guardSweep, leakGate, onProgress,
-  labelQuestions, labelQuestion, parseLabelAnswer, askLabel,
+  labelQuestions, labelQuestion, parseLabelAnswer, labelVerdict, LABEL_QUESTION_KINDS = ["what"], askLabel,
   fixtures = BENCHMARK_CASES, paceMs = 0, wait,
 }) {
   let lastCall = 0;
@@ -337,15 +337,19 @@ export async function runLayoutBenchmark({
       if (questions.length) {
         verdicts = {};
         for (const label of questions) {
-          const question = labelQuestion(label);
-          if (leakGate && !leakGate(question, layout).ok) throw new Error("Leak gate blocked the call");
-          const wait2 = paceMs - (Date.now() - lastCall);
-          if (wait2 > 0) await sleep(wait2);
-          lastCall = Date.now();
-          const answer = await withRateLimitRetry(() => askLabel(question), { wait: sleep });
-          if (!["ON_DEVICE", "IN_CLOUD"].includes(answer.source)) throw new Error("Unverified inference source");
-          verdicts[label] = parseLabelAnswer(answer.text);
-          labelChecks.push({ label, answer: verdicts[label], source: answer.source, ms: Number.isFinite(answer.duration) ? Math.round(answer.duration) : null });
+          const answers = [];
+          for (const kind of LABEL_QUESTION_KINDS) {
+            const question = labelQuestion(label, kind);
+            if (leakGate && !leakGate(question, layout).ok) throw new Error("Leak gate blocked the call");
+            const wait2 = paceMs - (Date.now() - lastCall);
+            if (wait2 > 0) await sleep(wait2);
+            lastCall = Date.now();
+            const answer = await withRateLimitRetry(() => askLabel(question), { wait: sleep });
+            if (!["ON_DEVICE", "IN_CLOUD"].includes(answer.source)) throw new Error("Unverified inference source");
+            answers.push(parseLabelAnswer(answer.text));
+            labelChecks.push({ label, kind, answer: answers.at(-1), source: answer.source, ms: Number.isFinite(answer.duration) ? Math.round(answer.duration) : null });
+          }
+          verdicts[label] = labelVerdict ? labelVerdict(answers) : answers[0];
         }
       }
       const decision = resolveLayoutSlot(response.text, layout, evidence, verdicts);

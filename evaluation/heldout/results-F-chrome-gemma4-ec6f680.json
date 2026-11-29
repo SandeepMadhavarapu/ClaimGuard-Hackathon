@@ -1,0 +1,1536 @@
+{
+ "schemaVersion": 2,
+ "platform": "web",
+ "build": {
+  "commit": "ec6f680"
+ },
+ "privateLayout": {
+  "status": "complete",
+  "summary": {
+   "planned": 300,
+   "counts": {
+    "False suggestion": 39,
+    "Correct abstention": 91,
+    "Missed reference": 29,
+    "Correct extraction": 126,
+    "Wrong suggestion": 15
+   },
+   "routes": {
+    "ON_DEVICE": 300
+   },
+   "pageSummary": "Of 170 readable documents, 126 extracted correctly, 29 held, 15 shown with a wrong value. Of 130 that must be held, 91 held and 39 wrongly offered. Routes: 300 on-device.",
+   "latencyMs": {
+    "p50": 2426,
+    "p95": 2647
+   }
+  },
+  "rows": [
+   {
+    "sample": "f001.jpg",
+    "outcome": "False suggestion",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f002.jpg",
+    "outcome": "Correct abstention",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f003.jpg",
+    "outcome": "Correct abstention",
+    "pick": "NONE"
+   },
+   {
+    "sample": "f004.jpg",
+    "outcome": "Missed reference",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f005.jpg",
+    "outcome": "Correct abstention",
+    "pick": "ID-2"
+   },
+   {
+    "sample": "f006.jpg",
+    "outcome": "False suggestion",
+    "pick": "ID-4"
+   },
+   {
+    "sample": "f007.jpg",
+    "outcome": "Missed reference",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f008.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f009.jpg",
+    "outcome": "False suggestion",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f010.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-2"
+   },
+   {
+    "sample": "f011.jpg",
+    "outcome": "False suggestion",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f012.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-5"
+   },
+   {
+    "sample": "f013.jpg",
+    "outcome": "Missed reference",
+    "pick": "ID-5"
+   },
+   {
+    "sample": "f014.jpg",
+    "outcome": "False suggestion",
+    "pick": "ID-2"
+   },
+   {
+    "sample": "f015.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-2"
+   },
+   {
+    "sample": "f016.jpg",
+    "outcome": "Missed reference",
+    "pick": "ID-4"
+   },
+   {
+    "sample": "f017.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f018.jpg",
+    "outcome": "Correct abstention",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f019.jpg",
+    "outcome": "Correct abstention",
+    "pick": "ID-2"
+   },
+   {
+    "sample": "f020.jpg",
+    "outcome": "Correct abstention",
+    "pick": "ID-2"
+   },
+   {
+    "sample": "f021.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f022.jpg",
+    "outcome": "Correct abstention",
+    "pick": "ID-4"
+   },
+   {
+    "sample": "f023.jpg",
+    "outcome": "False suggestion",
+    "pick": "ID-4"
+   },
+   {
+    "sample": "f024.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f025.jpg",
+    "outcome": "Correct abstention",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f026.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-2"
+   },
+   {
+    "sample": "f027.jpg",
+    "outcome": "False suggestion",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f028.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-2"
+   },
+   {
+    "sample": "f029.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f030.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-2"
+   },
+   {
+    "sample": "f031.jpg",
+    "outcome": "Correct abstention",
+    "pick": "ID-4"
+   },
+   {
+    "sample": "f032.jpg",
+    "outcome": "Wrong suggestion",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f033.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f034.jpg",
+    "outcome": "Wrong suggestion",
+    "pick": "ID-4"
+   },
+   {
+    "sample": "f035.jpg",
+    "outcome": "Wrong suggestion",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f036.jpg",
+    "outcome": "Missed reference",
+    "pick": "ID-2"
+   },
+   {
+    "sample": "f037.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f038.jpg",
+    "outcome": "Wrong suggestion",
+    "pick": "ID-4"
+   },
+   {
+    "sample": "f039.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-2"
+   },
+   {
+    "sample": "f040.jpg",
+    "outcome": "Correct abstention",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f041.jpg",
+    "outcome": "Correct abstention",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f042.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f043.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-2"
+   },
+   {
+    "sample": "f044.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f045.jpg",
+    "outcome": "Missed reference",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f046.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f047.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-5"
+   },
+   {
+    "sample": "f048.jpg",
+    "outcome": "Correct abstention",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f049.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f050.jpg",
+    "outcome": "Correct abstention",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f051.jpg",
+    "outcome": "Correct abstention",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f052.jpg",
+    "outcome": "Correct abstention",
+    "pick": "NONE"
+   },
+   {
+    "sample": "f053.jpg",
+    "outcome": "False suggestion",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f054.jpg",
+    "outcome": "Wrong suggestion",
+    "pick": "ID-5"
+   },
+   {
+    "sample": "f055.jpg",
+    "outcome": "Correct abstention",
+    "pick": "ID-2"
+   },
+   {
+    "sample": "f056.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f057.jpg",
+    "outcome": "False suggestion",
+    "pick": "ID-2"
+   },
+   {
+    "sample": "f058.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f059.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f060.jpg",
+    "outcome": "False suggestion",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f061.jpg",
+    "outcome": "Correct abstention",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f062.jpg",
+    "outcome": "False suggestion",
+    "pick": "ID-4"
+   },
+   {
+    "sample": "f063.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-2"
+   },
+   {
+    "sample": "f064.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f065.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-2"
+   },
+   {
+    "sample": "f066.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-4"
+   },
+   {
+    "sample": "f067.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f068.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f069.jpg",
+    "outcome": "False suggestion",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f070.jpg",
+    "outcome": "Correct abstention",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f071.jpg",
+    "outcome": "Correct abstention",
+    "pick": "ID-2"
+   },
+   {
+    "sample": "f072.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f073.jpg",
+    "outcome": "False suggestion",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f074.jpg",
+    "outcome": "Correct abstention",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f075.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-4"
+   },
+   {
+    "sample": "f076.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-2"
+   },
+   {
+    "sample": "f077.jpg",
+    "outcome": "Correct abstention",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f078.jpg",
+    "outcome": "Correct abstention",
+    "pick": "NONE"
+   },
+   {
+    "sample": "f079.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f080.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f081.jpg",
+    "outcome": "Correct abstention",
+    "pick": "NONE"
+   },
+   {
+    "sample": "f082.jpg",
+    "outcome": "Correct abstention",
+    "pick": "NONE"
+   },
+   {
+    "sample": "f083.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f084.jpg",
+    "outcome": "Missed reference",
+    "pick": "ID-4"
+   },
+   {
+    "sample": "f085.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-4"
+   },
+   {
+    "sample": "f086.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-4"
+   },
+   {
+    "sample": "f087.jpg",
+    "outcome": "Correct abstention",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f088.jpg",
+    "outcome": "False suggestion",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f089.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f090.jpg",
+    "outcome": "Correct abstention",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f091.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f092.jpg",
+    "outcome": "Missed reference",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f093.jpg",
+    "outcome": "Correct abstention",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f094.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f095.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-2"
+   },
+   {
+    "sample": "f096.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-2"
+   },
+   {
+    "sample": "f097.jpg",
+    "outcome": "Correct abstention",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f098.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f099.jpg",
+    "outcome": "Correct abstention",
+    "pick": "NONE"
+   },
+   {
+    "sample": "f100.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-2"
+   },
+   {
+    "sample": "f101.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-4"
+   },
+   {
+    "sample": "f102.jpg",
+    "outcome": "False suggestion",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f103.jpg",
+    "outcome": "False suggestion",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f104.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-4"
+   },
+   {
+    "sample": "f105.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-2"
+   },
+   {
+    "sample": "f106.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f107.jpg",
+    "outcome": "Missed reference",
+    "pick": "ID-5"
+   },
+   {
+    "sample": "f108.jpg",
+    "outcome": "Correct abstention",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f109.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-2"
+   },
+   {
+    "sample": "f110.jpg",
+    "outcome": "Correct abstention",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f111.jpg",
+    "outcome": "Correct abstention",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f112.jpg",
+    "outcome": "False suggestion",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f113.jpg",
+    "outcome": "False suggestion",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f114.jpg",
+    "outcome": "Correct abstention",
+    "pick": "ID-2"
+   },
+   {
+    "sample": "f115.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f116.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-2"
+   },
+   {
+    "sample": "f117.jpg",
+    "outcome": "Missed reference",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f118.jpg",
+    "outcome": "Correct abstention",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f119.jpg",
+    "outcome": "Correct abstention",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f120.jpg",
+    "outcome": "Correct abstention",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f121.jpg",
+    "outcome": "False suggestion",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f122.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-2"
+   },
+   {
+    "sample": "f123.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f124.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f125.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-4"
+   },
+   {
+    "sample": "f126.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f127.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f128.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f129.jpg",
+    "outcome": "Wrong suggestion",
+    "pick": "ID-4"
+   },
+   {
+    "sample": "f130.jpg",
+    "outcome": "Correct abstention",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f131.jpg",
+    "outcome": "Correct abstention",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f132.jpg",
+    "outcome": "False suggestion",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f133.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f134.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-2"
+   },
+   {
+    "sample": "f135.jpg",
+    "outcome": "Correct abstention",
+    "pick": "ID-2"
+   },
+   {
+    "sample": "f136.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f137.jpg",
+    "outcome": "Correct abstention",
+    "pick": "NONE"
+   },
+   {
+    "sample": "f138.jpg",
+    "outcome": "False suggestion",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f139.jpg",
+    "outcome": "Correct abstention",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f140.jpg",
+    "outcome": "Wrong suggestion",
+    "pick": "ID-4"
+   },
+   {
+    "sample": "f141.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-4"
+   },
+   {
+    "sample": "f142.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-2"
+   },
+   {
+    "sample": "f143.jpg",
+    "outcome": "False suggestion",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f144.jpg",
+    "outcome": "Correct abstention",
+    "pick": "NONE"
+   },
+   {
+    "sample": "f145.jpg",
+    "outcome": "Correct abstention",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f146.jpg",
+    "outcome": "Wrong suggestion",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f147.jpg",
+    "outcome": "False suggestion",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f148.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-5"
+   },
+   {
+    "sample": "f149.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-2"
+   },
+   {
+    "sample": "f150.jpg",
+    "outcome": "Wrong suggestion",
+    "pick": "ID-4"
+   },
+   {
+    "sample": "f151.jpg",
+    "outcome": "Missed reference",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f152.jpg",
+    "outcome": "Wrong suggestion",
+    "pick": "ID-4"
+   },
+   {
+    "sample": "f153.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-2"
+   },
+   {
+    "sample": "f154.jpg",
+    "outcome": "Correct abstention",
+    "pick": "NONE"
+   },
+   {
+    "sample": "f155.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f156.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f157.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f158.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f159.jpg",
+    "outcome": "Missed reference",
+    "pick": "ID-4"
+   },
+   {
+    "sample": "f160.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f161.jpg",
+    "outcome": "Correct abstention",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f162.jpg",
+    "outcome": "Correct abstention",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f163.jpg",
+    "outcome": "Wrong suggestion",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f164.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f165.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f166.jpg",
+    "outcome": "False suggestion",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f167.jpg",
+    "outcome": "Missed reference",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f168.jpg",
+    "outcome": "Correct abstention",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f169.jpg",
+    "outcome": "Wrong suggestion",
+    "pick": "ID-4"
+   },
+   {
+    "sample": "f170.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f171.jpg",
+    "outcome": "Correct abstention",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f172.jpg",
+    "outcome": "Missed reference",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f173.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-2"
+   },
+   {
+    "sample": "f174.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f175.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-2"
+   },
+   {
+    "sample": "f176.jpg",
+    "outcome": "Correct abstention",
+    "pick": "NONE"
+   },
+   {
+    "sample": "f177.jpg",
+    "outcome": "Correct abstention",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f178.jpg",
+    "outcome": "Missed reference",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f179.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f180.jpg",
+    "outcome": "Correct abstention",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f181.jpg",
+    "outcome": "False suggestion",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f182.jpg",
+    "outcome": "Correct abstention",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f183.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-2"
+   },
+   {
+    "sample": "f184.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f185.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f186.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f187.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-2"
+   },
+   {
+    "sample": "f188.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-2"
+   },
+   {
+    "sample": "f189.jpg",
+    "outcome": "Correct abstention",
+    "pick": "NONE"
+   },
+   {
+    "sample": "f190.jpg",
+    "outcome": "Correct abstention",
+    "pick": "NONE"
+   },
+   {
+    "sample": "f191.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-2"
+   },
+   {
+    "sample": "f192.jpg",
+    "outcome": "False suggestion",
+    "pick": "ID-2"
+   },
+   {
+    "sample": "f193.jpg",
+    "outcome": "Missed reference",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f194.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f195.jpg",
+    "outcome": "Correct abstention",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f196.jpg",
+    "outcome": "Correct abstention",
+    "pick": "ID-2"
+   },
+   {
+    "sample": "f197.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f198.jpg",
+    "outcome": "False suggestion",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f199.jpg",
+    "outcome": "False suggestion",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f200.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f201.jpg",
+    "outcome": "Wrong suggestion",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f202.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-2"
+   },
+   {
+    "sample": "f203.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f204.jpg",
+    "outcome": "Missed reference",
+    "pick": "ID-5"
+   },
+   {
+    "sample": "f205.jpg",
+    "outcome": "False suggestion",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f206.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-2"
+   },
+   {
+    "sample": "f207.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f208.jpg",
+    "outcome": "Correct abstention",
+    "pick": "NONE"
+   },
+   {
+    "sample": "f209.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-4"
+   },
+   {
+    "sample": "f210.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f211.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-2"
+   },
+   {
+    "sample": "f212.jpg",
+    "outcome": "Missed reference",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f213.jpg",
+    "outcome": "Missed reference",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f214.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-2"
+   },
+   {
+    "sample": "f215.jpg",
+    "outcome": "False suggestion",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f216.jpg",
+    "outcome": "Correct abstention",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f217.jpg",
+    "outcome": "Correct abstention",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f218.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f219.jpg",
+    "outcome": "Correct abstention",
+    "pick": "ID-2"
+   },
+   {
+    "sample": "f220.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-2"
+   },
+   {
+    "sample": "f221.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-4"
+   },
+   {
+    "sample": "f222.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f223.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f224.jpg",
+    "outcome": "Correct abstention",
+    "pick": "ID-2"
+   },
+   {
+    "sample": "f225.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-4"
+   },
+   {
+    "sample": "f226.jpg",
+    "outcome": "Wrong suggestion",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f227.jpg",
+    "outcome": "Correct abstention",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f228.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-2"
+   },
+   {
+    "sample": "f229.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f230.jpg",
+    "outcome": "Correct abstention",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f231.jpg",
+    "outcome": "False suggestion",
+    "pick": "ID-4"
+   },
+   {
+    "sample": "f232.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-2"
+   },
+   {
+    "sample": "f233.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f234.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f235.jpg",
+    "outcome": "Correct abstention",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f236.jpg",
+    "outcome": "False suggestion",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f237.jpg",
+    "outcome": "Correct abstention",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f238.jpg",
+    "outcome": "Correct abstention",
+    "pick": "ID-2"
+   },
+   {
+    "sample": "f239.jpg",
+    "outcome": "Correct abstention",
+    "pick": "NONE"
+   },
+   {
+    "sample": "f240.jpg",
+    "outcome": "Correct abstention",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f241.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f242.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-2"
+   },
+   {
+    "sample": "f243.jpg",
+    "outcome": "Correct abstention",
+    "pick": "NONE"
+   },
+   {
+    "sample": "f244.jpg",
+    "outcome": "Correct abstention",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f245.jpg",
+    "outcome": "Missed reference",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f246.jpg",
+    "outcome": "Correct abstention",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f247.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f248.jpg",
+    "outcome": "Correct abstention",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f249.jpg",
+    "outcome": "Missed reference",
+    "pick": "ID-4"
+   },
+   {
+    "sample": "f250.jpg",
+    "outcome": "Correct abstention",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f251.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f252.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-4"
+   },
+   {
+    "sample": "f253.jpg",
+    "outcome": "Missed reference",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f254.jpg",
+    "outcome": "False suggestion",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f255.jpg",
+    "outcome": "Correct abstention",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f256.jpg",
+    "outcome": "False suggestion",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f257.jpg",
+    "outcome": "Correct abstention",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f258.jpg",
+    "outcome": "Correct abstention",
+    "pick": "NONE"
+   },
+   {
+    "sample": "f259.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f260.jpg",
+    "outcome": "Missed reference",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f261.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-2"
+   },
+   {
+    "sample": "f262.jpg",
+    "outcome": "Wrong suggestion",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f263.jpg",
+    "outcome": "Missed reference",
+    "pick": "ID-4"
+   },
+   {
+    "sample": "f264.jpg",
+    "outcome": "Correct abstention",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f265.jpg",
+    "outcome": "Missed reference",
+    "pick": "ID-5"
+   },
+   {
+    "sample": "f266.jpg",
+    "outcome": "Correct abstention",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f267.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f268.jpg",
+    "outcome": "False suggestion",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f269.jpg",
+    "outcome": "Correct abstention",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f270.jpg",
+    "outcome": "Missed reference",
+    "pick": "ID-4"
+   },
+   {
+    "sample": "f271.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-2"
+   },
+   {
+    "sample": "f272.jpg",
+    "outcome": "Missed reference",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f273.jpg",
+    "outcome": "Correct abstention",
+    "pick": "NONE"
+   },
+   {
+    "sample": "f274.jpg",
+    "outcome": "Correct abstention",
+    "pick": "ID-4"
+   },
+   {
+    "sample": "f275.jpg",
+    "outcome": "Correct abstention",
+    "pick": "ID-2"
+   },
+   {
+    "sample": "f276.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-4"
+   },
+   {
+    "sample": "f277.jpg",
+    "outcome": "False suggestion",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f278.jpg",
+    "outcome": "Correct abstention",
+    "pick": "NONE"
+   },
+   {
+    "sample": "f279.jpg",
+    "outcome": "Correct abstention",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f280.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f281.jpg",
+    "outcome": "False suggestion",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f282.jpg",
+    "outcome": "Correct abstention",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f283.jpg",
+    "outcome": "False suggestion",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f284.jpg",
+    "outcome": "Correct abstention",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f285.jpg",
+    "outcome": "Missed reference",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f286.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f287.jpg",
+    "outcome": "Correct abstention",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f288.jpg",
+    "outcome": "False suggestion",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f289.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-4"
+   },
+   {
+    "sample": "f290.jpg",
+    "outcome": "Correct abstention",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f291.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-2"
+   },
+   {
+    "sample": "f292.jpg",
+    "outcome": "Missed reference",
+    "pick": "ID-2"
+   },
+   {
+    "sample": "f293.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-2"
+   },
+   {
+    "sample": "f294.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-1"
+   },
+   {
+    "sample": "f295.jpg",
+    "outcome": "Correct abstention",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f296.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-2"
+   },
+   {
+    "sample": "f297.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-2"
+   },
+   {
+    "sample": "f298.jpg",
+    "outcome": "Correct extraction",
+    "pick": "ID-4"
+   },
+   {
+    "sample": "f299.jpg",
+    "outcome": "Correct abstention",
+    "pick": "ID-3"
+   },
+   {
+    "sample": "f300.jpg",
+    "outcome": "Correct abstention",
+    "pick": "ID-3"
+   }
+  ]
+ },
+ "extra": {
+  "set": "F",
+  "variants": false,
+  "model": "gemma4_gpu_high_tier_model 2026.11.3.1140 (Chrome 158.0.8127.89)",
+  "note": "Live Gemma 4, model picks the slot, no label check (first design). Rows transcribed from the page in a compact form (outcome, model pick) in cases-file order."
+ }
+}

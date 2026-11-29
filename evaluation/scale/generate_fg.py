@@ -6,8 +6,10 @@ rule finds nothing; only reading what a label means can find the reference, and 
 apart from a consent form, an SMS confirmation or a lab order that use similar words.
 
   F (seed 20261203) is the development set: its wordings were used while building the guard path and prompt.
-  G (seed 20261204) is blind: different approval wordings and different look-alike labels, generated once,
-    after the guard and prompt were frozen, and never used to change them.
+  G (seed 20261204) was blind for its first run; two guard rules and a second label question were added
+    after seeing it, so it is a development set now.
+  H (seed 20261205) is blind: new approval wordings and new look-alike labels, generated after the
+    two-question label check was committed, run once.
 
 Every name, clinic and identifier is invented.
 
@@ -19,9 +21,9 @@ from PIL import Image, ImageFilter
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "heldout"))
 
 SET = sys.argv[1].lower()
-assert SET in ("f", "g")
+assert SET in ("f", "g", "h")
 OUT = pathlib.Path(__file__).resolve().parents[2] / "evidence-review" / "heldout"
-SEED = {"f": 20261203, "g": 20261204}[SET]
+SEED = {"f": 20261203, "g": 20261204, "h": 20261205}[SET]
 rng = random.Random(SEED)
 
 APPROVE = {
@@ -29,12 +31,16 @@ APPROVE = {
           "Nambari ya kibali:", "Cover confirmation number:", "Insurer consent ref:", "SHA clearance code:"],
     "g": ["LOU number:", "Payer sanction code:", "Kibali cha mlipaji:", "Ruhusa ya bima nambari:", "Approved under payer ref:",
           "Scheme endorsement no.:", "Treatment cleared, insurer ref:", "Uthibitisho wa bima nambari:", "Payment guarantee no.:"],
+    "h": ["Scheme cleared ref:", "Payer guarantee number:", "Insurer undertaking ref:", "Cover granted, payer code:",
+          "Ruhusa ya mlipaji nambari:", "Kibali cha bima:", "Insurer endorsed ref:", "SHA go-ahead number:"],
 }[SET]
 # Labels with an approval word that are not the payer's approval.
 LOOKALIKE_LABELS = {
     "f": [("Consent form no.:", "CF"), ("Clearance desk ref:", "CD"), ("Confirmation SMS code:", "SM"), ("Guarantee letter page ref:", "GL")],
     "g": [("Kibali cha kuingia nambari:", "KK"), ("Lab order confirmation:", "LO"), ("Bed booking confirmation no.:", "BB"),
           ("Prescription endorsement code:", "RX"), ("Ward clearance slip:", "WC")],
+    "h": [("Discharge clearance no.:", "DC"), ("Lab consent ref:", "LC"), ("Ward confirmation code:", "WF"),
+          ("Order confirmation no.:", "OC"), ("Ruhusa ya kuingia nambari:", "RK")],
 }[SET]
 KNOWN = ["Preauthorization reference:", "Pre-auth ref:", "Payer authorization no.:", "Approval reference:", "PA number:", "Nambari ya idhini:"]
 CLINICS = ["Ridgeview Demo Hospital", "Lakeshore Sample Clinic", "Acacia Training Medical Centre", "Northgate Synthetic Hospital",
@@ -114,7 +120,7 @@ async def render():
         await b.close()
 
 def variants():
-    if SET != "g": return []
+    if SET == "f": return []
     out = []
     for c in rng.sample(cases, 20):
         src = Image.open(OUT / c["file"]).convert("RGB"); w, h = src.size

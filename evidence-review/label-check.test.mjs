@@ -61,3 +61,15 @@ test("a single 'original' or 'revised' approval label holds the page: its partne
   assert.deepEqual(labelQuestions(layout, ocr), []);
   assert.equal(resolveLayoutSlot('{"slot":"ID-1"}', layout, ocr, { "original insurer clearance no": "A" }).status, "conflict");
 });
+
+test("both questions must say A, and neither question holds an identifier", async () => {
+  const { labelVerdict, LABEL_QUESTION_KINDS } = await import("./layout-read.mjs");
+  assert.deepEqual([...LABEL_QUESTION_KINDS], ["what", "issuer"]);
+  assert.equal(labelVerdict(["A", "A"]), "A");
+  assert.equal(labelVerdict(["A", "B"]), "B");
+  assert.equal(labelVerdict(["A", null]), "B");
+  assert.equal(labelVerdict([]), "B");
+  const layout = page([["Insurer", "clearance", "no.:", "DEMO-PA-240817"]]);
+  for (const kind of LABEL_QUESTION_KINDS) assert.equal(leakGate(labelQuestion("insurer clearance no", kind), layout).ok, true);
+  assert.match(labelQuestion("insurer clearance no", "issuer"), /Who issued that number/);
+});

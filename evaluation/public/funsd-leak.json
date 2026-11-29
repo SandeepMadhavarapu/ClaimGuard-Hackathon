@@ -1,0 +1,2815 @@
+{
+ "dataset": "FUNSD (Jaume et al., 2019): 199 real scanned forms, guillaumejaume.github.io/FUNSD",
+ "pages": 199,
+ "totals": {
+  "words": 26615,
+  "digitTokens": 1860,
+  "slots": 1052,
+  "promptBytes": 166990,
+  "capitalisedWords": 4102,
+  "capitalisedKept": 286
+ },
+ "numberBearingValuesInAPrompt": 0,
+ "pagesWithAnApprovalOrAuthorizationLabel": 23,
+ "rows": [
+  {
+   "file": "funsd-test-82092117.png",
+   "words": 196,
+   "digitTokens": 11,
+   "slots": 6,
+   "leakedDigitTokens": [],
+   "promptBytes": 1000,
+   "capitalisedWords": 22,
+   "capitalisedKept": 0,
+   "keptSample": [],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-test-82200067_0069.png",
+   "words": 91,
+   "digitTokens": 6,
+   "slots": 3,
+   "leakedDigitTokens": [],
+   "promptBytes": 742,
+   "capitalisedWords": 9,
+   "capitalisedKept": 0,
+   "keptSample": [],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-test-82250337_0338.png",
+   "words": 197,
+   "digitTokens": 4,
+   "slots": 2,
+   "leakedDigitTokens": [],
+   "promptBytes": 931,
+   "capitalisedWords": 17,
+   "capitalisedKept": 3,
+   "keptSample": [
+    "All",
+    "This",
+    "The"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-test-82251504.png",
+   "words": 80,
+   "digitTokens": 12,
+   "slots": 9,
+   "leakedDigitTokens": [],
+   "promptBytes": 804,
+   "capitalisedWords": 15,
+   "capitalisedKept": 0,
+   "keptSample": [],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-test-82252956_2958.png",
+   "words": 89,
+   "digitTokens": 3,
+   "slots": 1,
+   "leakedDigitTokens": [],
+   "promptBytes": 726,
+   "capitalisedWords": 7,
+   "capitalisedKept": 0,
+   "keptSample": [],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-test-82253058_3059.png",
+   "words": 171,
+   "digitTokens": 11,
+   "slots": 6,
+   "leakedDigitTokens": [],
+   "promptBytes": 891,
+   "capitalisedWords": 17,
+   "capitalisedKept": 1,
+   "keptSample": [
+    "Per"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-test-82253245_3247.png",
+   "words": 232,
+   "digitTokens": 9,
+   "slots": 8,
+   "leakedDigitTokens": [],
+   "promptBytes": 960,
+   "capitalisedWords": 29,
+   "capitalisedKept": 1,
+   "keptSample": [
+    "This"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-test-82253362_3364.png",
+   "words": 153,
+   "digitTokens": 2,
+   "slots": 2,
+   "leakedDigitTokens": [],
+   "promptBytes": 739,
+   "capitalisedWords": 10,
+   "capitalisedKept": 0,
+   "keptSample": [],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-test-82254765.png",
+   "words": 94,
+   "digitTokens": 9,
+   "slots": 6,
+   "leakedDigitTokens": [],
+   "promptBytes": 856,
+   "capitalisedWords": 4,
+   "capitalisedKept": 0,
+   "keptSample": [],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-test-82491256.png",
+   "words": 73,
+   "digitTokens": 7,
+   "slots": 4,
+   "leakedDigitTokens": [],
+   "promptBytes": 744,
+   "capitalisedWords": 17,
+   "capitalisedKept": 0,
+   "keptSample": [],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-test-82504862.png",
+   "words": 61,
+   "digitTokens": 6,
+   "slots": 5,
+   "leakedDigitTokens": [],
+   "promptBytes": 758,
+   "capitalisedWords": 16,
+   "capitalisedKept": 0,
+   "keptSample": [],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-test-82562350.png",
+   "words": 182,
+   "digitTokens": 9,
+   "slots": 6,
+   "leakedDigitTokens": [],
+   "promptBytes": 889,
+   "capitalisedWords": 35,
+   "capitalisedKept": 1,
+   "keptSample": [
+    "Attached"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-test-82573104.png",
+   "words": 101,
+   "digitTokens": 15,
+   "slots": 12,
+   "leakedDigitTokens": [],
+   "promptBytes": 883,
+   "capitalisedWords": 10,
+   "capitalisedKept": 1,
+   "keptSample": [
+    "Numbers"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-test-82837252.png",
+   "words": 79,
+   "digitTokens": 1,
+   "slots": 0,
+   "leakedDigitTokens": [],
+   "promptBytes": 703,
+   "capitalisedWords": 14,
+   "capitalisedKept": 0,
+   "keptSample": [],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-test-83443897.png",
+   "words": 169,
+   "digitTokens": 16,
+   "slots": 9,
+   "leakedDigitTokens": [],
+   "promptBytes": 982,
+   "capitalisedWords": 19,
+   "capitalisedKept": 1,
+   "keptSample": [
+    "Cover"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-test-83553333_3334.png",
+   "words": 132,
+   "digitTokens": 16,
+   "slots": 15,
+   "leakedDigitTokens": [],
+   "promptBytes": 863,
+   "capitalisedWords": 44,
+   "capitalisedKept": 2,
+   "keptSample": [
+    "Number",
+    "Reference"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-test-83573282.png",
+   "words": 247,
+   "digitTokens": 23,
+   "slots": 21,
+   "leakedDigitTokens": [],
+   "promptBytes": 1011,
+   "capitalisedWords": 52,
+   "capitalisedKept": 0,
+   "keptSample": [],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-test-83594639.png",
+   "words": 69,
+   "digitTokens": 7,
+   "slots": 4,
+   "leakedDigitTokens": [],
+   "promptBytes": 739,
+   "capitalisedWords": 19,
+   "capitalisedKept": 0,
+   "keptSample": [],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-test-83624198.png",
+   "words": 164,
+   "digitTokens": 10,
+   "slots": 4,
+   "leakedDigitTokens": [],
+   "promptBytes": 947,
+   "capitalisedWords": 19,
+   "capitalisedKept": 3,
+   "keptSample": [
+    "Cover",
+    "This",
+    "Sheet"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-test-83635935.png",
+   "words": 140,
+   "digitTokens": 11,
+   "slots": 10,
+   "leakedDigitTokens": [],
+   "promptBytes": 863,
+   "capitalisedWords": 12,
+   "capitalisedKept": 0,
+   "keptSample": [],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-test-83641919_1921.png",
+   "words": 169,
+   "digitTokens": 5,
+   "slots": 2,
+   "leakedDigitTokens": [],
+   "promptBytes": 727,
+   "capitalisedWords": 31,
+   "capitalisedKept": 0,
+   "keptSample": [],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-test-83772145.png",
+   "words": 214,
+   "digitTokens": 11,
+   "slots": 9,
+   "leakedDigitTokens": [],
+   "promptBytes": 945,
+   "capitalisedWords": 23,
+   "capitalisedKept": 1,
+   "keptSample": [
+    "Per"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-test-83823750.png",
+   "words": 127,
+   "digitTokens": 10,
+   "slots": 8,
+   "leakedDigitTokens": [],
+   "promptBytes": 852,
+   "capitalisedWords": 23,
+   "capitalisedKept": 2,
+   "keptSample": [
+    "Number",
+    "Reference"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-test-83996357.png",
+   "words": 86,
+   "digitTokens": 7,
+   "slots": 5,
+   "leakedDigitTokens": [],
+   "promptBytes": 763,
+   "capitalisedWords": 2,
+   "capitalisedKept": 0,
+   "keptSample": [],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-test-85201976.png",
+   "words": 79,
+   "digitTokens": 1,
+   "slots": 0,
+   "leakedDigitTokens": [],
+   "promptBytes": 733,
+   "capitalisedWords": 1,
+   "capitalisedKept": 0,
+   "keptSample": [],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-test-85240939.png",
+   "words": 133,
+   "digitTokens": 8,
+   "slots": 4,
+   "leakedDigitTokens": [],
+   "promptBytes": 865,
+   "capitalisedWords": 7,
+   "capitalisedKept": 2,
+   "keptSample": [
+    "Note",
+    "The"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-test-85540866.png",
+   "words": 22,
+   "digitTokens": 0,
+   "slots": 0,
+   "leakedDigitTokens": [],
+   "promptBytes": 705,
+   "capitalisedWords": 5,
+   "capitalisedKept": 0,
+   "keptSample": [],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-test-85629964.png",
+   "words": 72,
+   "digitTokens": 1,
+   "slots": 1,
+   "leakedDigitTokens": [],
+   "promptBytes": 726,
+   "capitalisedWords": 0,
+   "capitalisedKept": 0,
+   "keptSample": [],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-test-86075409_5410.png",
+   "words": 91,
+   "digitTokens": 6,
+   "slots": 4,
+   "leakedDigitTokens": [],
+   "promptBytes": 733,
+   "capitalisedWords": 25,
+   "capitalisedKept": 1,
+   "keptSample": [
+    "Date"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-test-86079776_9777.png",
+   "words": 200,
+   "digitTokens": 6,
+   "slots": 1,
+   "leakedDigitTokens": [],
+   "promptBytes": 800,
+   "capitalisedWords": 29,
+   "capitalisedKept": 0,
+   "keptSample": [],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-test-86220490.png",
+   "words": 54,
+   "digitTokens": 5,
+   "slots": 4,
+   "leakedDigitTokens": [],
+   "promptBytes": 770,
+   "capitalisedWords": 16,
+   "capitalisedKept": 1,
+   "keptSample": [
+    "Approval"
+   ],
+   "authLabel": true
+  },
+  {
+   "file": "funsd-test-86230203_0206.png",
+   "words": 134,
+   "digitTokens": 7,
+   "slots": 4,
+   "leakedDigitTokens": [],
+   "promptBytes": 756,
+   "capitalisedWords": 13,
+   "capitalisedKept": 0,
+   "keptSample": [],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-test-86236474_6476.png",
+   "words": 114,
+   "digitTokens": 3,
+   "slots": 1,
+   "leakedDigitTokens": [],
+   "promptBytes": 833,
+   "capitalisedWords": 10,
+   "capitalisedKept": 3,
+   "keptSample": [
+    "All",
+    "Has",
+    "The"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-test-86244113.png",
+   "words": 76,
+   "digitTokens": 3,
+   "slots": 1,
+   "leakedDigitTokens": [],
+   "promptBytes": 785,
+   "capitalisedWords": 0,
+   "capitalisedKept": 0,
+   "keptSample": [],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-test-86263525.png",
+   "words": 79,
+   "digitTokens": 5,
+   "slots": 1,
+   "leakedDigitTokens": [],
+   "promptBytes": 786,
+   "capitalisedWords": 5,
+   "capitalisedKept": 0,
+   "keptSample": [],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-test-86328049_8050.png",
+   "words": 115,
+   "digitTokens": 24,
+   "slots": 19,
+   "leakedDigitTokens": [],
+   "promptBytes": 853,
+   "capitalisedWords": 43,
+   "capitalisedKept": 0,
+   "keptSample": [],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-test-87086073.png",
+   "words": 42,
+   "digitTokens": 3,
+   "slots": 2,
+   "leakedDigitTokens": [],
+   "promptBytes": 702,
+   "capitalisedWords": 7,
+   "capitalisedKept": 1,
+   "keptSample": [
+    "This"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-test-87093315_87093318.png",
+   "words": 148,
+   "digitTokens": 21,
+   "slots": 12,
+   "leakedDigitTokens": [],
+   "promptBytes": 845,
+   "capitalisedWords": 54,
+   "capitalisedKept": 4,
+   "keptSample": [
+    "Request",
+    "Attached",
+    "None",
+    "Other"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-test-87125460.png",
+   "words": 72,
+   "digitTokens": 5,
+   "slots": 4,
+   "leakedDigitTokens": [],
+   "promptBytes": 815,
+   "capitalisedWords": 8,
+   "capitalisedKept": 2,
+   "keptSample": [
+    "Page",
+    "Request"
+   ],
+   "authLabel": true
+  },
+  {
+   "file": "funsd-test-87137840.png",
+   "words": 63,
+   "digitTokens": 6,
+   "slots": 5,
+   "leakedDigitTokens": [],
+   "promptBytes": 739,
+   "capitalisedWords": 4,
+   "capitalisedKept": 0,
+   "keptSample": [],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-test-87147607.png",
+   "words": 182,
+   "digitTokens": 10,
+   "slots": 10,
+   "leakedDigitTokens": [],
+   "promptBytes": 1013,
+   "capitalisedWords": 26,
+   "capitalisedKept": 3,
+   "keptSample": [
+    "This",
+    "The",
+    "All"
+   ],
+   "authLabel": true
+  },
+  {
+   "file": "funsd-test-87332450.png",
+   "words": 150,
+   "digitTokens": 10,
+   "slots": 6,
+   "leakedDigitTokens": [],
+   "promptBytes": 871,
+   "capitalisedWords": 41,
+   "capitalisedKept": 1,
+   "keptSample": [
+    "Code"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-test-87428306.png",
+   "words": 143,
+   "digitTokens": 11,
+   "slots": 5,
+   "leakedDigitTokens": [],
+   "promptBytes": 1018,
+   "capitalisedWords": 10,
+   "capitalisedKept": 3,
+   "keptSample": [
+    "The",
+    "Number",
+    "Reference"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-test-87528321.png",
+   "words": 183,
+   "digitTokens": 15,
+   "slots": 8,
+   "leakedDigitTokens": [],
+   "promptBytes": 947,
+   "capitalisedWords": 43,
+   "capitalisedKept": 6,
+   "keptSample": [
+    "Date",
+    "Number",
+    "Other",
+    "The",
+    "Approved",
+    "Rejected"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-test-87528380.png",
+   "words": 324,
+   "digitTokens": 19,
+   "slots": 15,
+   "leakedDigitTokens": [],
+   "promptBytes": 1053,
+   "capitalisedWords": 29,
+   "capitalisedKept": 3,
+   "keptSample": [
+    "For",
+    "Form",
+    "One"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-test-87594142_87594144.png",
+   "words": 421,
+   "digitTokens": 26,
+   "slots": 14,
+   "leakedDigitTokens": [],
+   "promptBytes": 1249,
+   "capitalisedWords": 44,
+   "capitalisedKept": 0,
+   "keptSample": [],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-test-89856243.png",
+   "words": 298,
+   "digitTokens": 5,
+   "slots": 2,
+   "leakedDigitTokens": [],
+   "promptBytes": 1027,
+   "capitalisedWords": 41,
+   "capitalisedKept": 3,
+   "keptSample": [
+    "Check",
+    "This",
+    "For"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-test-91814768_91814769.png",
+   "words": 341,
+   "digitTokens": 18,
+   "slots": 12,
+   "leakedDigitTokens": [],
+   "promptBytes": 1210,
+   "capitalisedWords": 67,
+   "capitalisedKept": 7,
+   "keptSample": [
+    "The",
+    "Form",
+    "One",
+    "Prior",
+    "Period",
+    "Date",
+    "This"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-test-92380595.png",
+   "words": 233,
+   "digitTokens": 10,
+   "slots": 7,
+   "leakedDigitTokens": [],
+   "promptBytes": 895,
+   "capitalisedWords": 30,
+   "capitalisedKept": 2,
+   "keptSample": [
+    "The",
+    "Case"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-test-93106788.png",
+   "words": 283,
+   "digitTokens": 8,
+   "slots": 7,
+   "leakedDigitTokens": [],
+   "promptBytes": 1092,
+   "capitalisedWords": 14,
+   "capitalisedKept": 1,
+   "keptSample": [
+    "Check"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-0000971160.png",
+   "words": 128,
+   "digitTokens": 2,
+   "slots": 1,
+   "leakedDigitTokens": [],
+   "promptBytes": 812,
+   "capitalisedWords": 18,
+   "capitalisedKept": 3,
+   "keptSample": [
+    "Other",
+    "The",
+    "Have"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-0000989556.png",
+   "words": 209,
+   "digitTokens": 12,
+   "slots": 8,
+   "leakedDigitTokens": [],
+   "promptBytes": 886,
+   "capitalisedWords": 56,
+   "capitalisedKept": 5,
+   "keptSample": [
+    "Page",
+    "Code",
+    "None",
+    "Not",
+    "Approved"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-0000990274.png",
+   "words": 108,
+   "digitTokens": 6,
+   "slots": 5,
+   "leakedDigitTokens": [],
+   "promptBytes": 899,
+   "capitalisedWords": 9,
+   "capitalisedKept": 1,
+   "keptSample": [
+    "Two"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-0000999294.png",
+   "words": 261,
+   "digitTokens": 89,
+   "slots": 30,
+   "leakedDigitTokens": [],
+   "promptBytes": 1012,
+   "capitalisedWords": 27,
+   "capitalisedKept": 0,
+   "keptSample": [],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-0001118259.png",
+   "words": 58,
+   "digitTokens": 9,
+   "slots": 8,
+   "leakedDigitTokens": [],
+   "promptBytes": 751,
+   "capitalisedWords": 10,
+   "capitalisedKept": 0,
+   "keptSample": [],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-0001123541.png",
+   "words": 129,
+   "digitTokens": 2,
+   "slots": 2,
+   "leakedDigitTokens": [],
+   "promptBytes": 813,
+   "capitalisedWords": 17,
+   "capitalisedKept": 3,
+   "keptSample": [
+    "The",
+    "Approval",
+    "Instructions"
+   ],
+   "authLabel": true
+  },
+  {
+   "file": "funsd-train-0001129658.png",
+   "words": 202,
+   "digitTokens": 17,
+   "slots": 16,
+   "leakedDigitTokens": [],
+   "promptBytes": 1060,
+   "capitalisedWords": 18,
+   "capitalisedKept": 1,
+   "keptSample": [
+    "Service"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-0001209043.png",
+   "words": 151,
+   "digitTokens": 10,
+   "slots": 9,
+   "leakedDigitTokens": [],
+   "promptBytes": 814,
+   "capitalisedWords": 21,
+   "capitalisedKept": 3,
+   "keptSample": [
+    "Code",
+    "Date",
+    "Other"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-0001239897.png",
+   "words": 84,
+   "digitTokens": 9,
+   "slots": 1,
+   "leakedDigitTokens": [],
+   "promptBytes": 711,
+   "capitalisedWords": 13,
+   "capitalisedKept": 1,
+   "keptSample": [
+    "With"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-0001438955.png",
+   "words": 123,
+   "digitTokens": 17,
+   "slots": 12,
+   "leakedDigitTokens": [],
+   "promptBytes": 822,
+   "capitalisedWords": 15,
+   "capitalisedKept": 1,
+   "keptSample": [
+    "Code"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-0001456787.png",
+   "words": 144,
+   "digitTokens": 10,
+   "slots": 9,
+   "leakedDigitTokens": [],
+   "promptBytes": 768,
+   "capitalisedWords": 34,
+   "capitalisedKept": 1,
+   "keptSample": [
+    "Code"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-0001463282.png",
+   "words": 199,
+   "digitTokens": 28,
+   "slots": 6,
+   "leakedDigitTokens": [],
+   "promptBytes": 902,
+   "capitalisedWords": 53,
+   "capitalisedKept": 6,
+   "keptSample": [
+    "Requested",
+    "Request",
+    "Per",
+    "Date",
+    "This",
+    "Approved"
+   ],
+   "authLabel": true
+  },
+  {
+   "file": "funsd-train-0001463448.png",
+   "words": 114,
+   "digitTokens": 2,
+   "slots": 1,
+   "leakedDigitTokens": [],
+   "promptBytes": 901,
+   "capitalisedWords": 2,
+   "capitalisedKept": 1,
+   "keptSample": [
+    "This"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-0001476912.png",
+   "words": 88,
+   "digitTokens": 8,
+   "slots": 8,
+   "leakedDigitTokens": [],
+   "promptBytes": 780,
+   "capitalisedWords": 10,
+   "capitalisedKept": 2,
+   "keptSample": [
+    "Code",
+    "This"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-0001477983.png",
+   "words": 253,
+   "digitTokens": 5,
+   "slots": 3,
+   "leakedDigitTokens": [],
+   "promptBytes": 1233,
+   "capitalisedWords": 29,
+   "capitalisedKept": 1,
+   "keptSample": [
+    "Have"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-0001485288.png",
+   "words": 95,
+   "digitTokens": 6,
+   "slots": 4,
+   "leakedDigitTokens": [],
+   "promptBytes": 772,
+   "capitalisedWords": 29,
+   "capitalisedKept": 5,
+   "keptSample": [
+    "Date",
+    "Request",
+    "Number",
+    "Status",
+    "Instructions"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-00040534.png",
+   "words": 193,
+   "digitTokens": 14,
+   "slots": 9,
+   "leakedDigitTokens": [],
+   "promptBytes": 850,
+   "capitalisedWords": 14,
+   "capitalisedKept": 2,
+   "keptSample": [
+    "This",
+    "The"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-00070353.png",
+   "words": 115,
+   "digitTokens": 2,
+   "slots": 2,
+   "leakedDigitTokens": [],
+   "promptBytes": 870,
+   "capitalisedWords": 17,
+   "capitalisedKept": 4,
+   "keptSample": [
+    "Form",
+    "Date",
+    "Return",
+    "The"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-00093726.png",
+   "words": 220,
+   "digitTokens": 13,
+   "slots": 7,
+   "leakedDigitTokens": [],
+   "promptBytes": 845,
+   "capitalisedWords": 45,
+   "capitalisedKept": 3,
+   "keptSample": [
+    "Request",
+    "Other",
+    "This"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-0011505151.png",
+   "words": 73,
+   "digitTokens": 17,
+   "slots": 12,
+   "leakedDigitTokens": [],
+   "promptBytes": 797,
+   "capitalisedWords": 9,
+   "capitalisedKept": 0,
+   "keptSample": [],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-0011838621.png",
+   "words": 144,
+   "digitTokens": 11,
+   "slots": 4,
+   "leakedDigitTokens": [],
+   "promptBytes": 799,
+   "capitalisedWords": 36,
+   "capitalisedKept": 3,
+   "keptSample": [
+    "This",
+    "Summary",
+    "Date"
+   ],
+   "authLabel": true
+  },
+  {
+   "file": "funsd-train-0011845203.png",
+   "words": 141,
+   "digitTokens": 5,
+   "slots": 2,
+   "leakedDigitTokens": [],
+   "promptBytes": 987,
+   "capitalisedWords": 6,
+   "capitalisedKept": 0,
+   "keptSample": [],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-0011856542.png",
+   "words": 89,
+   "digitTokens": 3,
+   "slots": 1,
+   "leakedDigitTokens": [],
+   "promptBytes": 744,
+   "capitalisedWords": 19,
+   "capitalisedKept": 2,
+   "keptSample": [
+    "Approved",
+    "Other"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-0011859695.png",
+   "words": 113,
+   "digitTokens": 8,
+   "slots": 6,
+   "leakedDigitTokens": [],
+   "promptBytes": 823,
+   "capitalisedWords": 22,
+   "capitalisedKept": 1,
+   "keptSample": [
+    "Are"
+   ],
+   "authLabel": true
+  },
+  {
+   "file": "funsd-train-0011899960.png",
+   "words": 121,
+   "digitTokens": 6,
+   "slots": 4,
+   "leakedDigitTokens": [],
+   "promptBytes": 807,
+   "capitalisedWords": 19,
+   "capitalisedKept": 1,
+   "keptSample": [
+    "Date"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-0011906503.png",
+   "words": 247,
+   "digitTokens": 13,
+   "slots": 11,
+   "leakedDigitTokens": [],
+   "promptBytes": 1071,
+   "capitalisedWords": 47,
+   "capitalisedKept": 6,
+   "keptSample": [
+    "Date",
+    "This",
+    "Dates",
+    "The",
+    "With",
+    "Prior"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-0011973451.png",
+   "words": 99,
+   "digitTokens": 3,
+   "slots": 2,
+   "leakedDigitTokens": [],
+   "promptBytes": 733,
+   "capitalisedWords": 17,
+   "capitalisedKept": 0,
+   "keptSample": [],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-0011974919.png",
+   "words": 90,
+   "digitTokens": 5,
+   "slots": 2,
+   "leakedDigitTokens": [],
+   "promptBytes": 786,
+   "capitalisedWords": 34,
+   "capitalisedKept": 3,
+   "keptSample": [
+    "Requested",
+    "Data",
+    "Code"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-0011976929.png",
+   "words": 77,
+   "digitTokens": 7,
+   "slots": 5,
+   "leakedDigitTokens": [],
+   "promptBytes": 747,
+   "capitalisedWords": 18,
+   "capitalisedKept": 0,
+   "keptSample": [],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-0012178355.png",
+   "words": 141,
+   "digitTokens": 6,
+   "slots": 2,
+   "leakedDigitTokens": [],
+   "promptBytes": 776,
+   "capitalisedWords": 44,
+   "capitalisedKept": 1,
+   "keptSample": [
+    "Date"
+   ],
+   "authLabel": true
+  },
+  {
+   "file": "funsd-train-0012199830.png",
+   "words": 70,
+   "digitTokens": 9,
+   "slots": 4,
+   "leakedDigitTokens": [],
+   "promptBytes": 715,
+   "capitalisedWords": 28,
+   "capitalisedKept": 1,
+   "keptSample": [
+    "Form"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-0012529284.png",
+   "words": 175,
+   "digitTokens": 30,
+   "slots": 12,
+   "leakedDigitTokens": [],
+   "promptBytes": 964,
+   "capitalisedWords": 39,
+   "capitalisedKept": 4,
+   "keptSample": [
+    "This",
+    "Date",
+    "Start",
+    "Approved"
+   ],
+   "authLabel": true
+  },
+  {
+   "file": "funsd-train-0012529295.png",
+   "words": 209,
+   "digitTokens": 21,
+   "slots": 2,
+   "leakedDigitTokens": [],
+   "promptBytes": 916,
+   "capitalisedWords": 57,
+   "capitalisedKept": 8,
+   "keptSample": [
+    "Requested",
+    "Request",
+    "Per",
+    "Summary",
+    "Date",
+    "Start",
+    "This",
+    "Approved"
+   ],
+   "authLabel": true
+  },
+  {
+   "file": "funsd-train-0012602424.png",
+   "words": 161,
+   "digitTokens": 17,
+   "slots": 5,
+   "leakedDigitTokens": [],
+   "promptBytes": 865,
+   "capitalisedWords": 12,
+   "capitalisedKept": 1,
+   "keptSample": [
+    "Start"
+   ],
+   "authLabel": true
+  },
+  {
+   "file": "funsd-train-0012947358.png",
+   "words": 269,
+   "digitTokens": 9,
+   "slots": 7,
+   "leakedDigitTokens": [],
+   "promptBytes": 939,
+   "capitalisedWords": 53,
+   "capitalisedKept": 2,
+   "keptSample": [
+    "The",
+    "For"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-0013255595.png",
+   "words": 32,
+   "digitTokens": 0,
+   "slots": 0,
+   "leakedDigitTokens": [],
+   "promptBytes": 743,
+   "capitalisedWords": 11,
+   "capitalisedKept": 2,
+   "keptSample": [
+    "The",
+    "Approval"
+   ],
+   "authLabel": true
+  },
+  {
+   "file": "funsd-train-00283813.png",
+   "words": 204,
+   "digitTokens": 7,
+   "slots": 3,
+   "leakedDigitTokens": [],
+   "promptBytes": 794,
+   "capitalisedWords": 44,
+   "capitalisedKept": 0,
+   "keptSample": [],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-0030031163.png",
+   "words": 141,
+   "digitTokens": 9,
+   "slots": 6,
+   "leakedDigitTokens": [],
+   "promptBytes": 781,
+   "capitalisedWords": 11,
+   "capitalisedKept": 0,
+   "keptSample": [],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-0030041455.png",
+   "words": 59,
+   "digitTokens": 1,
+   "slots": 1,
+   "leakedDigitTokens": [],
+   "promptBytes": 735,
+   "capitalisedWords": 12,
+   "capitalisedKept": 0,
+   "keptSample": [],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-0060000813.png",
+   "words": 105,
+   "digitTokens": 6,
+   "slots": 3,
+   "leakedDigitTokens": [],
+   "promptBytes": 747,
+   "capitalisedWords": 16,
+   "capitalisedKept": 2,
+   "keptSample": [
+    "Date",
+    "None"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-0060007216.png",
+   "words": 78,
+   "digitTokens": 5,
+   "slots": 4,
+   "leakedDigitTokens": [],
+   "promptBytes": 769,
+   "capitalisedWords": 12,
+   "capitalisedKept": 2,
+   "keptSample": [
+    "Approved",
+    "Other"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-0060024314.png",
+   "words": 91,
+   "digitTokens": 10,
+   "slots": 10,
+   "leakedDigitTokens": [],
+   "promptBytes": 775,
+   "capitalisedWords": 22,
+   "capitalisedKept": 1,
+   "keptSample": [
+    "One"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-0060025670.png",
+   "words": 46,
+   "digitTokens": 3,
+   "slots": 3,
+   "leakedDigitTokens": [],
+   "promptBytes": 768,
+   "capitalisedWords": 10,
+   "capitalisedKept": 0,
+   "keptSample": [],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-0060029036.png",
+   "words": 130,
+   "digitTokens": 8,
+   "slots": 4,
+   "leakedDigitTokens": [],
+   "promptBytes": 808,
+   "capitalisedWords": 35,
+   "capitalisedKept": 3,
+   "keptSample": [
+    "Date",
+    "Code",
+    "Return"
+   ],
+   "authLabel": true
+  },
+  {
+   "file": "funsd-train-0060036622.png",
+   "words": 129,
+   "digitTokens": 12,
+   "slots": 5,
+   "leakedDigitTokens": [],
+   "promptBytes": 879,
+   "capitalisedWords": 34,
+   "capitalisedKept": 6,
+   "keptSample": [
+    "Request",
+    "Requested",
+    "Letter",
+    "For",
+    "Check",
+    "Declined"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-0060068489.png",
+   "words": 222,
+   "digitTokens": 12,
+   "slots": 3,
+   "leakedDigitTokens": [],
+   "promptBytes": 994,
+   "capitalisedWords": 23,
+   "capitalisedKept": 3,
+   "keptSample": [
+    "Sheet",
+    "For",
+    "Authorization"
+   ],
+   "authLabel": true
+  },
+  {
+   "file": "funsd-train-0060077689.png",
+   "words": 128,
+   "digitTokens": 13,
+   "slots": 6,
+   "leakedDigitTokens": [],
+   "promptBytes": 762,
+   "capitalisedWords": 25,
+   "capitalisedKept": 1,
+   "keptSample": [
+    "This"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-0060080406.png",
+   "words": 150,
+   "digitTokens": 10,
+   "slots": 2,
+   "leakedDigitTokens": [],
+   "promptBytes": 832,
+   "capitalisedWords": 4,
+   "capitalisedKept": 0,
+   "keptSample": [],
+   "authLabel": true
+  },
+  {
+   "file": "funsd-train-0060091229.png",
+   "words": 80,
+   "digitTokens": 4,
+   "slots": 4,
+   "leakedDigitTokens": [],
+   "promptBytes": 752,
+   "capitalisedWords": 11,
+   "capitalisedKept": 1,
+   "keptSample": [
+    "Any"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-0060094595.png",
+   "words": 117,
+   "digitTokens": 17,
+   "slots": 2,
+   "leakedDigitTokens": [],
+   "promptBytes": 710,
+   "capitalisedWords": 21,
+   "capitalisedKept": 0,
+   "keptSample": [],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-0060136394.png",
+   "words": 26,
+   "digitTokens": 1,
+   "slots": 0,
+   "leakedDigitTokens": [],
+   "promptBytes": 683,
+   "capitalisedWords": 3,
+   "capitalisedKept": 0,
+   "keptSample": [],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-0060165115.png",
+   "words": 91,
+   "digitTokens": 9,
+   "slots": 8,
+   "leakedDigitTokens": [],
+   "promptBytes": 766,
+   "capitalisedWords": 24,
+   "capitalisedKept": 1,
+   "keptSample": [
+    "For"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-0060173256.png",
+   "words": 30,
+   "digitTokens": 3,
+   "slots": 2,
+   "leakedDigitTokens": [],
+   "promptBytes": 702,
+   "capitalisedWords": 6,
+   "capitalisedKept": 0,
+   "keptSample": [],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-0060207528.png",
+   "words": 173,
+   "digitTokens": 11,
+   "slots": 8,
+   "leakedDigitTokens": [],
+   "promptBytes": 954,
+   "capitalisedWords": 2,
+   "capitalisedKept": 0,
+   "keptSample": [],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-0060214859.png",
+   "words": 111,
+   "digitTokens": 11,
+   "slots": 6,
+   "leakedDigitTokens": [],
+   "promptBytes": 778,
+   "capitalisedWords": 16,
+   "capitalisedKept": 1,
+   "keptSample": [
+    "Date"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-0060255888.png",
+   "words": 116,
+   "digitTokens": 6,
+   "slots": 6,
+   "leakedDigitTokens": [],
+   "promptBytes": 862,
+   "capitalisedWords": 22,
+   "capitalisedKept": 0,
+   "keptSample": [],
+   "authLabel": true
+  },
+  {
+   "file": "funsd-train-0060262650.png",
+   "words": 217,
+   "digitTokens": 9,
+   "slots": 9,
+   "leakedDigitTokens": [],
+   "promptBytes": 862,
+   "capitalisedWords": 72,
+   "capitalisedKept": 2,
+   "keptSample": [
+    "Return",
+    "The"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-0060270727.png",
+   "words": 118,
+   "digitTokens": 7,
+   "slots": 3,
+   "leakedDigitTokens": [],
+   "promptBytes": 746,
+   "capitalisedWords": 3,
+   "capitalisedKept": 0,
+   "keptSample": [],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-0060302201.png",
+   "words": 172,
+   "digitTokens": 3,
+   "slots": 2,
+   "leakedDigitTokens": [],
+   "promptBytes": 876,
+   "capitalisedWords": 5,
+   "capitalisedKept": 0,
+   "keptSample": [],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-0060308251.png",
+   "words": 39,
+   "digitTokens": 3,
+   "slots": 0,
+   "leakedDigitTokens": [],
+   "promptBytes": 699,
+   "capitalisedWords": 12,
+   "capitalisedKept": 3,
+   "keptSample": [
+    "Form",
+    "For",
+    "Each"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-0060308461.png",
+   "words": 117,
+   "digitTokens": 8,
+   "slots": 3,
+   "leakedDigitTokens": [],
+   "promptBytes": 727,
+   "capitalisedWords": 0,
+   "capitalisedKept": 0,
+   "keptSample": [],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-0071032790.png",
+   "words": 91,
+   "digitTokens": 3,
+   "slots": 2,
+   "leakedDigitTokens": [],
+   "promptBytes": 800,
+   "capitalisedWords": 8,
+   "capitalisedKept": 1,
+   "keptSample": [
+    "Approved"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-0071032807.png",
+   "words": 71,
+   "digitTokens": 1,
+   "slots": 1,
+   "leakedDigitTokens": [],
+   "promptBytes": 749,
+   "capitalisedWords": 25,
+   "capitalisedKept": 5,
+   "keptSample": [
+    "Form",
+    "Code",
+    "Date",
+    "Requested",
+    "Other"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-00836244.png",
+   "words": 129,
+   "digitTokens": 25,
+   "slots": 7,
+   "leakedDigitTokens": [],
+   "promptBytes": 767,
+   "capitalisedWords": 10,
+   "capitalisedKept": 1,
+   "keptSample": [
+    "This"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-00836816.png",
+   "words": 128,
+   "digitTokens": 9,
+   "slots": 4,
+   "leakedDigitTokens": [],
+   "promptBytes": 919,
+   "capitalisedWords": 21,
+   "capitalisedKept": 3,
+   "keptSample": [
+    "The",
+    "Number",
+    "Reference"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-00837285.png",
+   "words": 201,
+   "digitTokens": 10,
+   "slots": 5,
+   "leakedDigitTokens": [],
+   "promptBytes": 918,
+   "capitalisedWords": 22,
+   "capitalisedKept": 2,
+   "keptSample": [
+    "The",
+    "Reference"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-00838511_00838525.png",
+   "words": 39,
+   "digitTokens": 2,
+   "slots": 2,
+   "leakedDigitTokens": [],
+   "promptBytes": 741,
+   "capitalisedWords": 4,
+   "capitalisedKept": 1,
+   "keptSample": [
+    "This"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-00851772_1780.png",
+   "words": 86,
+   "digitTokens": 10,
+   "slots": 7,
+   "leakedDigitTokens": [],
+   "promptBytes": 784,
+   "capitalisedWords": 27,
+   "capitalisedKept": 0,
+   "keptSample": [],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-00851879.png",
+   "words": 143,
+   "digitTokens": 6,
+   "slots": 5,
+   "leakedDigitTokens": [],
+   "promptBytes": 915,
+   "capitalisedWords": 22,
+   "capitalisedKept": 2,
+   "keptSample": [
+    "Date",
+    "The"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-00860012_00860014.png",
+   "words": 175,
+   "digitTokens": 11,
+   "slots": 8,
+   "leakedDigitTokens": [],
+   "promptBytes": 902,
+   "capitalisedWords": 17,
+   "capitalisedKept": 3,
+   "keptSample": [
+    "This",
+    "Sheet",
+    "Data"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-00865872.png",
+   "words": 88,
+   "digitTokens": 5,
+   "slots": 2,
+   "leakedDigitTokens": [],
+   "promptBytes": 828,
+   "capitalisedWords": 11,
+   "capitalisedKept": 2,
+   "keptSample": [
+    "The",
+    "Number"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-00866042.png",
+   "words": 178,
+   "digitTokens": 9,
+   "slots": 6,
+   "leakedDigitTokens": [],
+   "promptBytes": 982,
+   "capitalisedWords": 17,
+   "capitalisedKept": 1,
+   "keptSample": [
+    "The"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-00920222.png",
+   "words": 154,
+   "digitTokens": 12,
+   "slots": 9,
+   "leakedDigitTokens": [],
+   "promptBytes": 1013,
+   "capitalisedWords": 19,
+   "capitalisedKept": 3,
+   "keptSample": [
+    "This",
+    "The",
+    "All"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-00920294.png",
+   "words": 60,
+   "digitTokens": 8,
+   "slots": 8,
+   "leakedDigitTokens": [],
+   "promptBytes": 784,
+   "capitalisedWords": 22,
+   "capitalisedKept": 3,
+   "keptSample": [
+    "Sheet",
+    "Number",
+    "Codes"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-00922237.png",
+   "words": 132,
+   "digitTokens": 10,
+   "slots": 9,
+   "leakedDigitTokens": [],
+   "promptBytes": 870,
+   "capitalisedWords": 17,
+   "capitalisedKept": 0,
+   "keptSample": [],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-01073843.png",
+   "words": 149,
+   "digitTokens": 35,
+   "slots": 6,
+   "leakedDigitTokens": [],
+   "promptBytes": 776,
+   "capitalisedWords": 14,
+   "capitalisedKept": 2,
+   "keptSample": [
+    "Unknown",
+    "This"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-01122115.png",
+   "words": 253,
+   "digitTokens": 31,
+   "slots": 7,
+   "leakedDigitTokens": [],
+   "promptBytes": 889,
+   "capitalisedWords": 66,
+   "capitalisedKept": 2,
+   "keptSample": [
+    "With",
+    "Date"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-01150773_01150774.png",
+   "words": 81,
+   "digitTokens": 11,
+   "slots": 10,
+   "leakedDigitTokens": [],
+   "promptBytes": 802,
+   "capitalisedWords": 10,
+   "capitalisedKept": 0,
+   "keptSample": [],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-01191071_1072.png",
+   "words": 60,
+   "digitTokens": 7,
+   "slots": 5,
+   "leakedDigitTokens": [],
+   "promptBytes": 719,
+   "capitalisedWords": 16,
+   "capitalisedKept": 0,
+   "keptSample": [],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-01197604.png",
+   "words": 49,
+   "digitTokens": 6,
+   "slots": 3,
+   "leakedDigitTokens": [],
+   "promptBytes": 723,
+   "capitalisedWords": 5,
+   "capitalisedKept": 0,
+   "keptSample": [],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-01408099_01408101.png",
+   "words": 132,
+   "digitTokens": 5,
+   "slots": 4,
+   "leakedDigitTokens": [],
+   "promptBytes": 792,
+   "capitalisedWords": 10,
+   "capitalisedKept": 0,
+   "keptSample": [],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-11508234.png",
+   "words": 211,
+   "digitTokens": 21,
+   "slots": 11,
+   "leakedDigitTokens": [],
+   "promptBytes": 1017,
+   "capitalisedWords": 50,
+   "capitalisedKept": 7,
+   "keptSample": [
+    "Requested",
+    "Only",
+    "Summary",
+    "Date",
+    "Start",
+    "This",
+    "Approved"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-11875011.png",
+   "words": 176,
+   "digitTokens": 9,
+   "slots": 7,
+   "leakedDigitTokens": [],
+   "promptBytes": 1057,
+   "capitalisedWords": 2,
+   "capitalisedKept": 0,
+   "keptSample": [],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-12052385.png",
+   "words": 41,
+   "digitTokens": 6,
+   "slots": 5,
+   "leakedDigitTokens": [],
+   "promptBytes": 729,
+   "capitalisedWords": 3,
+   "capitalisedKept": 0,
+   "keptSample": [],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-12603270.png",
+   "words": 147,
+   "digitTokens": 14,
+   "slots": 5,
+   "leakedDigitTokens": [],
+   "promptBytes": 855,
+   "capitalisedWords": 40,
+   "capitalisedKept": 3,
+   "keptSample": [
+    "This",
+    "Approved",
+    "Date"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-12825369.png",
+   "words": 196,
+   "digitTokens": 7,
+   "slots": 1,
+   "leakedDigitTokens": [],
+   "promptBytes": 990,
+   "capitalisedWords": 20,
+   "capitalisedKept": 3,
+   "keptSample": [
+    "The",
+    "And",
+    "This"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-13149651.png",
+   "words": 248,
+   "digitTokens": 13,
+   "slots": 10,
+   "leakedDigitTokens": [],
+   "promptBytes": 988,
+   "capitalisedWords": 44,
+   "capitalisedKept": 2,
+   "keptSample": [
+    "This",
+    "The"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-660978.png",
+   "words": 93,
+   "digitTokens": 5,
+   "slots": 2,
+   "leakedDigitTokens": [],
+   "promptBytes": 824,
+   "capitalisedWords": 14,
+   "capitalisedKept": 1,
+   "keptSample": [
+    "This"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-71108371.png",
+   "words": 268,
+   "digitTokens": 7,
+   "slots": 4,
+   "leakedDigitTokens": [],
+   "promptBytes": 1018,
+   "capitalisedWords": 35,
+   "capitalisedKept": 5,
+   "keptSample": [
+    "Requested",
+    "Date",
+    "Return",
+    "Period",
+    "Request"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-71190280.png",
+   "words": 78,
+   "digitTokens": 6,
+   "slots": 2,
+   "leakedDigitTokens": [],
+   "promptBytes": 753,
+   "capitalisedWords": 10,
+   "capitalisedKept": 1,
+   "keptSample": [
+    "Date"
+   ],
+   "authLabel": true
+  },
+  {
+   "file": "funsd-train-71202511.png",
+   "words": 202,
+   "digitTokens": 20,
+   "slots": 8,
+   "leakedDigitTokens": [],
+   "promptBytes": 1003,
+   "capitalisedWords": 49,
+   "capitalisedKept": 5,
+   "keptSample": [
+    "Requested",
+    "Authorization",
+    "Date",
+    "From",
+    "Approved"
+   ],
+   "authLabel": true
+  },
+  {
+   "file": "funsd-train-71206427.png",
+   "words": 68,
+   "digitTokens": 4,
+   "slots": 4,
+   "leakedDigitTokens": [],
+   "promptBytes": 769,
+   "capitalisedWords": 17,
+   "capitalisedKept": 2,
+   "keptSample": [
+    "Attached",
+    "Services"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-71341634.png",
+   "words": 205,
+   "digitTokens": 17,
+   "slots": 15,
+   "leakedDigitTokens": [],
+   "promptBytes": 870,
+   "capitalisedWords": 49,
+   "capitalisedKept": 3,
+   "keptSample": [
+    "Request",
+    "For",
+    "Check"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-71366499.png",
+   "words": 47,
+   "digitTokens": 6,
+   "slots": 3,
+   "leakedDigitTokens": [],
+   "promptBytes": 736,
+   "capitalisedWords": 7,
+   "capitalisedKept": 0,
+   "keptSample": [],
+   "authLabel": true
+  },
+  {
+   "file": "funsd-train-71563825.png",
+   "words": 224,
+   "digitTokens": 7,
+   "slots": 4,
+   "leakedDigitTokens": [],
+   "promptBytes": 812,
+   "capitalisedWords": 32,
+   "capitalisedKept": 0,
+   "keptSample": [],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-71601299.png",
+   "words": 242,
+   "digitTokens": 8,
+   "slots": 5,
+   "leakedDigitTokens": [],
+   "promptBytes": 1000,
+   "capitalisedWords": 33,
+   "capitalisedKept": 1,
+   "keptSample": [
+    "This"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-716552.png",
+   "words": 152,
+   "digitTokens": 9,
+   "slots": 6,
+   "leakedDigitTokens": [],
+   "promptBytes": 830,
+   "capitalisedWords": 15,
+   "capitalisedKept": 1,
+   "keptSample": [
+    "The"
+   ],
+   "authLabel": true
+  },
+  {
+   "file": "funsd-train-80310840a.png",
+   "words": 143,
+   "digitTokens": 13,
+   "slots": 0,
+   "leakedDigitTokens": [],
+   "promptBytes": 757,
+   "capitalisedWords": 51,
+   "capitalisedKept": 4,
+   "keptSample": [
+    "The",
+    "All",
+    "Approved",
+    "Start"
+   ],
+   "authLabel": true
+  },
+  {
+   "file": "funsd-train-80707440_7443.png",
+   "words": 164,
+   "digitTokens": 14,
+   "slots": 9,
+   "leakedDigitTokens": [],
+   "promptBytes": 955,
+   "capitalisedWords": 31,
+   "capitalisedKept": 3,
+   "keptSample": [
+    "Pick",
+    "The",
+    "And"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-80718412_8413.png",
+   "words": 67,
+   "digitTokens": 7,
+   "slots": 4,
+   "leakedDigitTokens": [],
+   "promptBytes": 748,
+   "capitalisedWords": 13,
+   "capitalisedKept": 1,
+   "keptSample": [
+    "Date"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-80728670.png",
+   "words": 111,
+   "digitTokens": 4,
+   "slots": 0,
+   "leakedDigitTokens": [],
+   "promptBytes": 823,
+   "capitalisedWords": 27,
+   "capitalisedKept": 3,
+   "keptSample": [
+    "Dates",
+    "Other",
+    "Return"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-81186212.png",
+   "words": 64,
+   "digitTokens": 0,
+   "slots": 0,
+   "leakedDigitTokens": [],
+   "promptBytes": 741,
+   "capitalisedWords": 14,
+   "capitalisedKept": 1,
+   "keptSample": [
+    "Services"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-81310636.png",
+   "words": 66,
+   "digitTokens": 3,
+   "slots": 2,
+   "leakedDigitTokens": [],
+   "promptBytes": 764,
+   "capitalisedWords": 13,
+   "capitalisedKept": 1,
+   "keptSample": [
+    "Unknown"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-81574683.png",
+   "words": 210,
+   "digitTokens": 23,
+   "slots": 14,
+   "leakedDigitTokens": [],
+   "promptBytes": 944,
+   "capitalisedWords": 58,
+   "capitalisedKept": 2,
+   "keptSample": [
+    "Request",
+    "Other"
+   ],
+   "authLabel": true
+  },
+  {
+   "file": "funsd-train-81619486_9488.png",
+   "words": 123,
+   "digitTokens": 4,
+   "slots": 3,
+   "leakedDigitTokens": [],
+   "promptBytes": 763,
+   "capitalisedWords": 22,
+   "capitalisedKept": 1,
+   "keptSample": [
+    "Number"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-81619511_9513.png",
+   "words": 182,
+   "digitTokens": 21,
+   "slots": 13,
+   "leakedDigitTokens": [],
+   "promptBytes": 877,
+   "capitalisedWords": 10,
+   "capitalisedKept": 0,
+   "keptSample": [],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-81749056_9057.png",
+   "words": 126,
+   "digitTokens": 16,
+   "slots": 8,
+   "leakedDigitTokens": [],
+   "promptBytes": 798,
+   "capitalisedWords": 2,
+   "capitalisedKept": 1,
+   "keptSample": [
+    "Page"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-82254638.png",
+   "words": 124,
+   "digitTokens": 11,
+   "slots": 8,
+   "leakedDigitTokens": [],
+   "promptBytes": 877,
+   "capitalisedWords": 14,
+   "capitalisedKept": 0,
+   "keptSample": [],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-87533049.png",
+   "words": 99,
+   "digitTokens": 3,
+   "slots": 0,
+   "leakedDigitTokens": [],
+   "promptBytes": 738,
+   "capitalisedWords": 28,
+   "capitalisedKept": 3,
+   "keptSample": [
+    "Date",
+    "Value",
+    "Number"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-87672097.png",
+   "words": 166,
+   "digitTokens": 19,
+   "slots": 11,
+   "leakedDigitTokens": [],
+   "promptBytes": 880,
+   "capitalisedWords": 13,
+   "capitalisedKept": 1,
+   "keptSample": [
+    "The"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-87682908.png",
+   "words": 113,
+   "digitTokens": 9,
+   "slots": 5,
+   "leakedDigitTokens": [],
+   "promptBytes": 822,
+   "capitalisedWords": 33,
+   "capitalisedKept": 1,
+   "keptSample": [
+    "Code"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-88057519.png",
+   "words": 44,
+   "digitTokens": 2,
+   "slots": 1,
+   "leakedDigitTokens": [],
+   "promptBytes": 685,
+   "capitalisedWords": 12,
+   "capitalisedKept": 0,
+   "keptSample": [],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-88547278_88547279.png",
+   "words": 155,
+   "digitTokens": 12,
+   "slots": 8,
+   "leakedDigitTokens": [],
+   "promptBytes": 794,
+   "capitalisedWords": 44,
+   "capitalisedKept": 1,
+   "keptSample": [
+    "One"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-89368010.png",
+   "words": 122,
+   "digitTokens": 4,
+   "slots": 1,
+   "leakedDigitTokens": [],
+   "promptBytes": 898,
+   "capitalisedWords": 25,
+   "capitalisedKept": 4,
+   "keptSample": [
+    "Reference",
+    "Number",
+    "Date",
+    "The"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-89386032.png",
+   "words": 97,
+   "digitTokens": 3,
+   "slots": 2,
+   "leakedDigitTokens": [],
+   "promptBytes": 789,
+   "capitalisedWords": 34,
+   "capitalisedKept": 1,
+   "keptSample": [
+    "All"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-89817999_8002.png",
+   "words": 162,
+   "digitTokens": 5,
+   "slots": 3,
+   "leakedDigitTokens": [],
+   "promptBytes": 904,
+   "capitalisedWords": 1,
+   "capitalisedKept": 0,
+   "keptSample": [],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-89867723.png",
+   "words": 197,
+   "digitTokens": 9,
+   "slots": 2,
+   "leakedDigitTokens": [],
+   "promptBytes": 893,
+   "capitalisedWords": 32,
+   "capitalisedKept": 2,
+   "keptSample": [
+    "The",
+    "Approved"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-91104867.png",
+   "words": 120,
+   "digitTokens": 27,
+   "slots": 5,
+   "leakedDigitTokens": [],
+   "promptBytes": 746,
+   "capitalisedWords": 13,
+   "capitalisedKept": 1,
+   "keptSample": [
+    "Form"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-91161344_91161347.png",
+   "words": 222,
+   "digitTokens": 11,
+   "slots": 6,
+   "leakedDigitTokens": [],
+   "promptBytes": 850,
+   "capitalisedWords": 62,
+   "capitalisedKept": 2,
+   "keptSample": [
+    "Code",
+    "All"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-91315069_91315070.png",
+   "words": 70,
+   "digitTokens": 6,
+   "slots": 2,
+   "leakedDigitTokens": [],
+   "promptBytes": 752,
+   "capitalisedWords": 1,
+   "capitalisedKept": 0,
+   "keptSample": [],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-91355841.png",
+   "words": 54,
+   "digitTokens": 2,
+   "slots": 2,
+   "leakedDigitTokens": [],
+   "promptBytes": 697,
+   "capitalisedWords": 0,
+   "capitalisedKept": 0,
+   "keptSample": [],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-91356315.png",
+   "words": 71,
+   "digitTokens": 1,
+   "slots": 0,
+   "leakedDigitTokens": [],
+   "promptBytes": 687,
+   "capitalisedWords": 0,
+   "capitalisedKept": 0,
+   "keptSample": [],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-91361993.png",
+   "words": 73,
+   "digitTokens": 1,
+   "slots": 0,
+   "leakedDigitTokens": [],
+   "promptBytes": 688,
+   "capitalisedWords": 17,
+   "capitalisedKept": 0,
+   "keptSample": [],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-91372360.png",
+   "words": 134,
+   "digitTokens": 14,
+   "slots": 10,
+   "leakedDigitTokens": [],
+   "promptBytes": 945,
+   "capitalisedWords": 16,
+   "capitalisedKept": 2,
+   "keptSample": [
+    "The",
+    "This"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-91391286.png",
+   "words": 106,
+   "digitTokens": 5,
+   "slots": 1,
+   "leakedDigitTokens": [],
+   "promptBytes": 750,
+   "capitalisedWords": 1,
+   "capitalisedKept": 0,
+   "keptSample": [],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-91391310.png",
+   "words": 94,
+   "digitTokens": 7,
+   "slots": 2,
+   "leakedDigitTokens": [],
+   "promptBytes": 760,
+   "capitalisedWords": 1,
+   "capitalisedKept": 0,
+   "keptSample": [],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-91581919.png",
+   "words": 159,
+   "digitTokens": 4,
+   "slots": 1,
+   "leakedDigitTokens": [],
+   "promptBytes": 922,
+   "capitalisedWords": 35,
+   "capitalisedKept": 3,
+   "keptSample": [
+    "From",
+    "Service",
+    "Date"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-91856041_6049.png",
+   "words": 62,
+   "digitTokens": 5,
+   "slots": 3,
+   "leakedDigitTokens": [],
+   "promptBytes": 741,
+   "capitalisedWords": 4,
+   "capitalisedKept": 0,
+   "keptSample": [],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-91903177.png",
+   "words": 95,
+   "digitTokens": 6,
+   "slots": 5,
+   "leakedDigitTokens": [],
+   "promptBytes": 844,
+   "capitalisedWords": 0,
+   "capitalisedKept": 0,
+   "keptSample": [],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-91914407.png",
+   "words": 98,
+   "digitTokens": 10,
+   "slots": 10,
+   "leakedDigitTokens": [],
+   "promptBytes": 906,
+   "capitalisedWords": 6,
+   "capitalisedKept": 1,
+   "keptSample": [
+    "The"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-91939637.png",
+   "words": 136,
+   "digitTokens": 5,
+   "slots": 1,
+   "leakedDigitTokens": [],
+   "promptBytes": 879,
+   "capitalisedWords": 11,
+   "capitalisedKept": 0,
+   "keptSample": [],
+   "authLabel": true
+  },
+  {
+   "file": "funsd-train-91974562.png",
+   "words": 54,
+   "digitTokens": 0,
+   "slots": 0,
+   "leakedDigitTokens": [],
+   "promptBytes": 734,
+   "capitalisedWords": 3,
+   "capitalisedKept": 0,
+   "keptSample": [],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-92039708_9710.png",
+   "words": 43,
+   "digitTokens": 2,
+   "slots": 2,
+   "leakedDigitTokens": [],
+   "promptBytes": 707,
+   "capitalisedWords": 5,
+   "capitalisedKept": 1,
+   "keptSample": [
+    "Value"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-92081358_1359.png",
+   "words": 151,
+   "digitTokens": 20,
+   "slots": 12,
+   "leakedDigitTokens": [],
+   "promptBytes": 894,
+   "capitalisedWords": 7,
+   "capitalisedKept": 0,
+   "keptSample": [],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-92091873.png",
+   "words": 187,
+   "digitTokens": 10,
+   "slots": 5,
+   "leakedDigitTokens": [],
+   "promptBytes": 916,
+   "capitalisedWords": 43,
+   "capitalisedKept": 5,
+   "keptSample": [
+    "Date",
+    "Requested",
+    "Unknown",
+    "Service",
+    "This"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-92094746.png",
+   "words": 147,
+   "digitTokens": 8,
+   "slots": 2,
+   "leakedDigitTokens": [],
+   "promptBytes": 822,
+   "capitalisedWords": 12,
+   "capitalisedKept": 1,
+   "keptSample": [
+    "This"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-92094751.png",
+   "words": 170,
+   "digitTokens": 8,
+   "slots": 5,
+   "leakedDigitTokens": [],
+   "promptBytes": 853,
+   "capitalisedWords": 13,
+   "capitalisedKept": 2,
+   "keptSample": [
+    "This",
+    "Two"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-92298125.png",
+   "words": 109,
+   "digitTokens": 4,
+   "slots": 3,
+   "leakedDigitTokens": [],
+   "promptBytes": 881,
+   "capitalisedWords": 9,
+   "capitalisedKept": 0,
+   "keptSample": [],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-92314414.png",
+   "words": 234,
+   "digitTokens": 11,
+   "slots": 7,
+   "leakedDigitTokens": [],
+   "promptBytes": 1072,
+   "capitalisedWords": 25,
+   "capitalisedKept": 2,
+   "keptSample": [
+    "One",
+    "Return"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-92327794.png",
+   "words": 78,
+   "digitTokens": 11,
+   "slots": 10,
+   "leakedDigitTokens": [],
+   "promptBytes": 848,
+   "capitalisedWords": 7,
+   "capitalisedKept": 0,
+   "keptSample": [],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-92433599_92433601.png",
+   "words": 130,
+   "digitTokens": 6,
+   "slots": 6,
+   "leakedDigitTokens": [],
+   "promptBytes": 846,
+   "capitalisedWords": 16,
+   "capitalisedKept": 2,
+   "keptSample": [
+    "Code",
+    "Date"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-92586242.png",
+   "words": 66,
+   "digitTokens": 7,
+   "slots": 5,
+   "leakedDigitTokens": [],
+   "promptBytes": 763,
+   "capitalisedWords": 8,
+   "capitalisedKept": 0,
+   "keptSample": [],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-92657311_7313.png",
+   "words": 93,
+   "digitTokens": 5,
+   "slots": 2,
+   "leakedDigitTokens": [],
+   "promptBytes": 779,
+   "capitalisedWords": 4,
+   "capitalisedKept": 1,
+   "keptSample": [
+    "Without"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-92657391.png",
+   "words": 126,
+   "digitTokens": 16,
+   "slots": 10,
+   "leakedDigitTokens": [],
+   "promptBytes": 892,
+   "capitalisedWords": 15,
+   "capitalisedKept": 1,
+   "keptSample": [
+    "The"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-93213298.png",
+   "words": 185,
+   "digitTokens": 3,
+   "slots": 1,
+   "leakedDigitTokens": [],
+   "promptBytes": 838,
+   "capitalisedWords": 51,
+   "capitalisedKept": 3,
+   "keptSample": [
+    "Date",
+    "Requested",
+    "Service"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-93329540.png",
+   "words": 113,
+   "digitTokens": 4,
+   "slots": 2,
+   "leakedDigitTokens": [],
+   "promptBytes": 746,
+   "capitalisedWords": 23,
+   "capitalisedKept": 0,
+   "keptSample": [],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-93351929_93351931.png",
+   "words": 101,
+   "digitTokens": 3,
+   "slots": 2,
+   "leakedDigitTokens": [],
+   "promptBytes": 793,
+   "capitalisedWords": 16,
+   "capitalisedKept": 1,
+   "keptSample": [
+    "All"
+   ],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-93380187.png",
+   "words": 117,
+   "digitTokens": 4,
+   "slots": 3,
+   "leakedDigitTokens": [],
+   "promptBytes": 740,
+   "capitalisedWords": 2,
+   "capitalisedKept": 0,
+   "keptSample": [],
+   "authLabel": false
+  },
+  {
+   "file": "funsd-train-93455715.png",
+   "words": 102,
+   "digitTokens": 1,
+   "slots": 0,
+   "leakedDigitTokens": [],
+   "promptBytes": 712,
+   "capitalisedWords": 25,
+   "capitalisedKept": 0,
+   "keptSample": [],
+   "authLabel": false
+  }
+ ]
+}
