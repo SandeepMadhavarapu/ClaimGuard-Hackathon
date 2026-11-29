@@ -90,6 +90,7 @@ function downloadJson(value, filename) {
 
 // Benchmarks pace cloud calls under the free tier (15 requests per minute). ?pace=0 removes the pause
 // for long on-device runs; any cloud fallback is still retried on a rate limit.
+const CLOUD_ROUTE = new URLSearchParams(location.search).get("route") === "cloud";
 const PACE_MS = (() => { const value = Number(new URLSearchParams(location.search).get("pace")); return Number.isFinite(value) && value >= 0 && new URLSearchParams(location.search).has("pace") ? Math.min(value, 10000) : 4200; })();
 
 let build = { commit: "local", builtAt: null };
@@ -1089,9 +1090,10 @@ async function runLayout(fixtures, readSample, label) {
     latestLayoutBenchmark = await runLayoutBenchmark({
       fixtures, readSample,
       readLayoutEvidence: ocr.readScanLayoutEvidence,
-      readLayout: (prompt, slotIds) => inference.readLayout(prompt, slotIds),
+      // ?route=cloud sends the same layout prompt to the cloud model only, for the on-device vs cloud comparison.
+      readLayout: (prompt, slotIds) => CLOUD_ROUTE && inference.readLayoutCloud ? inference.readLayoutCloud(prompt, slotIds) : inference.readLayout(prompt, slotIds),
       ...layoutRead,
-      paceMs: PACE_MS,
+      paceMs: CLOUD_ROUTE ? Math.max(PACE_MS, 4100) : PACE_MS,
       onProgress: (current, total) => { status.textContent = `${label} · document ${current} of ${total} · paced under the free-tier limit of 15 requests per minute.`; },
     });
     const { summary, rows } = latestLayoutBenchmark;
