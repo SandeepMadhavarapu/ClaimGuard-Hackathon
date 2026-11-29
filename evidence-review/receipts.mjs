@@ -124,6 +124,8 @@ export function requestOutcome(step) {
 }
 
 export function egressManifest(steps) {
+  // A layout read can carry label checks: one more identifier-free request per unfamiliar label.
+  steps = steps.flatMap(step => [step, ...(step.labelChecks ?? []).map(check => ({ ...check, step: `${step.step ?? "Layout read"} · label check` }))]);
   const modelRequests = steps.filter(step => step.requestSha256).map(step => ({
     step: step.step, outcome: requestOutcome(step), route: step.route ?? null, bytes: step.requestBytes ?? null,
     sha256: step.requestSha256, identifiers: step.identifiersInRequest ?? null,

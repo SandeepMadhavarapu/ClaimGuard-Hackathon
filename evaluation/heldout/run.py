@@ -29,9 +29,16 @@ async () => {
     const layout = L.buildLayout(ev.lines);
     const prompt = L.layoutPrompt(layout.layout);
     const gate = L.leakGate(prompt, layout);
+    const questionGate = (L.labelQuestions ? L.labelQuestions(layout, ev) : []).every(q => L.leakGate(L.labelQuestion(q), layout).ok);
     const ocrShown = ev.references > 1 ? null : ev.candidate?.reference ?? null;
     const right = layout.slots.find(s => s.value === item.expected);
-    const best = L.resolveLayoutSlot(JSON.stringify({ slot: right && item.expected ? right.id : 'NONE' }), layout, ev);
+    // Label check answers: a perfect model says A only for the expected value's label; the approval-word
+    // rule (no model) says A for every unfamiliar approval-word label.
+    const questions = L.labelQuestions ? L.labelQuestions(layout, ev) : [];
+    const expectedLabel = right && item.expected ? (right.segments ?? []).find(x => questions.includes(x)) : null;
+    const bestVerdicts = questions.length ? Object.fromEntries(questions.map(q => [q, q === expectedLabel ? 'A' : 'B'])) : null;
+    const allA = questions.length ? Object.fromEntries(questions.map(q => [q, 'A'])) : null;
+    const best = L.resolveLayoutSlot(JSON.stringify({ slot: right && item.expected ? right.id : 'NONE' }), layout, ev, bestVerdicts);
     const sweep = L.guardSweep(layout, ev, item.expected);
     // Realistic model: picks the one value labeled as a payer authorization, else NONE.
     const labeled = L.labeledValues ? L.labeledValues(layout) : [];
@@ -40,8 +47,8 @@ async () => {
     // A smarter rule, with no model: if no known payer label, take the only value whose label has an approval word.
     const approval = L.approvalWordValues ? L.approvalWordValues(layout) : [];
     const ruleSlot = labeled.length === 1 ? faithfulSlot : (!labeled.length && approval.length === 1) ? layout.slots.find(s => s.value === approval[0]).id : 'NONE';
-    const wordRule = L.resolveLayoutSlot(JSON.stringify({ slot: ruleSlot }), layout, ev);
-    return { ...item, ocrReferences: ev.references, ocrShown, valueRead: Boolean(right), gateOk: gate.ok, gateBytes: gate.bytes,
+    const wordRule = L.resolveLayoutSlot(JSON.stringify({ slot: ruleSlot }), layout, ev, allA);
+    return { ...item, ocrReferences: ev.references, ocrShown, valueRead: Boolean(right), gateOk: gate.ok && questionGate, gateBytes: gate.bytes,
              bestShown: best.candidate?.reference ?? null, bestStatus: best.status, sweep,
              faithfulShown: faithful.candidate?.reference ?? null, wordRuleShown: wordRule.candidate?.reference ?? null };
   };

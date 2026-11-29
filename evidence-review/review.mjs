@@ -663,7 +663,7 @@ async function readPrivateLayout() {
   el("layout-request").hidden = true;
   localStatus.textContent = "Reading the scan with local OCR, then removing identifier values.";
   try {
-    const [{ readScanLayoutEvidence }, { buildLayout, layoutPrompt, resolveLayoutSlot, leakGate, sha256Hex }] = await Promise.all([
+    const [{ readScanLayoutEvidence }, { buildLayout, layoutPrompt, resolveLayoutSlot, leakGate, sha256Hex, labelQuestions, labelQuestion, parseLabelAnswer }] = await Promise.all([
       import("./ocr-evidence.mjs"), import("./layout-read.mjs"),
     ]);
     const evidence = await readScanLayoutEvidence(image);
@@ -686,10 +686,25 @@ async function readPrivateLayout() {
     }
     localStatus.textContent = "Asking Gemini for the slot · on-device first, cloud fallback.";
     const response = await inference.readLayout(prompt, layout.slots.map(slot => slot.id));
-    const decision = resolveLayoutSlot(response.text, layout, evidence);
+    // Unfamiliar labels: ask about each label on its own, with only its form words.
+    let verdicts = null;
+    const labelChecks = [];
+    for (const label of labelQuestions(layout, evidence)) {
+      const question = labelQuestion(label);
+      const check = leakGate(question, layout);
+      if (!check.ok) { labelChecks.push({ label, blocked: "leak gate", requestBytes: check.bytes, identifiersInRequest: check.identifiers }); continue; }
+      localStatus.textContent = `Asking about the label "${label}" · on-device first, cloud fallback.`;
+      const answer = await inference.askLabel(question);
+      verdicts ??= {};
+      verdicts[label] = parseLabelAnswer(answer.text);
+      labelChecks.push({ label, answer: verdicts[label], route: answer.source, ms: answer.duration, requestBytes: check.bytes,
+        requestSha256: await sha256Hex(question), identifiersInRequest: check.identifiers });
+    }
+    if (labelChecks.length) verdicts ??= {};
+    const decision = resolveLayoutSlot(response.text, layout, evidence, verdicts);
     let [message, outcome] = layoutMessages[decision.status];
     if (decision.status === "review" && decision.semantic) {
-      message = `${message} The label ("${decision.label}") is not one ClaimGuard knows: the model read it as the payer's approval. Check the label on the scan.`;
+      message = `${message} The label ("${decision.label}") is not one ClaimGuard knows: asked about on its own, the model said it is the payer's approval. Check the label on the scan.`;
     }
     if (decision.status === "lookalike") {
       const which = decision.lookalikes.map(item => `character ${item.position} reads as ${item.read} but is shaped like the letter ${item.looksLike}`).join("; ");
@@ -701,7 +716,8 @@ async function readPrivateLayout() {
     present(decision.candidate, "Confirmed after private layout read", `Gemini slot ${decision.pick} + local OCR`, decision.box);
     setOutcome(nextStepCode(decision.status));
     return { ...step, route: response.source, ms: response.duration, modelPick: decision.pick ?? null,
-      guard: decision.status, shownForConfirmation: decision.candidate?.reference ?? null, outcomeCode: nextStepCode(decision.status) };
+      guard: decision.status, shownForConfirmation: decision.candidate?.reference ?? null, outcomeCode: nextStepCode(decision.status),
+      ...(labelChecks.length ? { labelChecks } : {}) };
   } catch (error) {
     recordTrace("Read private layout", "UNCONFIRMED", "Inference unavailable");
     const limited = rateLimitDelayMs(error) !== null;
@@ -1092,6 +1108,7 @@ async function runLayout(fixtures, readSample, label) {
       readLayoutEvidence: ocr.readScanLayoutEvidence,
       // ?route=cloud sends the same layout prompt to the cloud model only, for the on-device vs cloud comparison.
       readLayout: (prompt, slotIds) => CLOUD_ROUTE && inference.readLayoutCloud ? inference.readLayoutCloud(prompt, slotIds) : inference.readLayout(prompt, slotIds),
+      askLabel: prompt => CLOUD_ROUTE && inference.askLabelCloud ? inference.askLabelCloud(prompt) : inference.askLabel(prompt),
       ...layoutRead,
       paceMs: CLOUD_ROUTE ? Math.max(PACE_MS, 4100) : PACE_MS,
       onProgress: (current, total) => { status.textContent = `${label} · document ${current} of ${total} · paced under the free-tier limit of 15 requests per minute.`; },

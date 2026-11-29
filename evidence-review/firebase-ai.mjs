@@ -1,5 +1,5 @@
 import { NEXT_STEP_LANGUAGES, PUBLIC_PROMPT, nextStepPrompt } from "./evidence.mjs";
-import { SLOT_SCHEMA, slotSchema } from "./layout-read.mjs";
+import { LABEL_SCHEMA, SLOT_SCHEMA, slotSchema } from "./layout-read.mjs";
 
 export const CLOUD_MODEL = "gemini-3.5-flash-lite";
 
@@ -137,6 +137,20 @@ export async function setupInference() {
     return cloudLayoutModels.get(key);
   }
 
+  let labelModel, cloudLabelModel;
+  const labelCloudParams = { model: CLOUD_MODEL, generationConfig: { responseMimeType: "application/json", responseJsonSchema: LABEL_SCHEMA, temperature: 0 } };
+  function labelCheckModel() {
+    if (!InferenceMode.PREFER_ON_DEVICE) throw new Error("Hybrid inference unavailable");
+    return labelModel ??= getGenerativeModel(ai, {
+      mode: InferenceMode.PREFER_ON_DEVICE,
+      onDeviceParams: {
+        createOptions: { expectedInputs: [{ type: "text", languages: ["en"] }], expectedOutputs: [{ type: "text", languages: ["en"] }] },
+        promptOptions: { responseConstraint: LABEL_SCHEMA },
+      },
+      inCloudParams: labelCloudParams,
+    });
+  }
+
   function hybridModel() {
     if (!InferenceMode.PREFER_ON_DEVICE) throw new Error("Hybrid inference unavailable");
     return hybrid ??= getGenerativeModel(ai, { mode: InferenceMode.PREFER_ON_DEVICE });
@@ -171,6 +185,8 @@ export async function setupInference() {
     extractScan: async inlineData => extractOnDevice([extractionInstructions, { inlineData }]),
     readLayout: (prompt, slotIds = []) => generate(layoutModel(slotIds), prompt, "ON_DEVICE", "IN_CLOUD"),
     readLayoutCloud: (prompt, slotIds = []) => generate(cloudLayoutModel(slotIds), prompt, "IN_CLOUD"),
+    askLabel: prompt => generate(labelCheckModel(), prompt, "ON_DEVICE", "IN_CLOUD"),
+    askLabelCloud: prompt => generate(cloudLabelModel ??= getGenerativeModel(ai, { mode: InferenceMode.ONLY_IN_CLOUD, inCloudParams: labelCloudParams }), prompt, "IN_CLOUD"),
     explain: () => generate(cloud, PUBLIC_PROMPT, "IN_CLOUD"),
     explainHybrid: async () => generate(hybridModel(), PUBLIC_PROMPT, "ON_DEVICE", "IN_CLOUD"),
     // Only a fixed outcome code and its public checklist are sent; the code is validated first.

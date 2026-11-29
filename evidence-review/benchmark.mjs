@@ -244,7 +244,7 @@ export function shareableBenchmark(...runs) {
         sample: row.sample, sampleSha256: row.sampleSha256 ?? null, inferenceSource: row.inferenceSource ?? null,
         milliseconds: row.inferenceMs ?? null, pick: row.pick ?? null, decision: row.decision ?? null,
         outcome: row.outcome, lostAt: row.lostAt ?? null, wrongProposalBlocked: row.wrongProposalBlocked ?? false,
-        sweep: row.sweep ?? null,
+        sweep: row.sweep ?? null, ...(row.labelChecks ? { labelChecks: row.labelChecks } : {}),
       })),
     } : null,
   };
@@ -305,6 +305,7 @@ export function scoreLayoutCase(fixture, { evidence, layout, pick, decision, res
 
 export async function runLayoutBenchmark({
   readSample, readLayoutEvidence, readLayout, buildLayout, layoutPrompt, resolveLayoutSlot, guardSweep, leakGate, onProgress,
+  labelQuestions, labelQuestion, parseLabelAnswer, askLabel,
   fixtures = BENCHMARK_CASES, paceMs = 0, wait,
 }) {
   let lastCall = 0;
@@ -329,8 +330,27 @@ export async function runLayoutBenchmark({
       lastCall = Date.now();
       const response = await withRateLimitRetry(() => readLayout(prompt, layout.slots.map(slot => slot.id)), { wait: sleep });
       if (!["ON_DEVICE", "IN_CLOUD"].includes(response.source)) throw new Error("Unverified inference source");
-      const decision = resolveLayoutSlot(response.text, layout, evidence);
-      rows.push({ ...scoreLayoutCase(fixture, { evidence, layout, pick: decision.pick, decision, response }), sweep, sampleSha256 });
+      // Unfamiliar labels: one identifier-free question per label, each through the same leak gate.
+      let verdicts = null;
+      const labelChecks = [];
+      const questions = askLabel && labelQuestions ? labelQuestions(layout, evidence) : [];
+      if (questions.length) {
+        verdicts = {};
+        for (const label of questions) {
+          const question = labelQuestion(label);
+          if (leakGate && !leakGate(question, layout).ok) throw new Error("Leak gate blocked the call");
+          const wait2 = paceMs - (Date.now() - lastCall);
+          if (wait2 > 0) await sleep(wait2);
+          lastCall = Date.now();
+          const answer = await withRateLimitRetry(() => askLabel(question), { wait: sleep });
+          if (!["ON_DEVICE", "IN_CLOUD"].includes(answer.source)) throw new Error("Unverified inference source");
+          verdicts[label] = parseLabelAnswer(answer.text);
+          labelChecks.push({ label, answer: verdicts[label], source: answer.source, ms: Number.isFinite(answer.duration) ? Math.round(answer.duration) : null });
+        }
+      }
+      const decision = resolveLayoutSlot(response.text, layout, evidence, verdicts);
+      rows.push({ ...scoreLayoutCase(fixture, { evidence, layout, pick: decision.pick, decision, response }), sweep, sampleSha256,
+        ...(labelChecks.length ? { labelChecks } : {}) });
     } catch {
       rows.push({ ...baseRow(fixture), outcome: "Inference error", lostAt: "Inference", sweep, sampleSha256 });
     }
@@ -354,6 +374,10 @@ export async function runLayoutBenchmark({
       counts: count("outcome"),
       lostAt: count("lostAt"),
       routes: count("inferenceSource"),
+      labelChecks: rows.flatMap(row => row.labelChecks ?? []).reduce((totals, check) => {
+        totals[check.source] = (totals[check.source] ?? 0) + 1;
+        return totals;
+      }, {}),
       wrongProposalsBlocked: rows.filter(row => row.wrongProposalBlocked).length,
       guardSweep: {
         scans: rows.filter(row => row.sweep).length,
