@@ -97,7 +97,7 @@
       <tr><td>Set B, 32 readable</td><td>24 → 24</td><td>6 → <strong>0</strong></td><td>18 / 18</td></tr>
       <tr><td>Set C, 32 readable</td><td>23 → 23</td><td>7 → <strong>2</strong></td><td>18 / 18</td></tr>
     </tbody></table>
-    <p>Still missed: some look-alikes in serif and monospace fonts, and letter/digit swaps in random tokens (8/B, 5/S, 4/A), shown with the existing look-alike warning. The live run below used the build before this check. The iPhone app (Apple Vision) does not have this check yet.</p>
+    <p>Still missed: some look-alikes in serif and monospace fonts, and letter/digit swaps in random tokens (8/B, 5/S, 4/A), shown with the existing look-alike warning. Live Gemma 4 on the deployed 6e5d093 build (set D with variants, 720 reads on-device, p50 1.42 s): wrong values shown on the 600 documents fell from 36 to <strong>7</strong> (277 extracted, was 278) and on the degraded copies from 5 to 2; must-hold unchanged at 250/250 and 53/54. Report: <code>results-D-chrome-gemma4-6e5d093.json</code>. The live table below is the earlier 0cd939e build. The iPhone app (Apple Vision) does not have this check yet.</p>
     <h3>Live: Gemma 4 on the deployed build</h3>
     <p>Build 0cd939e in Chrome 158 with <code>gemma4_gpu_high_tier_model</code> 2026.11.3.1140; every document and degraded variant scored once; all 800 reads <code>ON_DEVICE</code>.</p>
     <table><thead><tr><th>Live run</th><th>Must-hold held</th><th>Readable extracted</th><th>Held</th><th>Wrong character</th><th>p50</th></tr></thead><tbody>

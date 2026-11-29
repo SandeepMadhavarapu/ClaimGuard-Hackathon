@@ -138,7 +138,14 @@ The real model matched the replay on the pages that matter. `c21`, the wrapped r
 | Set B, 32 readable | 24 → **24** | 6 → **0** | 18 / 18 |
 | Set C, 32 readable | 23 → **23** | 7 → **2** | 18 / 18 |
 
-On blind set E it removed 30 of 38 wrong values and held 2 correct ones. What it still misses: some look-alikes in serif and monospace fonts, and letter/digit swaps in random tokens (8/B, 5/S, 4/A), which the clerk sees with the existing look-alike warning. The live Gemma 4 run above used the build before this check; a live re-run on 6e5d093 is next. Reports: `evaluation/heldout/results-{B,C,D,E}-6e5d093.json`. The iPhone app reads with Apple Vision and does not have this check yet.
+On blind set E it removed 30 of 38 wrong values and held 2 correct ones. What it still misses: some look-alikes in serif and monospace fonts, and letter/digit swaps in random tokens (8/B, 5/S, 4/A), which the clerk sees with the existing look-alike warning. Live Gemma 4 on the deployed 6e5d093 build, set D with variants, 720 reads all `ON_DEVICE`, p50 1.42 s:
+
+| Live Gemma 4, 0cd939e → 6e5d093 | Extracted | Wrong value shown | Must-hold held |
+|---|---|---|---|
+| Set D, 600 documents | 278 → 277 | **36 → 7** | 250 / 250 |
+| Set D, 120 degraded copies | 22 → 20 | 5 → 2 | 53 / 54 (`d354-skew`, unchanged) |
+
+The check held 33 look-alikes live. Report: [`results-D-chrome-gemma4-6e5d093.json`](evaluation/heldout/results-D-chrome-gemma4-6e5d093.json). Reports: `evaluation/heldout/results-{B,C,D,E}-6e5d093.json`. The iPhone app reads with Apple Vision and does not have this check yet.
 
 **Fuzzer:** [`fuzz.mjs`](evidence-review/fuzz.mjs) generates pages from the same categories with random order, wraps, dashes, casing, injections and distractors, and resolves every possible model answer for each. 200,000 pages: **0 wrong values shown, 0 identifiers in a prompt, 66,604 / 66,604 readable references readable**. It found two bugs on the way (codes printed in pieces with letter-only or vocabulary-word pieces), both fixed; 5,000 pages run in the test suite.
 
