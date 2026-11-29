@@ -208,7 +208,14 @@ On the blind set the model finds 129 references the label rule can't (26), while
 | **Gemma 4 + four-answer label check** | **120 / 170** | 5 | **1 / 130** |
 | Same run, 60 degraded copies | 21 / 39 | 3 | 0 / 21 |
 
-Every one of those 9 errors was fixed afterwards, so set I is not blind for the fixes: the one wrong offer was a page with two letters both labeled "Payer clearance ref" where OCR read only one value (a payer label printed twice now holds the page), and the 8 wrong values were OCR misreads of mixed letter-and-digit codes (see the OCR checks below). Replaying the same model answers on the final code, all 9 are held. Every shown value still waits for the clerk, and on these pages the clerk is told which label the model read. All 662 label questions on set H were answered on the device. Reports: `evaluation/heldout/results-{F,G,H}-*.json`; the no-model rules are in `results-H-c3792a4.json`.
+Every one of those 9 errors was fixed afterwards, so set I is not blind for the fixes: the one wrong offer was a page with two letters both labeled "Payer clearance ref" where OCR read only one value (a payer label printed twice now holds the page), and the 8 wrong values were OCR misreads of mixed letter-and-digit codes (see the OCR checks below). Replaying the same model answers on the final code, all 9 are held. Then set I live again on the final build (55152f6, 360 reads and 838 label questions, all on the device):
+
+| Set I live, final build | Correct | Wrong value shown | Must-hold wrongly offered |
+|---|---|---|---|
+| **300 documents** | **109 / 170** (label rule: 25) | **0** | **0 / 130** |
+| 60 degraded copies | 19 / 39 | 1 (a low-resolution copy) | 0 / 21 |
+
+Report: [`results-I-chrome-gemma4-55152f6.json`](evaluation/heldout/results-I-chrome-gemma4-55152f6.json). The stricter checks cost recall (120 → 109 on the documents): those pages are held for the clerk to type, not shown wrong. Every shown value still waits for the clerk, and on these pages the clerk is told which label the model read. All 662 label questions on set H were answered on the device. Reports: `evaluation/heldout/results-{F,G,H}-*.json`; the no-model rules are in `results-H-c3792a4.json`.
 
 **On-device vs cloud.** The same layout prompt was sent to the cloud only (`?route=cloud`). It is safe to send because it holds no identifier values. On set B the two routes gave identical results: 41 / 56 correct, 1 wrong, 24 / 24 held, on-device at 1.5 s per read ([device](evaluation/heldout/results-B-chrome-gemma4-c3792a4.json), [cloud](evaluation/heldout/results-B-cloud-be3f3bd.json)). On unfamiliar labels the cloud model picks far better than the on-device model (set F: 2 vs 39 must-hold wrongly offered, 0.7 s vs 2.4 s); the two-question check brings the device to the same 2 while keeping every request on the laptop. A cloud run of set G stopped at the free tier's daily request limit, so it is not reported.
 
