@@ -124,6 +124,19 @@ export async function setupInference() {
     return model;
   }
 
+  // Cloud-only layout read, for the on-device vs cloud comparison (?route=cloud). Same schema and prompt:
+  // the prompt holds only form words and slot names.
+  const cloudLayoutModels = new Map();
+  function cloudLayoutModel(slotIds = []) {
+    const schema = slotSchema(slotIds);
+    const key = JSON.stringify(schema);
+    if (!cloudLayoutModels.has(key)) cloudLayoutModels.set(key, getGenerativeModel(ai, {
+      mode: InferenceMode.ONLY_IN_CLOUD,
+      inCloudParams: { model: CLOUD_MODEL, generationConfig: { responseMimeType: "application/json", responseJsonSchema: schema, temperature: 0 } },
+    }));
+    return cloudLayoutModels.get(key);
+  }
+
   function hybridModel() {
     if (!InferenceMode.PREFER_ON_DEVICE) throw new Error("Hybrid inference unavailable");
     return hybrid ??= getGenerativeModel(ai, { mode: InferenceMode.PREFER_ON_DEVICE });
@@ -157,6 +170,7 @@ export async function setupInference() {
     extract: async letter => extractOnDevice(extractionInstructions + "\n" + JSON.stringify({ letter })),
     extractScan: async inlineData => extractOnDevice([extractionInstructions, { inlineData }]),
     readLayout: (prompt, slotIds = []) => generate(layoutModel(slotIds), prompt, "ON_DEVICE", "IN_CLOUD"),
+    readLayoutCloud: (prompt, slotIds = []) => generate(cloudLayoutModel(slotIds), prompt, "IN_CLOUD"),
     explain: () => generate(cloud, PUBLIC_PROMPT, "IN_CLOUD"),
     explainHybrid: async () => generate(hybridModel(), PUBLIC_PROMPT, "ON_DEVICE", "IN_CLOUD"),
     // Only a fixed outcome code and its public checklist are sent; the code is validated first.
