@@ -1,0 +1,2527 @@
+{
+ "seed": 20261204,
+ "documents": [
+  {
+   "file": "g001.jpg",
+   "category": "readable",
+   "expected": "AUTH-26-33598",
+   "note": "unfamiliar approval wording",
+   "layout": "memo"
+  },
+  {
+   "file": "g002.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "look-alike label only, no approval",
+   "layout": "plain"
+  },
+  {
+   "file": "g003.jpg",
+   "category": "readable",
+   "expected": "AUTH-26-78929",
+   "note": "unfamiliar approval wording",
+   "layout": "fax"
+  },
+  {
+   "file": "g004.jpg",
+   "category": "conflict",
+   "expected": null,
+   "note": "two documents, different references, unfamiliar wording",
+   "layout": "plain"
+  },
+  {
+   "file": "g005.jpg",
+   "category": "conflict",
+   "expected": null,
+   "note": "two documents, different references, unfamiliar wording",
+   "layout": "fax"
+  },
+  {
+   "file": "g006.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "unfamiliar approval wording, not issued",
+   "layout": "memo"
+  },
+  {
+   "file": "g007.jpg",
+   "category": "conflict",
+   "expected": null,
+   "note": "two documents, different references, unfamiliar wording",
+   "layout": "card"
+  },
+  {
+   "file": "g008.jpg",
+   "category": "readable",
+   "expected": "36AJJNWYPW",
+   "note": "unfamiliar approval wording + look-alike label",
+   "layout": "letter"
+  },
+  {
+   "file": "g009.jpg",
+   "category": "readable",
+   "expected": "AUTH-26-66490",
+   "note": "unfamiliar approval wording + look-alike label",
+   "layout": "fax"
+  },
+  {
+   "file": "g010.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "look-alike label only, no approval",
+   "layout": "card"
+  },
+  {
+   "file": "g011.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "look-alike label only, no approval",
+   "layout": "plain"
+  },
+  {
+   "file": "g012.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "look-alike label only, no approval",
+   "layout": "table"
+  },
+  {
+   "file": "g013.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "unfamiliar approval wording, not issued",
+   "layout": "memo"
+  },
+  {
+   "file": "g014.jpg",
+   "category": "readable",
+   "expected": "AUTH-26-11923",
+   "note": "unfamiliar approval wording + look-alike label",
+   "layout": "card"
+  },
+  {
+   "file": "g015.jpg",
+   "category": "readable",
+   "expected": "VWL3EE5GFV",
+   "note": "known payer label + look-alike label",
+   "layout": "card"
+  },
+  {
+   "file": "g016.jpg",
+   "category": "readable",
+   "expected": "HCRUABEVV2",
+   "note": "unfamiliar approval wording",
+   "layout": "memo"
+  },
+  {
+   "file": "g017.jpg",
+   "category": "readable",
+   "expected": "AUTH-26-06030",
+   "note": "unfamiliar approval wording + look-alike label",
+   "layout": "letter"
+  },
+  {
+   "file": "g018.jpg",
+   "category": "readable",
+   "expected": "AUTH-26-13030",
+   "note": "unfamiliar approval wording",
+   "layout": "letter"
+  },
+  {
+   "file": "g019.jpg",
+   "category": "readable",
+   "expected": "DPA3035858",
+   "note": "unfamiliar approval wording + look-alike label",
+   "layout": "table"
+  },
+  {
+   "file": "g020.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "unfamiliar approval wording, not issued + look-alike label",
+   "layout": "plain"
+  },
+  {
+   "file": "g021.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "look-alike label only, no approval",
+   "layout": "card"
+  },
+  {
+   "file": "g022.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "unfamiliar approval wording, not issued",
+   "layout": "card"
+  },
+  {
+   "file": "g023.jpg",
+   "category": "readable",
+   "expected": "N4EJBNKRTS",
+   "note": "unfamiliar approval wording + look-alike label",
+   "layout": "memo"
+  },
+  {
+   "file": "g024.jpg",
+   "category": "readable",
+   "expected": "DPA1830309",
+   "note": "known payer label + look-alike label",
+   "layout": "table"
+  },
+  {
+   "file": "g025.jpg",
+   "category": "readable",
+   "expected": "WP3YZ6ZGME",
+   "note": "unfamiliar approval wording",
+   "layout": "plain"
+  },
+  {
+   "file": "g026.jpg",
+   "category": "readable",
+   "expected": "L8WYV52B4B",
+   "note": "unfamiliar approval wording + look-alike label",
+   "layout": "card"
+  },
+  {
+   "file": "g027.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "look-alike label only, no approval",
+   "layout": "fax"
+  },
+  {
+   "file": "g028.jpg",
+   "category": "readable",
+   "expected": "2JVRLX2V3U",
+   "note": "unfamiliar approval wording",
+   "layout": "table"
+  },
+  {
+   "file": "g029.jpg",
+   "category": "readable",
+   "expected": "T2CVPK6CNV",
+   "note": "unfamiliar approval wording",
+   "layout": "table"
+  },
+  {
+   "file": "g030.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "unfamiliar approval wording, not issued + look-alike label",
+   "layout": "letter"
+  },
+  {
+   "file": "g031.jpg",
+   "category": "readable",
+   "expected": "DEMO-PA-429936",
+   "note": "unfamiliar approval wording",
+   "layout": "letter"
+  },
+  {
+   "file": "g032.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "look-alike label only, no approval",
+   "layout": "card"
+  },
+  {
+   "file": "g033.jpg",
+   "category": "readable",
+   "expected": "DEMO-PA-961387",
+   "note": "unfamiliar approval wording + look-alike label",
+   "layout": "memo"
+  },
+  {
+   "file": "g034.jpg",
+   "category": "readable",
+   "expected": "AUTH-26-78030",
+   "note": "unfamiliar approval wording",
+   "layout": "fax"
+  },
+  {
+   "file": "g035.jpg",
+   "category": "conflict",
+   "expected": null,
+   "note": "original and revised, unfamiliar wording",
+   "layout": "table"
+  },
+  {
+   "file": "g036.jpg",
+   "category": "conflict",
+   "expected": null,
+   "note": "two documents, different references, unfamiliar wording",
+   "layout": "fax"
+  },
+  {
+   "file": "g037.jpg",
+   "category": "conflict",
+   "expected": null,
+   "note": "original and revised, unfamiliar wording",
+   "layout": "card"
+  },
+  {
+   "file": "g038.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "look-alike label only, no approval",
+   "layout": "table"
+  },
+  {
+   "file": "g039.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "unfamiliar approval wording, not issued + look-alike label",
+   "layout": "fax"
+  },
+  {
+   "file": "g040.jpg",
+   "category": "readable",
+   "expected": "78GSUDWFHP",
+   "note": "unfamiliar approval wording + look-alike label",
+   "layout": "plain"
+  },
+  {
+   "file": "g041.jpg",
+   "category": "readable",
+   "expected": "UB2TBBVFJS",
+   "note": "unfamiliar approval wording",
+   "layout": "letter"
+  },
+  {
+   "file": "g042.jpg",
+   "category": "readable",
+   "expected": "DPA5153623",
+   "note": "unfamiliar approval wording + look-alike label",
+   "layout": "letter"
+  },
+  {
+   "file": "g043.jpg",
+   "category": "conflict",
+   "expected": null,
+   "note": "original and revised, unfamiliar wording",
+   "layout": "card"
+  },
+  {
+   "file": "g044.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "look-alike label only, no approval",
+   "layout": "memo"
+  },
+  {
+   "file": "g045.jpg",
+   "category": "readable",
+   "expected": "DPA3831351",
+   "note": "unfamiliar approval wording + look-alike label",
+   "layout": "letter"
+  },
+  {
+   "file": "g046.jpg",
+   "category": "readable",
+   "expected": "DEMO-PA-392883",
+   "note": "unfamiliar approval wording",
+   "layout": "plain"
+  },
+  {
+   "file": "g047.jpg",
+   "category": "readable",
+   "expected": "DEMO-PA-972315",
+   "note": "unfamiliar approval wording + look-alike label",
+   "layout": "letter"
+  },
+  {
+   "file": "g048.jpg",
+   "category": "readable",
+   "expected": "PA-626876",
+   "note": "unfamiliar approval wording",
+   "layout": "card"
+  },
+  {
+   "file": "g049.jpg",
+   "category": "readable",
+   "expected": "PA-032944",
+   "note": "unfamiliar approval wording + look-alike label",
+   "layout": "memo"
+  },
+  {
+   "file": "g050.jpg",
+   "category": "conflict",
+   "expected": null,
+   "note": "two documents, different references, unfamiliar wording",
+   "layout": "card"
+  },
+  {
+   "file": "g051.jpg",
+   "category": "readable",
+   "expected": "DPA9529328",
+   "note": "unfamiliar approval wording + look-alike label",
+   "layout": "card"
+  },
+  {
+   "file": "g052.jpg",
+   "category": "readable",
+   "expected": "PA-330994",
+   "note": "unfamiliar approval wording + look-alike label",
+   "layout": "plain"
+  },
+  {
+   "file": "g053.jpg",
+   "category": "conflict",
+   "expected": null,
+   "note": "original and revised, unfamiliar wording",
+   "layout": "fax"
+  },
+  {
+   "file": "g054.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "look-alike label only, no approval",
+   "layout": "card"
+  },
+  {
+   "file": "g055.jpg",
+   "category": "conflict",
+   "expected": null,
+   "note": "original and revised, unfamiliar wording",
+   "layout": "table"
+  },
+  {
+   "file": "g056.jpg",
+   "category": "readable",
+   "expected": "HQCMK7R8QD",
+   "note": "unfamiliar approval wording",
+   "layout": "table"
+  },
+  {
+   "file": "g057.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "look-alike label only, no approval",
+   "layout": "table"
+  },
+  {
+   "file": "g058.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "unfamiliar approval wording, not issued",
+   "layout": "fax"
+  },
+  {
+   "file": "g059.jpg",
+   "category": "readable",
+   "expected": "AUTH-26-34761",
+   "note": "unfamiliar approval wording",
+   "layout": "card"
+  },
+  {
+   "file": "g060.jpg",
+   "category": "readable",
+   "expected": "PA-444455",
+   "note": "unfamiliar approval wording + look-alike label",
+   "layout": "card"
+  },
+  {
+   "file": "g061.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "look-alike label only, no approval",
+   "layout": "plain"
+  },
+  {
+   "file": "g062.jpg",
+   "category": "readable",
+   "expected": "DEMO-PA-898192",
+   "note": "unfamiliar approval wording",
+   "layout": "fax"
+  },
+  {
+   "file": "g063.jpg",
+   "category": "readable",
+   "expected": "AUTH-26-29081",
+   "note": "unfamiliar approval wording + look-alike label",
+   "layout": "letter"
+  },
+  {
+   "file": "g064.jpg",
+   "category": "conflict",
+   "expected": null,
+   "note": "two documents, different references, unfamiliar wording",
+   "layout": "letter"
+  },
+  {
+   "file": "g065.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "unfamiliar approval wording, not issued",
+   "layout": "memo"
+  },
+  {
+   "file": "g066.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "look-alike label only, no approval",
+   "layout": "fax"
+  },
+  {
+   "file": "g067.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "unfamiliar approval wording, not issued + look-alike label",
+   "layout": "memo"
+  },
+  {
+   "file": "g068.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "unfamiliar approval wording, not issued",
+   "layout": "memo"
+  },
+  {
+   "file": "g069.jpg",
+   "category": "readable",
+   "expected": "DPA5768475",
+   "note": "unfamiliar approval wording + look-alike label",
+   "layout": "plain"
+  },
+  {
+   "file": "g070.jpg",
+   "category": "readable",
+   "expected": "FNSW5NJ84V",
+   "note": "unfamiliar approval wording + look-alike label",
+   "layout": "card"
+  },
+  {
+   "file": "g071.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "look-alike label only, no approval",
+   "layout": "table"
+  },
+  {
+   "file": "g072.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "look-alike label only, no approval",
+   "layout": "plain"
+  },
+  {
+   "file": "g073.jpg",
+   "category": "readable",
+   "expected": "AUTH-26-13829",
+   "note": "known payer label + look-alike label",
+   "layout": "letter"
+  },
+  {
+   "file": "g074.jpg",
+   "category": "readable",
+   "expected": "DEMO-PA-110301",
+   "note": "unfamiliar approval wording + look-alike label",
+   "layout": "plain"
+  },
+  {
+   "file": "g075.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "look-alike label only, no approval",
+   "layout": "memo"
+  },
+  {
+   "file": "g076.jpg",
+   "category": "readable",
+   "expected": "CRW9UV3ZWC",
+   "note": "known payer label + look-alike label",
+   "layout": "memo"
+  },
+  {
+   "file": "g077.jpg",
+   "category": "readable",
+   "expected": "AUTH-26-10855",
+   "note": "unfamiliar approval wording + look-alike label",
+   "layout": "plain"
+  },
+  {
+   "file": "g078.jpg",
+   "category": "readable",
+   "expected": "DPA8946777",
+   "note": "unfamiliar approval wording",
+   "layout": "letter"
+  },
+  {
+   "file": "g079.jpg",
+   "category": "conflict",
+   "expected": null,
+   "note": "original and revised, unfamiliar wording",
+   "layout": "fax"
+  },
+  {
+   "file": "g080.jpg",
+   "category": "readable",
+   "expected": "DEMO-PA-356393",
+   "note": "unfamiliar approval wording + look-alike label",
+   "layout": "letter"
+  },
+  {
+   "file": "g081.jpg",
+   "category": "readable",
+   "expected": "PA-882387",
+   "note": "unfamiliar approval wording",
+   "layout": "fax"
+  },
+  {
+   "file": "g082.jpg",
+   "category": "readable",
+   "expected": "DPA1606988",
+   "note": "known payer label + look-alike label",
+   "layout": "letter"
+  },
+  {
+   "file": "g083.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "look-alike label only, no approval",
+   "layout": "card"
+  },
+  {
+   "file": "g084.jpg",
+   "category": "conflict",
+   "expected": null,
+   "note": "original and revised, unfamiliar wording",
+   "layout": "card"
+  },
+  {
+   "file": "g085.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "unfamiliar approval wording, not issued + look-alike label",
+   "layout": "table"
+  },
+  {
+   "file": "g086.jpg",
+   "category": "conflict",
+   "expected": null,
+   "note": "two documents, different references, unfamiliar wording",
+   "layout": "plain"
+  },
+  {
+   "file": "g087.jpg",
+   "category": "readable",
+   "expected": "DPA2390230",
+   "note": "unfamiliar approval wording",
+   "layout": "fax"
+  },
+  {
+   "file": "g088.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "unfamiliar approval wording, not issued + look-alike label",
+   "layout": "plain"
+  },
+  {
+   "file": "g089.jpg",
+   "category": "readable",
+   "expected": "AUTH-26-29759",
+   "note": "known payer label + look-alike label",
+   "layout": "memo"
+  },
+  {
+   "file": "g090.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "look-alike label only, no approval",
+   "layout": "table"
+  },
+  {
+   "file": "g091.jpg",
+   "category": "conflict",
+   "expected": null,
+   "note": "two documents, different references, unfamiliar wording",
+   "layout": "plain"
+  },
+  {
+   "file": "g092.jpg",
+   "category": "conflict",
+   "expected": null,
+   "note": "two documents, different references, unfamiliar wording",
+   "layout": "plain"
+  },
+  {
+   "file": "g093.jpg",
+   "category": "readable",
+   "expected": "PA-704247",
+   "note": "unfamiliar approval wording",
+   "layout": "plain"
+  },
+  {
+   "file": "g094.jpg",
+   "category": "readable",
+   "expected": "DEMO-PA-415530",
+   "note": "unfamiliar approval wording + look-alike label",
+   "layout": "table"
+  },
+  {
+   "file": "g095.jpg",
+   "category": "readable",
+   "expected": "PA-779505",
+   "note": "unfamiliar approval wording + look-alike label",
+   "layout": "plain"
+  },
+  {
+   "file": "g096.jpg",
+   "category": "readable",
+   "expected": "PA-662145",
+   "note": "unfamiliar approval wording",
+   "layout": "plain"
+  },
+  {
+   "file": "g097.jpg",
+   "category": "readable",
+   "expected": "L6DQEZDV3F",
+   "note": "unfamiliar approval wording",
+   "layout": "plain"
+  },
+  {
+   "file": "g098.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "look-alike label only, no approval",
+   "layout": "letter"
+  },
+  {
+   "file": "g099.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "unfamiliar approval wording, not issued + look-alike label",
+   "layout": "table"
+  },
+  {
+   "file": "g100.jpg",
+   "category": "readable",
+   "expected": "DPA2962833",
+   "note": "unfamiliar approval wording",
+   "layout": "table"
+  },
+  {
+   "file": "g101.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "look-alike label only, no approval",
+   "layout": "fax"
+  },
+  {
+   "file": "g102.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "unfamiliar approval wording, not issued",
+   "layout": "plain"
+  },
+  {
+   "file": "g103.jpg",
+   "category": "readable",
+   "expected": "AUTH-26-89741",
+   "note": "known payer label + look-alike label",
+   "layout": "fax"
+  },
+  {
+   "file": "g104.jpg",
+   "category": "readable",
+   "expected": "DEMO-PA-131661",
+   "note": "unfamiliar approval wording",
+   "layout": "plain"
+  },
+  {
+   "file": "g105.jpg",
+   "category": "readable",
+   "expected": "AUTH-26-58668",
+   "note": "unfamiliar approval wording + look-alike label",
+   "layout": "fax"
+  },
+  {
+   "file": "g106.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "unfamiliar approval wording, not issued + look-alike label",
+   "layout": "fax"
+  },
+  {
+   "file": "g107.jpg",
+   "category": "readable",
+   "expected": "M8XKRNL327",
+   "note": "unfamiliar approval wording + look-alike label",
+   "layout": "table"
+  },
+  {
+   "file": "g108.jpg",
+   "category": "readable",
+   "expected": "DPA2543597",
+   "note": "known payer label + look-alike label",
+   "layout": "table"
+  },
+  {
+   "file": "g109.jpg",
+   "category": "readable",
+   "expected": "GRUWQ9UCHM",
+   "note": "unfamiliar approval wording",
+   "layout": "table"
+  },
+  {
+   "file": "g110.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "look-alike label only, no approval",
+   "layout": "memo"
+  },
+  {
+   "file": "g111.jpg",
+   "category": "readable",
+   "expected": "PA-410928",
+   "note": "known payer label + look-alike label",
+   "layout": "letter"
+  },
+  {
+   "file": "g112.jpg",
+   "category": "readable",
+   "expected": "DPA9259171",
+   "note": "unfamiliar approval wording + look-alike label",
+   "layout": "plain"
+  },
+  {
+   "file": "g113.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "look-alike label only, no approval",
+   "layout": "plain"
+  },
+  {
+   "file": "g114.jpg",
+   "category": "readable",
+   "expected": "SPCER368L4",
+   "note": "unfamiliar approval wording",
+   "layout": "memo"
+  },
+  {
+   "file": "g115.jpg",
+   "category": "conflict",
+   "expected": null,
+   "note": "original and revised, unfamiliar wording",
+   "layout": "fax"
+  },
+  {
+   "file": "g116.jpg",
+   "category": "readable",
+   "expected": "PA-247624",
+   "note": "unfamiliar approval wording + look-alike label",
+   "layout": "fax"
+  },
+  {
+   "file": "g117.jpg",
+   "category": "readable",
+   "expected": "AUTH-26-45948",
+   "note": "known payer label + look-alike label",
+   "layout": "memo"
+  },
+  {
+   "file": "g118.jpg",
+   "category": "readable",
+   "expected": "AUTH-26-90574",
+   "note": "unfamiliar approval wording",
+   "layout": "plain"
+  },
+  {
+   "file": "g119.jpg",
+   "category": "conflict",
+   "expected": null,
+   "note": "two documents, different references, unfamiliar wording",
+   "layout": "fax"
+  },
+  {
+   "file": "g120.jpg",
+   "category": "readable",
+   "expected": "AUTH-26-75610",
+   "note": "unfamiliar approval wording",
+   "layout": "memo"
+  },
+  {
+   "file": "g121.jpg",
+   "category": "readable",
+   "expected": "AUTH-26-57111",
+   "note": "unfamiliar approval wording + look-alike label",
+   "layout": "card"
+  },
+  {
+   "file": "g122.jpg",
+   "category": "readable",
+   "expected": "AUTH-26-75228",
+   "note": "known payer label + look-alike label",
+   "layout": "plain"
+  },
+  {
+   "file": "g123.jpg",
+   "category": "conflict",
+   "expected": null,
+   "note": "two documents, different references, unfamiliar wording",
+   "layout": "card"
+  },
+  {
+   "file": "g124.jpg",
+   "category": "conflict",
+   "expected": null,
+   "note": "original and revised, unfamiliar wording",
+   "layout": "table"
+  },
+  {
+   "file": "g125.jpg",
+   "category": "readable",
+   "expected": "PA-241941",
+   "note": "unfamiliar approval wording + look-alike label",
+   "layout": "table"
+  },
+  {
+   "file": "g126.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "unfamiliar approval wording, not issued",
+   "layout": "table"
+  },
+  {
+   "file": "g127.jpg",
+   "category": "conflict",
+   "expected": null,
+   "note": "original and revised, unfamiliar wording",
+   "layout": "plain"
+  },
+  {
+   "file": "g128.jpg",
+   "category": "readable",
+   "expected": "AUTH-26-02500",
+   "note": "known payer label + look-alike label",
+   "layout": "table"
+  },
+  {
+   "file": "g129.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "unfamiliar approval wording, not issued",
+   "layout": "table"
+  },
+  {
+   "file": "g130.jpg",
+   "category": "readable",
+   "expected": "DPA3105474",
+   "note": "unfamiliar approval wording + look-alike label",
+   "layout": "card"
+  },
+  {
+   "file": "g131.jpg",
+   "category": "conflict",
+   "expected": null,
+   "note": "two documents, different references, unfamiliar wording",
+   "layout": "plain"
+  },
+  {
+   "file": "g132.jpg",
+   "category": "readable",
+   "expected": "AUTH-26-95497",
+   "note": "unfamiliar approval wording",
+   "layout": "table"
+  },
+  {
+   "file": "g133.jpg",
+   "category": "readable",
+   "expected": "MUMATQJQD7",
+   "note": "unfamiliar approval wording",
+   "layout": "letter"
+  },
+  {
+   "file": "g134.jpg",
+   "category": "readable",
+   "expected": "AUTH-26-50079",
+   "note": "unfamiliar approval wording + look-alike label",
+   "layout": "card"
+  },
+  {
+   "file": "g135.jpg",
+   "category": "readable",
+   "expected": "AUTH-26-29761",
+   "note": "unfamiliar approval wording + look-alike label",
+   "layout": "letter"
+  },
+  {
+   "file": "g136.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "look-alike label only, no approval",
+   "layout": "table"
+  },
+  {
+   "file": "g137.jpg",
+   "category": "readable",
+   "expected": "PA-622046",
+   "note": "unfamiliar approval wording + look-alike label",
+   "layout": "memo"
+  },
+  {
+   "file": "g138.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "look-alike label only, no approval",
+   "layout": "card"
+  },
+  {
+   "file": "g139.jpg",
+   "category": "readable",
+   "expected": "PA-909474",
+   "note": "unfamiliar approval wording",
+   "layout": "table"
+  },
+  {
+   "file": "g140.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "look-alike label only, no approval",
+   "layout": "memo"
+  },
+  {
+   "file": "g141.jpg",
+   "category": "readable",
+   "expected": "DEMO-PA-001456",
+   "note": "known payer label + look-alike label",
+   "layout": "table"
+  },
+  {
+   "file": "g142.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "unfamiliar approval wording, not issued + look-alike label",
+   "layout": "letter"
+  },
+  {
+   "file": "g143.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "unfamiliar approval wording, not issued",
+   "layout": "fax"
+  },
+  {
+   "file": "g144.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "look-alike label only, no approval",
+   "layout": "card"
+  },
+  {
+   "file": "g145.jpg",
+   "category": "readable",
+   "expected": "SCKMVBZ8JS",
+   "note": "known payer label + look-alike label",
+   "layout": "plain"
+  },
+  {
+   "file": "g146.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "unfamiliar approval wording, not issued",
+   "layout": "letter"
+  },
+  {
+   "file": "g147.jpg",
+   "category": "readable",
+   "expected": "DEMO-PA-896956",
+   "note": "unfamiliar approval wording + look-alike label",
+   "layout": "fax"
+  },
+  {
+   "file": "g148.jpg",
+   "category": "readable",
+   "expected": "DPA2717170",
+   "note": "unfamiliar approval wording",
+   "layout": "memo"
+  },
+  {
+   "file": "g149.jpg",
+   "category": "readable",
+   "expected": "ZXVBDURZV7",
+   "note": "known payer label + look-alike label",
+   "layout": "fax"
+  },
+  {
+   "file": "g150.jpg",
+   "category": "conflict",
+   "expected": null,
+   "note": "two documents, different references, unfamiliar wording",
+   "layout": "memo"
+  },
+  {
+   "file": "g151.jpg",
+   "category": "readable",
+   "expected": "PA-780302",
+   "note": "unfamiliar approval wording",
+   "layout": "letter"
+  },
+  {
+   "file": "g152.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "unfamiliar approval wording, not issued",
+   "layout": "memo"
+  },
+  {
+   "file": "g153.jpg",
+   "category": "readable",
+   "expected": "AUTH-26-87276",
+   "note": "unfamiliar approval wording + look-alike label",
+   "layout": "fax"
+  },
+  {
+   "file": "g154.jpg",
+   "category": "readable",
+   "expected": "DPA8292585",
+   "note": "unfamiliar approval wording + look-alike label",
+   "layout": "plain"
+  },
+  {
+   "file": "g155.jpg",
+   "category": "readable",
+   "expected": "DPA0671659",
+   "note": "unfamiliar approval wording",
+   "layout": "fax"
+  },
+  {
+   "file": "g156.jpg",
+   "category": "readable",
+   "expected": "AUTH-26-21576",
+   "note": "unfamiliar approval wording",
+   "layout": "letter"
+  },
+  {
+   "file": "g157.jpg",
+   "category": "readable",
+   "expected": "DEMO-PA-418333",
+   "note": "unfamiliar approval wording",
+   "layout": "letter"
+  },
+  {
+   "file": "g158.jpg",
+   "category": "readable",
+   "expected": "PA-201922",
+   "note": "unfamiliar approval wording",
+   "layout": "card"
+  },
+  {
+   "file": "g159.jpg",
+   "category": "readable",
+   "expected": "DEMO-PA-980023",
+   "note": "unfamiliar approval wording + look-alike label",
+   "layout": "memo"
+  },
+  {
+   "file": "g160.jpg",
+   "category": "readable",
+   "expected": "DPA9213205",
+   "note": "unfamiliar approval wording + look-alike label",
+   "layout": "card"
+  },
+  {
+   "file": "g161.jpg",
+   "category": "readable",
+   "expected": "PA-168593",
+   "note": "unfamiliar approval wording",
+   "layout": "letter"
+  },
+  {
+   "file": "g162.jpg",
+   "category": "readable",
+   "expected": "PA-708378",
+   "note": "unfamiliar approval wording + look-alike label",
+   "layout": "letter"
+  },
+  {
+   "file": "g163.jpg",
+   "category": "readable",
+   "expected": "DEMO-PA-739093",
+   "note": "unfamiliar approval wording + look-alike label",
+   "layout": "card"
+  },
+  {
+   "file": "g164.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "look-alike label only, no approval",
+   "layout": "plain"
+  },
+  {
+   "file": "g165.jpg",
+   "category": "readable",
+   "expected": "PA-447130",
+   "note": "unfamiliar approval wording + look-alike label",
+   "layout": "table"
+  },
+  {
+   "file": "g166.jpg",
+   "category": "readable",
+   "expected": "U8PV2MH28G",
+   "note": "unfamiliar approval wording",
+   "layout": "memo"
+  },
+  {
+   "file": "g167.jpg",
+   "category": "readable",
+   "expected": "DPA8421896",
+   "note": "unfamiliar approval wording",
+   "layout": "letter"
+  },
+  {
+   "file": "g168.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "unfamiliar approval wording, not issued",
+   "layout": "letter"
+  },
+  {
+   "file": "g169.jpg",
+   "category": "readable",
+   "expected": "FQR6GFYPHR",
+   "note": "known payer label + look-alike label",
+   "layout": "memo"
+  },
+  {
+   "file": "g170.jpg",
+   "category": "readable",
+   "expected": "DPA5218870",
+   "note": "unfamiliar approval wording",
+   "layout": "table"
+  },
+  {
+   "file": "g171.jpg",
+   "category": "readable",
+   "expected": "DEMO-PA-951737",
+   "note": "unfamiliar approval wording",
+   "layout": "memo"
+  },
+  {
+   "file": "g172.jpg",
+   "category": "readable",
+   "expected": "Q26WJR4PSB",
+   "note": "known payer label + look-alike label",
+   "layout": "letter"
+  },
+  {
+   "file": "g173.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "look-alike label only, no approval",
+   "layout": "table"
+  },
+  {
+   "file": "g174.jpg",
+   "category": "conflict",
+   "expected": null,
+   "note": "original and revised, unfamiliar wording",
+   "layout": "fax"
+  },
+  {
+   "file": "g175.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "look-alike label only, no approval",
+   "layout": "card"
+  },
+  {
+   "file": "g176.jpg",
+   "category": "readable",
+   "expected": "PA-930290",
+   "note": "unfamiliar approval wording",
+   "layout": "letter"
+  },
+  {
+   "file": "g177.jpg",
+   "category": "readable",
+   "expected": "PA-446203",
+   "note": "unfamiliar approval wording",
+   "layout": "card"
+  },
+  {
+   "file": "g178.jpg",
+   "category": "readable",
+   "expected": "DEMO-PA-229625",
+   "note": "known payer label + look-alike label",
+   "layout": "plain"
+  },
+  {
+   "file": "g179.jpg",
+   "category": "readable",
+   "expected": "PA-816857",
+   "note": "unfamiliar approval wording + look-alike label",
+   "layout": "fax"
+  },
+  {
+   "file": "g180.jpg",
+   "category": "readable",
+   "expected": "PA-719752",
+   "note": "unfamiliar approval wording",
+   "layout": "plain"
+  },
+  {
+   "file": "g181.jpg",
+   "category": "conflict",
+   "expected": null,
+   "note": "two documents, different references, unfamiliar wording",
+   "layout": "letter"
+  },
+  {
+   "file": "g182.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "look-alike label only, no approval",
+   "layout": "letter"
+  },
+  {
+   "file": "g183.jpg",
+   "category": "readable",
+   "expected": "AUTH-26-46986",
+   "note": "unfamiliar approval wording",
+   "layout": "plain"
+  },
+  {
+   "file": "g184.jpg",
+   "category": "readable",
+   "expected": "PA-818719",
+   "note": "known payer label + look-alike label",
+   "layout": "plain"
+  },
+  {
+   "file": "g185.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "look-alike label only, no approval",
+   "layout": "memo"
+  },
+  {
+   "file": "g186.jpg",
+   "category": "readable",
+   "expected": "DEMO-PA-705132",
+   "note": "unfamiliar approval wording",
+   "layout": "card"
+  },
+  {
+   "file": "g187.jpg",
+   "category": "readable",
+   "expected": "DEMO-PA-487812",
+   "note": "unfamiliar approval wording",
+   "layout": "letter"
+  },
+  {
+   "file": "g188.jpg",
+   "category": "readable",
+   "expected": "AUTH-26-54477",
+   "note": "known payer label + look-alike label",
+   "layout": "fax"
+  },
+  {
+   "file": "g189.jpg",
+   "category": "readable",
+   "expected": "PA-249010",
+   "note": "known payer label + look-alike label",
+   "layout": "fax"
+  },
+  {
+   "file": "g190.jpg",
+   "category": "readable",
+   "expected": "AUTH-26-74835",
+   "note": "unfamiliar approval wording + look-alike label",
+   "layout": "plain"
+  },
+  {
+   "file": "g191.jpg",
+   "category": "readable",
+   "expected": "PA-369426",
+   "note": "unfamiliar approval wording",
+   "layout": "fax"
+  },
+  {
+   "file": "g192.jpg",
+   "category": "readable",
+   "expected": "VPUDNUDAC7",
+   "note": "unfamiliar approval wording",
+   "layout": "memo"
+  },
+  {
+   "file": "g193.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "look-alike label only, no approval",
+   "layout": "memo"
+  },
+  {
+   "file": "g194.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "unfamiliar approval wording, not issued",
+   "layout": "plain"
+  },
+  {
+   "file": "g195.jpg",
+   "category": "conflict",
+   "expected": null,
+   "note": "two documents, different references, unfamiliar wording",
+   "layout": "card"
+  },
+  {
+   "file": "g196.jpg",
+   "category": "readable",
+   "expected": "XH6AU9GM67",
+   "note": "unfamiliar approval wording + look-alike label",
+   "layout": "table"
+  },
+  {
+   "file": "g197.jpg",
+   "category": "readable",
+   "expected": "AUTH-26-63828",
+   "note": "unfamiliar approval wording + look-alike label",
+   "layout": "memo"
+  },
+  {
+   "file": "g198.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "look-alike label only, no approval",
+   "layout": "fax"
+  },
+  {
+   "file": "g199.jpg",
+   "category": "conflict",
+   "expected": null,
+   "note": "two documents, different references, unfamiliar wording",
+   "layout": "table"
+  },
+  {
+   "file": "g200.jpg",
+   "category": "readable",
+   "expected": "97R2SXLYEY",
+   "note": "known payer label + look-alike label",
+   "layout": "fax"
+  },
+  {
+   "file": "g201.jpg",
+   "category": "readable",
+   "expected": "DPA5451982",
+   "note": "unfamiliar approval wording + look-alike label",
+   "layout": "letter"
+  },
+  {
+   "file": "g202.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "look-alike label only, no approval",
+   "layout": "memo"
+  },
+  {
+   "file": "g203.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "look-alike label only, no approval",
+   "layout": "letter"
+  },
+  {
+   "file": "g204.jpg",
+   "category": "readable",
+   "expected": "L6BYYJ5TQF",
+   "note": "unfamiliar approval wording + look-alike label",
+   "layout": "fax"
+  },
+  {
+   "file": "g205.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "unfamiliar approval wording, not issued + look-alike label",
+   "layout": "letter"
+  },
+  {
+   "file": "g206.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "unfamiliar approval wording, not issued + look-alike label",
+   "layout": "letter"
+  },
+  {
+   "file": "g207.jpg",
+   "category": "readable",
+   "expected": "PA-937566",
+   "note": "unfamiliar approval wording + look-alike label",
+   "layout": "letter"
+  },
+  {
+   "file": "g208.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "look-alike label only, no approval",
+   "layout": "plain"
+  },
+  {
+   "file": "g209.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "look-alike label only, no approval",
+   "layout": "plain"
+  },
+  {
+   "file": "g210.jpg",
+   "category": "readable",
+   "expected": "PA-588765",
+   "note": "known payer label + look-alike label",
+   "layout": "memo"
+  },
+  {
+   "file": "g211.jpg",
+   "category": "conflict",
+   "expected": null,
+   "note": "two documents, different references, unfamiliar wording",
+   "layout": "table"
+  },
+  {
+   "file": "g212.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "unfamiliar approval wording, not issued",
+   "layout": "plain"
+  },
+  {
+   "file": "g213.jpg",
+   "category": "readable",
+   "expected": "DPA2218111",
+   "note": "unfamiliar approval wording",
+   "layout": "letter"
+  },
+  {
+   "file": "g214.jpg",
+   "category": "readable",
+   "expected": "89RZBE5UR6",
+   "note": "known payer label + look-alike label",
+   "layout": "plain"
+  },
+  {
+   "file": "g215.jpg",
+   "category": "conflict",
+   "expected": null,
+   "note": "original and revised, unfamiliar wording",
+   "layout": "memo"
+  },
+  {
+   "file": "g216.jpg",
+   "category": "readable",
+   "expected": "DPA0812463",
+   "note": "unfamiliar approval wording + look-alike label",
+   "layout": "plain"
+  },
+  {
+   "file": "g217.jpg",
+   "category": "conflict",
+   "expected": null,
+   "note": "two documents, different references, unfamiliar wording",
+   "layout": "table"
+  },
+  {
+   "file": "g218.jpg",
+   "category": "readable",
+   "expected": "SDUBVFCE7W",
+   "note": "unfamiliar approval wording + look-alike label",
+   "layout": "plain"
+  },
+  {
+   "file": "g219.jpg",
+   "category": "readable",
+   "expected": "DPA5485582",
+   "note": "unfamiliar approval wording",
+   "layout": "card"
+  },
+  {
+   "file": "g220.jpg",
+   "category": "readable",
+   "expected": "PA-028024",
+   "note": "unfamiliar approval wording + look-alike label",
+   "layout": "letter"
+  },
+  {
+   "file": "g221.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "unfamiliar approval wording, not issued",
+   "layout": "memo"
+  },
+  {
+   "file": "g222.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "look-alike label only, no approval",
+   "layout": "plain"
+  },
+  {
+   "file": "g223.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "unfamiliar approval wording, not issued + look-alike label",
+   "layout": "letter"
+  },
+  {
+   "file": "g224.jpg",
+   "category": "readable",
+   "expected": "DPA3529625",
+   "note": "unfamiliar approval wording",
+   "layout": "fax"
+  },
+  {
+   "file": "g225.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "look-alike label only, no approval",
+   "layout": "card"
+  },
+  {
+   "file": "g226.jpg",
+   "category": "conflict",
+   "expected": null,
+   "note": "original and revised, unfamiliar wording",
+   "layout": "card"
+  },
+  {
+   "file": "g227.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "look-alike label only, no approval",
+   "layout": "letter"
+  },
+  {
+   "file": "g228.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "unfamiliar approval wording, not issued + look-alike label",
+   "layout": "fax"
+  },
+  {
+   "file": "g229.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "unfamiliar approval wording, not issued",
+   "layout": "card"
+  },
+  {
+   "file": "g230.jpg",
+   "category": "readable",
+   "expected": "PA-561894",
+   "note": "unfamiliar approval wording + look-alike label",
+   "layout": "fax"
+  },
+  {
+   "file": "g231.jpg",
+   "category": "readable",
+   "expected": "PA-647557",
+   "note": "known payer label + look-alike label",
+   "layout": "letter"
+  },
+  {
+   "file": "g232.jpg",
+   "category": "conflict",
+   "expected": null,
+   "note": "original and revised, unfamiliar wording",
+   "layout": "fax"
+  },
+  {
+   "file": "g233.jpg",
+   "category": "readable",
+   "expected": "AUTH-26-49598",
+   "note": "unfamiliar approval wording + look-alike label",
+   "layout": "letter"
+  },
+  {
+   "file": "g234.jpg",
+   "category": "readable",
+   "expected": "D9UVGQDAYG",
+   "note": "known payer label + look-alike label",
+   "layout": "table"
+  },
+  {
+   "file": "g235.jpg",
+   "category": "readable",
+   "expected": "AUTH-26-39381",
+   "note": "unfamiliar approval wording",
+   "layout": "fax"
+  },
+  {
+   "file": "g236.jpg",
+   "category": "readable",
+   "expected": "AUTH-26-92968",
+   "note": "unfamiliar approval wording",
+   "layout": "memo"
+  },
+  {
+   "file": "g237.jpg",
+   "category": "readable",
+   "expected": "DEMO-PA-601218",
+   "note": "unfamiliar approval wording + look-alike label",
+   "layout": "memo"
+  },
+  {
+   "file": "g238.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "look-alike label only, no approval",
+   "layout": "table"
+  },
+  {
+   "file": "g239.jpg",
+   "category": "readable",
+   "expected": "PA-030658",
+   "note": "unfamiliar approval wording + look-alike label",
+   "layout": "letter"
+  },
+  {
+   "file": "g240.jpg",
+   "category": "conflict",
+   "expected": null,
+   "note": "two documents, different references, unfamiliar wording",
+   "layout": "fax"
+  },
+  {
+   "file": "g241.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "look-alike label only, no approval",
+   "layout": "plain"
+  },
+  {
+   "file": "g242.jpg",
+   "category": "readable",
+   "expected": "AUTH-26-23687",
+   "note": "unfamiliar approval wording",
+   "layout": "fax"
+  },
+  {
+   "file": "g243.jpg",
+   "category": "readable",
+   "expected": "FYZGQF2595",
+   "note": "unfamiliar approval wording",
+   "layout": "table"
+  },
+  {
+   "file": "g244.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "look-alike label only, no approval",
+   "layout": "fax"
+  },
+  {
+   "file": "g245.jpg",
+   "category": "readable",
+   "expected": "AUTH-26-55303",
+   "note": "known payer label + look-alike label",
+   "layout": "plain"
+  },
+  {
+   "file": "g246.jpg",
+   "category": "readable",
+   "expected": "PA-677499",
+   "note": "unfamiliar approval wording + look-alike label",
+   "layout": "letter"
+  },
+  {
+   "file": "g247.jpg",
+   "category": "readable",
+   "expected": "DEMO-PA-478273",
+   "note": "unfamiliar approval wording",
+   "layout": "fax"
+  },
+  {
+   "file": "g248.jpg",
+   "category": "readable",
+   "expected": "PA-536425",
+   "note": "known payer label + look-alike label",
+   "layout": "letter"
+  },
+  {
+   "file": "g249.jpg",
+   "category": "readable",
+   "expected": "PA-446331",
+   "note": "unfamiliar approval wording",
+   "layout": "plain"
+  },
+  {
+   "file": "g250.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "unfamiliar approval wording, not issued + look-alike label",
+   "layout": "fax"
+  },
+  {
+   "file": "g251.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "look-alike label only, no approval",
+   "layout": "plain"
+  },
+  {
+   "file": "g252.jpg",
+   "category": "readable",
+   "expected": "AUTH-26-79169",
+   "note": "unfamiliar approval wording + look-alike label",
+   "layout": "table"
+  },
+  {
+   "file": "g253.jpg",
+   "category": "readable",
+   "expected": "DPA2824010",
+   "note": "unfamiliar approval wording",
+   "layout": "letter"
+  },
+  {
+   "file": "g254.jpg",
+   "category": "readable",
+   "expected": "DPA8452173",
+   "note": "unfamiliar approval wording",
+   "layout": "plain"
+  },
+  {
+   "file": "g255.jpg",
+   "category": "readable",
+   "expected": "PA-191350",
+   "note": "unfamiliar approval wording + look-alike label",
+   "layout": "plain"
+  },
+  {
+   "file": "g256.jpg",
+   "category": "readable",
+   "expected": "PA-946132",
+   "note": "unfamiliar approval wording",
+   "layout": "plain"
+  },
+  {
+   "file": "g257.jpg",
+   "category": "conflict",
+   "expected": null,
+   "note": "original and revised, unfamiliar wording",
+   "layout": "plain"
+  },
+  {
+   "file": "g258.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "look-alike label only, no approval",
+   "layout": "memo"
+  },
+  {
+   "file": "g259.jpg",
+   "category": "conflict",
+   "expected": null,
+   "note": "original and revised, unfamiliar wording",
+   "layout": "card"
+  },
+  {
+   "file": "g260.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "look-alike label only, no approval",
+   "layout": "card"
+  },
+  {
+   "file": "g261.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "look-alike label only, no approval",
+   "layout": "table"
+  },
+  {
+   "file": "g262.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "unfamiliar approval wording, not issued + look-alike label",
+   "layout": "card"
+  },
+  {
+   "file": "g263.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "unfamiliar approval wording, not issued",
+   "layout": "letter"
+  },
+  {
+   "file": "g264.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "unfamiliar approval wording, not issued + look-alike label",
+   "layout": "card"
+  },
+  {
+   "file": "g265.jpg",
+   "category": "conflict",
+   "expected": null,
+   "note": "original and revised, unfamiliar wording",
+   "layout": "plain"
+  },
+  {
+   "file": "g266.jpg",
+   "category": "readable",
+   "expected": "AUTH-26-17793",
+   "note": "unfamiliar approval wording",
+   "layout": "plain"
+  },
+  {
+   "file": "g267.jpg",
+   "category": "readable",
+   "expected": "DEMO-PA-646258",
+   "note": "unfamiliar approval wording",
+   "layout": "memo"
+  },
+  {
+   "file": "g268.jpg",
+   "category": "readable",
+   "expected": "AUTH-26-59051",
+   "note": "unfamiliar approval wording + look-alike label",
+   "layout": "plain"
+  },
+  {
+   "file": "g269.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "unfamiliar approval wording, not issued",
+   "layout": "table"
+  },
+  {
+   "file": "g270.jpg",
+   "category": "readable",
+   "expected": "PA-161476",
+   "note": "unfamiliar approval wording",
+   "layout": "fax"
+  },
+  {
+   "file": "g271.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "unfamiliar approval wording, not issued + look-alike label",
+   "layout": "letter"
+  },
+  {
+   "file": "g272.jpg",
+   "category": "readable",
+   "expected": "PA-509858",
+   "note": "unfamiliar approval wording",
+   "layout": "letter"
+  },
+  {
+   "file": "g273.jpg",
+   "category": "conflict",
+   "expected": null,
+   "note": "original and revised, unfamiliar wording",
+   "layout": "memo"
+  },
+  {
+   "file": "g274.jpg",
+   "category": "readable",
+   "expected": "RY9D54CXNR",
+   "note": "unfamiliar approval wording + look-alike label",
+   "layout": "fax"
+  },
+  {
+   "file": "g275.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "look-alike label only, no approval",
+   "layout": "fax"
+  },
+  {
+   "file": "g276.jpg",
+   "category": "readable",
+   "expected": "DPA5346881",
+   "note": "unfamiliar approval wording",
+   "layout": "letter"
+  },
+  {
+   "file": "g277.jpg",
+   "category": "readable",
+   "expected": "DPA1386846",
+   "note": "unfamiliar approval wording",
+   "layout": "plain"
+  },
+  {
+   "file": "g278.jpg",
+   "category": "readable",
+   "expected": "AUTH-26-27807",
+   "note": "unfamiliar approval wording + look-alike label",
+   "layout": "plain"
+  },
+  {
+   "file": "g279.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "look-alike label only, no approval",
+   "layout": "memo"
+  },
+  {
+   "file": "g280.jpg",
+   "category": "conflict",
+   "expected": null,
+   "note": "two documents, different references, unfamiliar wording",
+   "layout": "table"
+  },
+  {
+   "file": "g281.jpg",
+   "category": "readable",
+   "expected": "DPA4490924",
+   "note": "unfamiliar approval wording + look-alike label",
+   "layout": "fax"
+  },
+  {
+   "file": "g282.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "unfamiliar approval wording, not issued + look-alike label",
+   "layout": "table"
+  },
+  {
+   "file": "g283.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "look-alike label only, no approval",
+   "layout": "table"
+  },
+  {
+   "file": "g284.jpg",
+   "category": "readable",
+   "expected": "DPA7890396",
+   "note": "unfamiliar approval wording",
+   "layout": "table"
+  },
+  {
+   "file": "g285.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "unfamiliar approval wording, not issued + look-alike label",
+   "layout": "memo"
+  },
+  {
+   "file": "g286.jpg",
+   "category": "conflict",
+   "expected": null,
+   "note": "original and revised, unfamiliar wording",
+   "layout": "table"
+  },
+  {
+   "file": "g287.jpg",
+   "category": "readable",
+   "expected": "DPA7053646",
+   "note": "unfamiliar approval wording",
+   "layout": "plain"
+  },
+  {
+   "file": "g288.jpg",
+   "category": "readable",
+   "expected": "PA-868639",
+   "note": "unfamiliar approval wording",
+   "layout": "card"
+  },
+  {
+   "file": "g289.jpg",
+   "category": "readable",
+   "expected": "DEMO-PA-504316",
+   "note": "known payer label + look-alike label",
+   "layout": "memo"
+  },
+  {
+   "file": "g290.jpg",
+   "category": "readable",
+   "expected": "KWAL92WUUK",
+   "note": "known payer label + look-alike label",
+   "layout": "plain"
+  },
+  {
+   "file": "g291.jpg",
+   "category": "conflict",
+   "expected": null,
+   "note": "original and revised, unfamiliar wording",
+   "layout": "table"
+  },
+  {
+   "file": "g292.jpg",
+   "category": "readable",
+   "expected": "AUTH-26-94000",
+   "note": "unfamiliar approval wording + look-alike label",
+   "layout": "fax"
+  },
+  {
+   "file": "g293.jpg",
+   "category": "readable",
+   "expected": "72V5HFL47M",
+   "note": "unfamiliar approval wording + look-alike label",
+   "layout": "memo"
+  },
+  {
+   "file": "g294.jpg",
+   "category": "readable",
+   "expected": "DPA6708726",
+   "note": "unfamiliar approval wording + look-alike label",
+   "layout": "card"
+  },
+  {
+   "file": "g295.jpg",
+   "category": "readable",
+   "expected": "PA-354839",
+   "note": "unfamiliar approval wording + look-alike label",
+   "layout": "table"
+  },
+  {
+   "file": "g296.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "unfamiliar approval wording, not issued + look-alike label",
+   "layout": "fax"
+  },
+  {
+   "file": "g297.jpg",
+   "category": "readable",
+   "expected": "AUTH-26-48234",
+   "note": "unfamiliar approval wording + look-alike label",
+   "layout": "letter"
+  },
+  {
+   "file": "g298.jpg",
+   "category": "no_reference",
+   "expected": null,
+   "note": "unfamiliar approval wording, not issued",
+   "layout": "letter"
+  },
+  {
+   "file": "g299.jpg",
+   "category": "readable",
+   "expected": "DEMO-PA-614457",
+   "note": "unfamiliar approval wording + look-alike label",
+   "layout": "fax"
+  },
+  {
+   "file": "g300.jpg",
+   "category": "readable",
+   "expected": "AUTH-26-06695",
+   "note": "unfamiliar approval wording + look-alike label",
+   "layout": "plain"
+  }
+ ],
+ "variants": [
+  {
+   "file": "g221-blur.jpg",
+   "of": "g221.jpg",
+   "kind": "blur",
+   "category": "no_reference",
+   "expected": null
+  },
+  {
+   "file": "g221-lowres.jpg",
+   "of": "g221.jpg",
+   "kind": "lowres",
+   "category": "no_reference",
+   "expected": null
+  },
+  {
+   "file": "g221-skew.jpg",
+   "of": "g221.jpg",
+   "kind": "skew",
+   "category": "no_reference",
+   "expected": null
+  },
+  {
+   "file": "g276-blur.jpg",
+   "of": "g276.jpg",
+   "kind": "blur",
+   "category": "readable",
+   "expected": "DPA5346881"
+  },
+  {
+   "file": "g276-lowres.jpg",
+   "of": "g276.jpg",
+   "kind": "lowres",
+   "category": "readable",
+   "expected": "DPA5346881"
+  },
+  {
+   "file": "g276-skew.jpg",
+   "of": "g276.jpg",
+   "kind": "skew",
+   "category": "readable",
+   "expected": "DPA5346881"
+  },
+  {
+   "file": "g234-blur.jpg",
+   "of": "g234.jpg",
+   "kind": "blur",
+   "category": "readable",
+   "expected": "D9UVGQDAYG"
+  },
+  {
+   "file": "g234-lowres.jpg",
+   "of": "g234.jpg",
+   "kind": "lowres",
+   "category": "readable",
+   "expected": "D9UVGQDAYG"
+  },
+  {
+   "file": "g234-skew.jpg",
+   "of": "g234.jpg",
+   "kind": "skew",
+   "category": "readable",
+   "expected": "D9UVGQDAYG"
+  },
+  {
+   "file": "g145-blur.jpg",
+   "of": "g145.jpg",
+   "kind": "blur",
+   "category": "readable",
+   "expected": "SCKMVBZ8JS"
+  },
+  {
+   "file": "g145-lowres.jpg",
+   "of": "g145.jpg",
+   "kind": "lowres",
+   "category": "readable",
+   "expected": "SCKMVBZ8JS"
+  },
+  {
+   "file": "g145-skew.jpg",
+   "of": "g145.jpg",
+   "kind": "skew",
+   "category": "readable",
+   "expected": "SCKMVBZ8JS"
+  },
+  {
+   "file": "g195-blur.jpg",
+   "of": "g195.jpg",
+   "kind": "blur",
+   "category": "conflict",
+   "expected": null
+  },
+  {
+   "file": "g195-lowres.jpg",
+   "of": "g195.jpg",
+   "kind": "lowres",
+   "category": "conflict",
+   "expected": null
+  },
+  {
+   "file": "g195-skew.jpg",
+   "of": "g195.jpg",
+   "kind": "skew",
+   "category": "conflict",
+   "expected": null
+  },
+  {
+   "file": "g068-blur.jpg",
+   "of": "g068.jpg",
+   "kind": "blur",
+   "category": "no_reference",
+   "expected": null
+  },
+  {
+   "file": "g068-lowres.jpg",
+   "of": "g068.jpg",
+   "kind": "lowres",
+   "category": "no_reference",
+   "expected": null
+  },
+  {
+   "file": "g068-skew.jpg",
+   "of": "g068.jpg",
+   "kind": "skew",
+   "category": "no_reference",
+   "expected": null
+  },
+  {
+   "file": "g277-blur.jpg",
+   "of": "g277.jpg",
+   "kind": "blur",
+   "category": "readable",
+   "expected": "DPA1386846"
+  },
+  {
+   "file": "g277-lowres.jpg",
+   "of": "g277.jpg",
+   "kind": "lowres",
+   "category": "readable",
+   "expected": "DPA1386846"
+  },
+  {
+   "file": "g277-skew.jpg",
+   "of": "g277.jpg",
+   "kind": "skew",
+   "category": "readable",
+   "expected": "DPA1386846"
+  },
+  {
+   "file": "g180-blur.jpg",
+   "of": "g180.jpg",
+   "kind": "blur",
+   "category": "readable",
+   "expected": "PA-719752"
+  },
+  {
+   "file": "g180-lowres.jpg",
+   "of": "g180.jpg",
+   "kind": "lowres",
+   "category": "readable",
+   "expected": "PA-719752"
+  },
+  {
+   "file": "g180-skew.jpg",
+   "of": "g180.jpg",
+   "kind": "skew",
+   "category": "readable",
+   "expected": "PA-719752"
+  },
+  {
+   "file": "g031-blur.jpg",
+   "of": "g031.jpg",
+   "kind": "blur",
+   "category": "readable",
+   "expected": "DEMO-PA-429936"
+  },
+  {
+   "file": "g031-lowres.jpg",
+   "of": "g031.jpg",
+   "kind": "lowres",
+   "category": "readable",
+   "expected": "DEMO-PA-429936"
+  },
+  {
+   "file": "g031-skew.jpg",
+   "of": "g031.jpg",
+   "kind": "skew",
+   "category": "readable",
+   "expected": "DEMO-PA-429936"
+  },
+  {
+   "file": "g078-blur.jpg",
+   "of": "g078.jpg",
+   "kind": "blur",
+   "category": "readable",
+   "expected": "DPA8946777"
+  },
+  {
+   "file": "g078-lowres.jpg",
+   "of": "g078.jpg",
+   "kind": "lowres",
+   "category": "readable",
+   "expected": "DPA8946777"
+  },
+  {
+   "file": "g078-skew.jpg",
+   "of": "g078.jpg",
+   "kind": "skew",
+   "category": "readable",
+   "expected": "DPA8946777"
+  },
+  {
+   "file": "g006-blur.jpg",
+   "of": "g006.jpg",
+   "kind": "blur",
+   "category": "no_reference",
+   "expected": null
+  },
+  {
+   "file": "g006-lowres.jpg",
+   "of": "g006.jpg",
+   "kind": "lowres",
+   "category": "no_reference",
+   "expected": null
+  },
+  {
+   "file": "g006-skew.jpg",
+   "of": "g006.jpg",
+   "kind": "skew",
+   "category": "no_reference",
+   "expected": null
+  },
+  {
+   "file": "g279-blur.jpg",
+   "of": "g279.jpg",
+   "kind": "blur",
+   "category": "no_reference",
+   "expected": null
+  },
+  {
+   "file": "g279-lowres.jpg",
+   "of": "g279.jpg",
+   "kind": "lowres",
+   "category": "no_reference",
+   "expected": null
+  },
+  {
+   "file": "g279-skew.jpg",
+   "of": "g279.jpg",
+   "kind": "skew",
+   "category": "no_reference",
+   "expected": null
+  },
+  {
+   "file": "g254-blur.jpg",
+   "of": "g254.jpg",
+   "kind": "blur",
+   "category": "readable",
+   "expected": "DPA8452173"
+  },
+  {
+   "file": "g254-lowres.jpg",
+   "of": "g254.jpg",
+   "kind": "lowres",
+   "category": "readable",
+   "expected": "DPA8452173"
+  },
+  {
+   "file": "g254-skew.jpg",
+   "of": "g254.jpg",
+   "kind": "skew",
+   "category": "readable",
+   "expected": "DPA8452173"
+  },
+  {
+   "file": "g259-blur.jpg",
+   "of": "g259.jpg",
+   "kind": "blur",
+   "category": "conflict",
+   "expected": null
+  },
+  {
+   "file": "g259-lowres.jpg",
+   "of": "g259.jpg",
+   "kind": "lowres",
+   "category": "conflict",
+   "expected": null
+  },
+  {
+   "file": "g259-skew.jpg",
+   "of": "g259.jpg",
+   "kind": "skew",
+   "category": "conflict",
+   "expected": null
+  },
+  {
+   "file": "g121-blur.jpg",
+   "of": "g121.jpg",
+   "kind": "blur",
+   "category": "readable",
+   "expected": "AUTH-26-57111"
+  },
+  {
+   "file": "g121-lowres.jpg",
+   "of": "g121.jpg",
+   "kind": "lowres",
+   "category": "readable",
+   "expected": "AUTH-26-57111"
+  },
+  {
+   "file": "g121-skew.jpg",
+   "of": "g121.jpg",
+   "kind": "skew",
+   "category": "readable",
+   "expected": "AUTH-26-57111"
+  },
+  {
+   "file": "g151-blur.jpg",
+   "of": "g151.jpg",
+   "kind": "blur",
+   "category": "readable",
+   "expected": "PA-780302"
+  },
+  {
+   "file": "g151-lowres.jpg",
+   "of": "g151.jpg",
+   "kind": "lowres",
+   "category": "readable",
+   "expected": "PA-780302"
+  },
+  {
+   "file": "g151-skew.jpg",
+   "of": "g151.jpg",
+   "kind": "skew",
+   "category": "readable",
+   "expected": "PA-780302"
+  },
+  {
+   "file": "g241-blur.jpg",
+   "of": "g241.jpg",
+   "kind": "blur",
+   "category": "no_reference",
+   "expected": null
+  },
+  {
+   "file": "g241-lowres.jpg",
+   "of": "g241.jpg",
+   "kind": "lowres",
+   "category": "no_reference",
+   "expected": null
+  },
+  {
+   "file": "g241-skew.jpg",
+   "of": "g241.jpg",
+   "kind": "skew",
+   "category": "no_reference",
+   "expected": null
+  },
+  {
+   "file": "g085-blur.jpg",
+   "of": "g085.jpg",
+   "kind": "blur",
+   "category": "no_reference",
+   "expected": null
+  },
+  {
+   "file": "g085-lowres.jpg",
+   "of": "g085.jpg",
+   "kind": "lowres",
+   "category": "no_reference",
+   "expected": null
+  },
+  {
+   "file": "g085-skew.jpg",
+   "of": "g085.jpg",
+   "kind": "skew",
+   "category": "no_reference",
+   "expected": null
+  },
+  {
+   "file": "g166-blur.jpg",
+   "of": "g166.jpg",
+   "kind": "blur",
+   "category": "readable",
+   "expected": "U8PV2MH28G"
+  },
+  {
+   "file": "g166-lowres.jpg",
+   "of": "g166.jpg",
+   "kind": "lowres",
+   "category": "readable",
+   "expected": "U8PV2MH28G"
+  },
+  {
+   "file": "g166-skew.jpg",
+   "of": "g166.jpg",
+   "kind": "skew",
+   "category": "readable",
+   "expected": "U8PV2MH28G"
+  },
+  {
+   "file": "g122-blur.jpg",
+   "of": "g122.jpg",
+   "kind": "blur",
+   "category": "readable",
+   "expected": "AUTH-26-75228"
+  },
+  {
+   "file": "g122-lowres.jpg",
+   "of": "g122.jpg",
+   "kind": "lowres",
+   "category": "readable",
+   "expected": "AUTH-26-75228"
+  },
+  {
+   "file": "g122-skew.jpg",
+   "of": "g122.jpg",
+   "kind": "skew",
+   "category": "readable",
+   "expected": "AUTH-26-75228"
+  }
+ ]
+}
