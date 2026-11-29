@@ -663,7 +663,7 @@ async function readPrivateLayout() {
   el("layout-request").hidden = true;
   localStatus.textContent = "Reading the scan with local OCR, then removing identifier values.";
   try {
-    const [{ readScanLayoutEvidence }, { buildLayout, layoutPrompt, resolveLayoutSlot, leakGate, sha256Hex, labelQuestions, labelQuestion, parseLabelAnswer, labelVerdict, LABEL_QUESTION_KINDS }] = await Promise.all([
+    const [{ readScanLayoutEvidence }, { buildLayout, layoutPrompt, resolveLayoutSlot, leakGate, sha256Hex, labelQuestions, labelQuestion, parseLabelAnswer, normalizeLabelAnswer, labelVerdict, LABEL_QUESTION_KINDS }] = await Promise.all([
       import("./ocr-evidence.mjs"), import("./layout-read.mjs"),
     ]);
     const evidence = await readScanLayoutEvidence(image);
@@ -697,7 +697,7 @@ async function readPrivateLayout() {
         if (!check.ok) { labelChecks.push({ label, kind, blocked: "leak gate", requestBytes: check.bytes, identifiersInRequest: check.identifiers }); answers.push(null); continue; }
         localStatus.textContent = `Asking about the label "${label}" (${kind}) · on-device first, cloud fallback.`;
         const answer = await inference.askLabel(question);
-        answers.push(parseLabelAnswer(answer.text));
+        answers.push(normalizeLabelAnswer(kind, parseLabelAnswer(answer.text)));
         labelChecks.push({ label, kind, answer: answers.at(-1), route: answer.source, ms: answer.duration, requestBytes: check.bytes,
           requestSha256: await sha256Hex(question), identifiersInRequest: check.identifiers });
       }
@@ -708,7 +708,7 @@ async function readPrivateLayout() {
     const decision = resolveLayoutSlot(response.text, layout, evidence, verdicts);
     let [message, outcome] = layoutMessages[decision.status];
     if (decision.status === "review" && decision.semantic) {
-      message = `${message} The label ("${decision.label}") is not one ClaimGuard knows: asked about on its own, the model said it is the payer's approval and that the payer issued it. Check the label on the scan.`;
+      message = `${message} The label ("${decision.label}") is not one ClaimGuard knows: asked about on its own, the model said, four times over, that it is the payer's approval and that the payer issued it. Check the label on the scan.`;
     }
     if (decision.status === "lookalike") {
       const which = decision.lookalikes.map(item => `character ${item.position} reads as ${item.read} but is shaped like the letter ${item.looksLike}`).join("; ");

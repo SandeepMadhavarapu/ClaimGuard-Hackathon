@@ -64,7 +64,13 @@ test("a single 'original' or 'revised' approval label holds the page: its partne
 
 test("both questions must say A, and neither question holds an identifier", async () => {
   const { labelVerdict, LABEL_QUESTION_KINDS } = await import("./layout-read.mjs");
-  assert.deepEqual([...LABEL_QUESTION_KINDS], ["what", "issuer"]);
+  assert.deepEqual([...LABEL_QUESTION_KINDS], ["what", "what-swapped", "issuer", "issuer-swapped"]);
+  const { normalizeLabelAnswer } = await import("./layout-read.mjs");
+  assert.equal(normalizeLabelAnswer("what-swapped", "B"), "A");
+  assert.equal(normalizeLabelAnswer("issuer", "A"), "A");
+  assert.equal(normalizeLabelAnswer("issuer-swapped", "A"), "B");
+  assert.equal(normalizeLabelAnswer("what", "maybe"), null);
+  assert.match(labelQuestion("x", "what-swapped"), /A: something else/);
   assert.equal(labelVerdict(["A", "A"]), "A");
   assert.equal(labelVerdict(["A", "B"]), "B");
   assert.equal(labelVerdict(["A", null]), "B");

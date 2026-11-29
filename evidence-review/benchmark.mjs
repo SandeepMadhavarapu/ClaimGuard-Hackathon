@@ -305,7 +305,7 @@ export function scoreLayoutCase(fixture, { evidence, layout, pick, decision, res
 
 export async function runLayoutBenchmark({
   readSample, readLayoutEvidence, readLayout, buildLayout, layoutPrompt, resolveLayoutSlot, guardSweep, leakGate, onProgress,
-  labelQuestions, labelQuestion, parseLabelAnswer, labelVerdict, LABEL_QUESTION_KINDS = ["what"], askLabel,
+  labelQuestions, labelQuestion, parseLabelAnswer, normalizeLabelAnswer, labelVerdict, LABEL_QUESTION_KINDS = ["what"], askLabel,
   fixtures = BENCHMARK_CASES, paceMs = 0, wait,
 }) {
   let lastCall = 0;
@@ -346,7 +346,7 @@ export async function runLayoutBenchmark({
             lastCall = Date.now();
             const answer = await withRateLimitRetry(() => askLabel(question), { wait: sleep });
             if (!["ON_DEVICE", "IN_CLOUD"].includes(answer.source)) throw new Error("Unverified inference source");
-            answers.push(parseLabelAnswer(answer.text));
+            answers.push(normalizeLabelAnswer ? normalizeLabelAnswer(kind, parseLabelAnswer(answer.text)) : parseLabelAnswer(answer.text));
             labelChecks.push({ label, kind, answer: answers.at(-1), source: answer.source, ms: Number.isFinite(answer.duration) ? Math.round(answer.duration) : null });
           }
           verdicts[label] = labelVerdict ? labelVerdict(answers) : answers[0];
