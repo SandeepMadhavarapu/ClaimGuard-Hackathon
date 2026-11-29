@@ -113,7 +113,7 @@ Two held-out sets of 50 distinct synthetic documents each (6 layouts, 5 fonts, f
 | Set D, 600 documents | Result |
 |---|---|
 | Must-hold pages held (label-faithful model) | **250 / 250** |
-| Readable references extracted | **285 / 350** (58 held for review; 7 shown with a wrong character, down from 38 before the glyph-shape check below) |
+| Readable references extracted | **275 / 350** (72 held for review; 3 shown with a wrong character, down from 38 before the OCR checks below) |
 | Requests that contained an identifier | **0 of 720** |
 | Degraded variants: must-hold held | 53 / 54 (the miss: a skewed table where OCR lost one row's label entirely) |
 
@@ -128,6 +128,20 @@ Set D first found **8 must-hold pages wrongly offered**. The causes were real: T
 | Set C + 30 variants (development set) | **24 / 24** | 32 / 56 | 13 | 11 | 1.68 s |
 
 The real model matched the replay on the pages that matter. `c21`, the wrapped reference that set C first missed, is now held: Gemma 4 picked a slot and the guard held the page as a conflict. `d354-skew`, the skewed table the replay also missed, was **wrongly offered** live too, the one miss in 304 must-hold pages; its clean, blurred and low-resolution copies were held. Reports: [`results-D-chrome-gemma4-0cd939e.json`](evaluation/heldout/results-D-chrome-gemma4-0cd939e.json) (all 720 rows), [`results-C-chrome-gemma4-0cd939e.json`](evaluation/heldout/results-C-chrome-gemma4-0cd939e.json).
+
+**OCR checks for wrong characters (final: 1a8d2cb).** Three checks, each measured on the replay of every set before shipping:
+- *Glyph shape*: a letter O is wider than the digits beside it, a capital I is a bare stroke, and a serif I has matching serifs on both sides where a 1 has a flag.
+- *Enlarged re-read*: a mixed letter-and-digit code (like 8VDU8KMQZT, where OCR swaps 8/B, 5/S, 4/A) is read again from its own box at 2x and 3x; it is shown only if both reads match it exactly.
+- *A payer label printed twice* holds the page, even when OCR read only one of the values.
+
+| Label-faithful replay | Wrong value shown, before → after | Correct references held instead |
+|---|---|---|
+| Set D, 600 documents | 38 → **3** | 10 |
+| Set E, 600 documents | 38 → **3** | 7 |
+| Set C, 50 documents | 7 → 1 | 0 |
+| Set B, 50 documents | 6 → 0 | 0 |
+
+The 6 left in D and E are a letter O printed in a font where it is drawn exactly like a zero (and one serif I): no reader, human or OCR, can tell them apart from the pixels. Real SHA references in these formats are all digits, so the digit reading is the right one there.
 
 **Glyph-shape check for O/0 and I/1 (6e5d093).** OCR reads a printed letter O as zero and a capital I as one, with about 98% confidence, so neither a second OCR pass nor a zoomed re-read catches it. The printed shapes still differ: a letter O is 1.2-1.5x as wide as the digits beside it (a real 0 at most 1.14x), and a capital I is a bare stroke under 0.15 of the character height wide (a real 1 at least 0.33). The guard now measures the ink of every 0 and 1 in the payer value on the device and holds the page, naming the character ("character 9 reads as 0 but is shaped like the letter O"). The limits were set on set D, then checked on sets it was not tuned on, including a new blind set E (seed 20261202, same generator, 600 documents + 120 variants):
 
@@ -185,7 +199,16 @@ Three new sets test this. F was used to build the design. G was blind for its fi
 | H · approval-word rule, no model | 90 / 170 | **60 / 130** |
 | H · a perfect model, same guard | 156 / 170 | 0 / 130 |
 
-On the blind set the model finds 129 references the label rule can't (26), while the best rule a judge might write instead offers 60 of 130 pages that must be held. The model's two misses were both "Order confirmation no.", which it said was the payer's approval on both questions. Every shown value still waits for the clerk, and on these pages the clerk is told which label the model read. All 662 label questions on set H were answered on the device. Reports: `evaluation/heldout/results-{F,G,H}-*.json`; the no-model rules are in `results-H-c3792a4.json`.
+On the blind set the model finds 129 references the label rule can't (26), while the best rule a judge might write instead offers 60 of 130 pages that must be held. The model's two misses were both "Order confirmation no.", which it said was the payer's approval on both questions. Asked again later, it said no: the on-device model doesn't answer the same way every time. So each question is now asked twice, with the answer order swapped, and a label counts only if all four answers say payer (asking stops at the first no). Then a new blind set I, run once:
+
+| Blind set I (run once, build 2e8b1f5) | Correct | Wrong value shown | Must-hold wrongly offered |
+|---|---|---|---|
+| Label rule, no model | 25 / 170 | 0 | 0 / 130 |
+| Approval-word rule, no model | 88 / 170 | 0 | **70 / 130** |
+| **Gemma 4 + four-answer label check** | **120 / 170** | 5 | **1 / 130** |
+| Same run, 60 degraded copies | 21 / 39 | 3 | 0 / 21 |
+
+Every one of those 9 errors was fixed afterwards, so set I is not blind for the fixes: the one wrong offer was a page with two letters both labeled "Payer clearance ref" where OCR read only one value (a payer label printed twice now holds the page), and the 8 wrong values were OCR misreads of mixed letter-and-digit codes (see the OCR checks below). Replaying the same model answers on the final code, all 9 are held. Every shown value still waits for the clerk, and on these pages the clerk is told which label the model read. All 662 label questions on set H were answered on the device. Reports: `evaluation/heldout/results-{F,G,H}-*.json`; the no-model rules are in `results-H-c3792a4.json`.
 
 **On-device vs cloud.** The same layout prompt was sent to the cloud only (`?route=cloud`). It is safe to send because it holds no identifier values. On set B the two routes gave identical results: 41 / 56 correct, 1 wrong, 24 / 24 held, on-device at 1.5 s per read ([device](evaluation/heldout/results-B-chrome-gemma4-c3792a4.json), [cloud](evaluation/heldout/results-B-cloud-be3f3bd.json)). On unfamiliar labels the cloud model picks far better than the on-device model (set F: 2 vs 39 must-hold wrongly offered, 0.7 s vs 2.4 s); the two-question check brings the device to the same 2 while keeping every request on the laptop. A cloud run of set G stopped at the free tier's daily request limit, so it is not reported.
 
