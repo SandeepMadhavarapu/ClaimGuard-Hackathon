@@ -71,7 +71,7 @@ Open the [live demo](https://claimguard-hackathon.vercel.app/?judge=1) in deskto
 
 ### iOS (iPhone)
 
-The demo video shows the native app on an iPhone 17 in airplane mode: on-device extraction with Apple Foundation Models, the green evidence highlight, a withheld conflict with only the approved action shown, the policy explanation, and the 12-scan benchmark. The cloud route was verified online with App Check. A public TestFlight link is not available because this entry has no paid Apple Developer team. To run it yourself, use the build paths in the [iOS section](#ios) below.
+The demo video shows the native app on an iPhone 17 in airplane mode: the private layout read on Apple Foundation Models, a withheld conflict with only the approved action shown, and a 50-document held-out run on the device (18/18 must-hold pages held; 5 readable pages shown with a look-alike character, which the clerk checks against the scan). The cloud route was verified online with App Check. A public TestFlight link is not available because this entry has no paid Apple Developer team. To run it yourself, use the build paths in the [iOS section](#ios) below.
 
 All documents in the demo are synthetic. There is no real patient data.
 
