@@ -367,6 +367,11 @@ export function resolveLayoutSlot(output, layoutResult, ocrEvidence = { referenc
   // differ on the page: measure each 0 and 1 the OCR read, and hold when one is shaped like a letter.
   const lookalikes = ocrEvidence.pixels ? glyphLookalikes(words, ocrEvidence.pixels) : [];
   if (lookalikes.length) return { status: "lookalike", candidate: null, pick, lookalikes };
+  // A mixed letter-and-digit code read again from its own box, enlarged: any disagreement holds it.
+  const zoomed = ocrEvidence.zoom?.[slot.value];
+  if (zoomed?.length && zoomed.some(text => !text.includes(slot.value))) {
+    return { status: "disagreement", candidate: null, pick, zoomed };
+  }
   const box = words[0]?.bbox && {
     x0: Math.min(...words.map(word => word.bbox.x0)), y0: Math.min(...words.map(word => word.bbox.y0)),
     x1: Math.max(...words.map(word => word.bbox.x1)), y1: Math.max(...words.map(word => word.bbox.y1)),
@@ -404,6 +409,42 @@ function inkExtent(pixels, box) {
   return right < 0 ? null : { width: right - left + 1, height: bottom - top + 1 };
 }
 
+// A serif capital I has matching serifs left and right of its stem at the top and at the bottom; a 1
+// has a flag on one side at the top. Measured on sets D and E: both serif I's flagged, 0 of 292 1's.
+function serifSymmetric(pixels, box) {
+  if (!box) return false;
+  const x0 = Math.max(0, Math.floor(box.x0)), y0 = Math.max(0, Math.floor(box.y0));
+  const x1 = Math.min(pixels.width - 1, Math.ceil(box.x1)), y1 = Math.min(pixels.height - 1, Math.ceil(box.y1));
+  if (x1 - x0 < 2 || y1 - y0 < 4) return false;
+  let min = 255, max = 0;
+  for (let y = y0; y <= y1; y += 1) for (let x = x0; x <= x1; x += 1) {
+    const value = pixels.gray[y * pixels.width + x]; if (value < min) min = value; if (value > max) max = value;
+  }
+  if (max - min < 40) return false;
+  const cut = (min + max) / 2;
+  const ink = (x, y) => pixels.gray[y * pixels.width + x] < cut;
+  let top = Infinity, bottom = -1, left = Infinity, right = -1;
+  for (let y = y0; y <= y1; y += 1) for (let x = x0; x <= x1; x += 1) if (ink(x, y)) {
+    if (y < top) top = y; if (y > bottom) bottom = y; if (x < left) left = x; if (x > right) right = x;
+  }
+  if (bottom < 0) return false;
+  const h = bottom - top + 1;
+  let stem = left, best = -1;
+  for (let x = left; x <= right; x += 1) {
+    let count = 0; for (let y = top; y <= bottom; y += 1) if (ink(x, y)) count += 1;
+    if (count > best) { best = count; stem = x; }
+  }
+  const sides = (fromY, toY) => {
+    let l = 0, r = 0;
+    for (let y = fromY; y <= toY; y += 1) for (let x = left; x <= right; x += 1) {
+      if (!ink(x, y)) continue; if (x < stem - 1) l += 1; else if (x > stem + 1) r += 1;
+    }
+    return [l, r];
+  };
+  const balanced = ([l, r]) => l >= 1 && r >= 1 && Math.abs(l - r) <= Math.max(1, 0.25 * (l + r));
+  return balanced(sides(top, top + Math.max(1, Math.floor(h / 3)) - 1)) && balanced(sides(bottom - Math.max(1, Math.floor(h / 5)) + 1, bottom));
+}
+
 const median = values => [...values].sort((a, b) => a - b)[Math.floor(values.length / 2)];
 // Thresholds measured on set D's 600 synthetic documents (6 fonts): a real 0 is at most 1.14x as wide
 // (for its height) as the other digits, a letter O 1.2-1.5x; a real 1 is at least 0.33 of the
@@ -418,7 +459,7 @@ export function glyphLookalikes(words, pixels, limits = GLYPH_LIMITS) {
     const symbols = word.symbols ?? [];
     const text = String(word.text ?? "").trim();
     if (!symbols.length || symbols.map(symbol => symbol.text).join("") !== text) return [];
-    for (const symbol of symbols) glyphs.push({ char: symbol.text, extent: symbol.bbox ? inkExtent(pixels, symbol.bbox) : null });
+    for (const symbol of symbols) glyphs.push({ char: symbol.text, box: symbol.bbox, extent: symbol.bbox ? inkExtent(pixels, symbol.bbox) : null });
   }
   const measured = glyphs.filter(glyph => glyph.extent && /^[A-Za-z0-9]$/.test(glyph.char));
   if (measured.length < 4) return [];
@@ -434,7 +475,7 @@ export function glyphLookalikes(words, pixels, limits = GLYPH_LIMITS) {
     if (glyph.char === "0" && digitShape && own >= height * 0.8 && width / own / digitShape > limits.zeroWidth) {
       found.push({ position, read: "0", looksLike: "O" });
     }
-    if (glyph.char === "1" && own >= height * 0.8 && width / height < limits.oneWidth) {
+    if (glyph.char === "1" && own >= height * 0.8 && (width / height < limits.oneWidth || serifSymmetric(pixels, glyph.box))) {
       found.push({ position, read: "1", looksLike: "I" });
     }
   }

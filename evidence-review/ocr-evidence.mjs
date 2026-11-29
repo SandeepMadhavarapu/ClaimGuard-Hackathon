@@ -113,10 +113,49 @@ async function grayPixels(image) {
   }
 }
 
+// A code whose letters and digits are mixed ("8VDU8KMQZT"): OCR swaps 8/B, 5/S and 4/A in these, and a
+// second read of the same word, enlarged, often disagrees when it has. (Not a short letter prefix
+// plus a number, like DPA1234567, and not hyphenated formats.)
+export const MIXED_CODE = value => /^[A-Za-z0-9]{6,16}$/.test(value) && /\d/.test(value) && !/^[A-Za-z]{0,3}\d+$/.test(value);
+
+// Re-read each mixed code on the page from its own box, enlarged 2x and 3x, as a single line.
+async function zoomReads(image, lines) {
+  const words = lines.flat().filter(word => word?.bbox && MIXED_CODE(String(word.text ?? "").replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9]+$/g, ""))).slice(0, 6);
+  if (!words.length) return {};
+  const reads = {};
+  try {
+    const bitmap = await createImageBitmap(image);
+    const ocrWorker = await prepareOcr();
+    await ocrWorker.setParameters({ tessedit_pageseg_mode: "7" });
+    for (const word of words) {
+      const value = String(word.text).replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9]+$/g, "");
+      const { x0, y0, x1, y1 } = word.bbox;
+      const pad = Math.round((y1 - y0) * 0.6);
+      const left = Math.max(0, x0 - pad), top = Math.max(0, y0 - pad);
+      const width = Math.min(bitmap.width, x1 + pad) - left, height = Math.min(bitmap.height, y1 + pad) - top;
+      reads[value] = [];
+      for (const scale of [2, 3]) {
+        const canvas = new OffscreenCanvas(Math.round(width * scale), Math.round(height * scale));
+        const context = canvas.getContext("2d");
+        context.fillStyle = "#fff";
+        context.fillRect(0, 0, canvas.width, canvas.height);
+        context.imageSmoothingQuality = "high";
+        context.drawImage(bitmap, left, top, width, height, 0, 0, canvas.width, canvas.height);
+        const { data } = await ocrWorker.recognize(await canvas.convertToBlob({ type: "image/png" }));
+        reads[value].push(String(data.text ?? "").replace(/[^A-Za-z0-9-]/g, ""));
+      }
+    }
+  } catch {
+    return {};
+  }
+  return reads;
+}
+
 // Lines plus the OCR rule's own reading, for the private layout read.
 export async function readScanLayoutEvidence(image) {
   const lines = await readScanLines(image, "4");
   const alternate = await readScanLines(image, "6");
   return { lines, alternate, candidate: readOcrCandidate(lines), pixels: await grayPixels(image),
+    zoom: await zoomReads(image, lines),
     references: Math.max(countOcrReferences(lines), countOcrReferences(alternate)) };
 }

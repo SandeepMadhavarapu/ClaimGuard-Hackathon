@@ -79,3 +79,11 @@ test("both questions must say A, and neither question holds an identifier", asyn
   for (const kind of LABEL_QUESTION_KINDS) assert.equal(leakGate(labelQuestion("insurer clearance no", kind), layout).ok, true);
   assert.match(labelQuestion("insurer clearance no", "issuer"), /Who issued that number/);
 });
+
+test("a mixed code that an enlarged second read disagrees with is held", () => {
+  const layout = page([["Preauthorization", "reference:", "8VDUSKMQZT"]]);
+  const zoomOk = { ...ocr, zoom: { "8VDUSKMQZT": ["8VDUSKMQZT", "8VDUSKMQZT"] } };
+  assert.equal(resolveLayoutSlot('{"slot":"ID-1"}', layout, zoomOk).status, "review");
+  const zoomDisagrees = { ...ocr, zoom: { "8VDUSKMQZT": ["8VDUBKMQZT", "8VDUSKMQZT"] } };
+  assert.equal(resolveLayoutSlot('{"slot":"ID-1"}', layout, zoomDisagrees).status, "disagreement");
+});
