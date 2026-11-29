@@ -142,7 +142,7 @@ async function zoomReads(image, lines) {
         context.imageSmoothingQuality = "high";
         context.drawImage(bitmap, left, top, width, height, 0, 0, canvas.width, canvas.height);
         const { data } = await ocrWorker.recognize(await canvas.convertToBlob({ type: "image/png" }));
-        reads[value].push(String(data.text ?? "").replace(/[^A-Za-z0-9-]/g, ""));
+        reads[value].push(String(data.text ?? "").replace(/[^A-Za-z0-9-\s]/g, " ").trim());
       }
     }
   } catch {

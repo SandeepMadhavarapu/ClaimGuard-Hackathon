@@ -87,3 +87,19 @@ test("a mixed code that an enlarged second read disagrees with is held", () => {
   const zoomDisagrees = { ...ocr, zoom: { "8VDUSKMQZT": ["8VDUBKMQZT", "8VDUSKMQZT"] } };
   assert.equal(resolveLayoutSlot('{"slot":"ID-1"}', layout, zoomDisagrees).status, "disagreement");
 });
+
+test("the same payer label printed twice holds the page, even when only one value was read", () => {
+  const twice = page([["Payer", "clearance", "ref:", "DEMO-PA-240817"], ["Payer", "clearance", "ref:", "pending"]]);
+  const verdicts = { "payer clearance ref": "A" };
+  assert.equal(resolveLayoutSlot('{"slot":"ID-1"}', twice, ocr, verdicts).status, "conflict");
+  const known = page([["Preauthorization", "reference:", "DEMO-PA-240817"], ["Preauthorization", "reference:", "see", "letter"]]);
+  assert.equal(resolveLayoutSlot('{"slot":"ID-1"}', known, ocr).status, "conflict");
+  const once = page([["Preauthorization", "reference:", "DEMO-PA-240817"], ["Invoice", "no.:", "INV-55120"]]);
+  assert.equal(resolveLayoutSlot('{"slot":"ID-1"}', once, ocr).status, "review");
+});
+
+test("a zoomed read must match the value exactly, not just contain it", () => {
+  const layout = page([["Preauthorization", "reference:", "QKCNBNLD9"]]);
+  assert.equal(resolveLayoutSlot('{"slot":"ID-1"}', layout, { ...ocr, zoom: { QKCNBNLD9: ["QKCNBNLD9YJ", "QKCNBNLD9"] } }).status, "disagreement");
+  assert.equal(resolveLayoutSlot('{"slot":"ID-1"}', layout, { ...ocr, zoom: { QKCNBNLD9: ["reference QKCNBNLD9", "QKCNBNLD9"] } }).status, "review");
+});

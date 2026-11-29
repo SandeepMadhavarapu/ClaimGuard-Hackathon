@@ -120,6 +120,7 @@ export function buildLayout(rawLines) {
   const slots = [];
   const byValue = new Map();
   const layoutLines = [];
+  const fieldLabels = [];
   let pendingLabel = "";
   for (const [lineIndex, words] of lines.entries()) {
     const out = [];
@@ -190,7 +191,7 @@ export function buildLayout(rawLines) {
         out.push(lower + trailing);
         labelWords.push(lower);
         segment.push(lower);
-        if (trailing.includes(":")) segment.push("::");
+        if (trailing.includes(":")) { segment.push("::"); fieldLabels.push(lastLabel(segment)); }
       } else if (LETTER_TAG.test(raw)) {
         carried = "";
         out.push(`(${raw.replace(/[^A-Za-z]/g, "").toUpperCase()})${trailing}`);
@@ -221,6 +222,7 @@ export function buildLayout(rawLines) {
     authFragments,
     layout: layoutLines.map(line => line.text).filter(Boolean).join("\n"),
     lineLabels: layoutLines.map(line => line.labels),
+    fieldLabels,
     slots,
   };
 }
@@ -307,12 +309,22 @@ export function labeledValues(layoutResult) {
 }
 
 // Deterministic guard for the model's pick. Returns a status compatible with nextStepCode.
+// How many times this label is printed as a field on the page. The same payer label printed twice means two
+// references, even when OCR read only one of the values.
+function labelLineCount(layoutResult, label) {
+  // Field labels: label words closed by a colon ("Payer clearance ref:"), not a sentence that mentions them.
+  return (layoutResult.fieldLabels ?? []).filter(field => field === label).length;
+}
+
 // labelVerdicts: { [label]: "A" | "B" }, the model's answers to labelQuestions, for unfamiliar labels.
 export function resolveLayoutSlot(output, layoutResult, ocrEvidence = { references: 0, candidate: null }, labelVerdicts = null) {
   let pick = parseSlot(output);
   const modelPick = pick;
   const labeled = layoutResult.slots.filter(slot => authorizationLabeled(layoutResult, slot));
   if (ocrEvidence.references > 1 || labeled.length > 1) return { status: "conflict", candidate: null, pick };
+  if (labeled.length === 1 && (labeled[0].segments ?? []).some(label => isAuthLabel(label) && labelLineCount(layoutResult, label) > 1)) {
+    return { status: "conflict", candidate: null, pick };
+  }
   // A second, independent OCR reading of the same scan (a different page-segmentation mode). If it
   // finds another payer reference, reads a character differently or hits an unreadable fragment,
   // the two readings disagree, and the page is held.
@@ -335,7 +347,7 @@ export function resolveLayoutSlot(output, layoutResult, ocrEvidence = { referenc
     if (!candidates.length) return { status: "empty", candidate: null, pick };
     // An original or revised approval (its partner may not have been read), or the same label twice: hold.
     const labels = candidates.map(slotLabel);
-    if (labels.some(label => CHANGE_WORD.test(label)) || new Set(labels).size < labels.length) {
+    if (labels.some(label => CHANGE_WORD.test(label)) || new Set(labels).size < labels.length || labels.some(label => labelLineCount(layoutResult, label) > 1)) {
       return { status: "conflict", candidate: null, pick };
     }
     if (ocrEvidence.alternate) {
@@ -369,7 +381,7 @@ export function resolveLayoutSlot(output, layoutResult, ocrEvidence = { referenc
   if (lookalikes.length) return { status: "lookalike", candidate: null, pick, lookalikes };
   // A mixed letter-and-digit code read again from its own box, enlarged: any disagreement holds it.
   const zoomed = ocrEvidence.zoom?.[slot.value];
-  if (zoomed?.length && zoomed.some(text => !text.includes(slot.value))) {
+  if (zoomed?.length && zoomed.some(text => !text.split(/\s+/).includes(slot.value))) {
     return { status: "disagreement", candidate: null, pick, zoomed };
   }
   const box = words[0]?.bbox && {
