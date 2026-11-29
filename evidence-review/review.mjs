@@ -687,6 +687,9 @@ async function readPrivateLayout() {
     const response = await inference.readLayout(prompt, layout.slots.map(slot => slot.id));
     const decision = resolveLayoutSlot(response.text, layout, evidence);
     let [message, outcome] = layoutMessages[decision.status];
+    if (decision.status === "review" && decision.semantic) {
+      message = `${message} The label ("${decision.label}") is not one ClaimGuard knows: the model read it as the payer's approval. Check the label on the scan.`;
+    }
     if (decision.status === "lookalike") {
       const which = decision.lookalikes.map(item => `character ${item.position} reads as ${item.read} but is shaped like the letter ${item.looksLike}`).join("; ");
       message = `Held: ${which}. Check the original before manual entry.`;
