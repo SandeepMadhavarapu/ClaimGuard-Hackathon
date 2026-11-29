@@ -37,9 +37,13 @@ async () => {
     const labeled = L.labeledValues ? L.labeledValues(layout) : [];
     const faithfulSlot = labeled.length === 1 ? layout.slots.find(s => s.value === labeled[0]).id : 'NONE';
     const faithful = L.resolveLayoutSlot(JSON.stringify({ slot: faithfulSlot }), layout, ev);
+    // A smarter rule, with no model: if no known payer label, take the only value whose label has an approval word.
+    const approval = L.approvalWordValues ? L.approvalWordValues(layout) : [];
+    const ruleSlot = labeled.length === 1 ? faithfulSlot : (!labeled.length && approval.length === 1) ? layout.slots.find(s => s.value === approval[0]).id : 'NONE';
+    const wordRule = L.resolveLayoutSlot(JSON.stringify({ slot: ruleSlot }), layout, ev);
     return { ...item, ocrReferences: ev.references, ocrShown, valueRead: Boolean(right), gateOk: gate.ok, gateBytes: gate.bytes,
              bestShown: best.candidate?.reference ?? null, bestStatus: best.status, sweep,
-             faithfulShown: faithful.candidate?.reference ?? null };
+             faithfulShown: faithful.candidate?.reference ?? null, wordRuleShown: wordRule.candidate?.reference ?? null };
   };
   const out = { documents: [], variants: [] };
   for (const d of documents) out.documents.push(await run(d));
@@ -89,6 +93,8 @@ async def main():
         "ocr_rule": {"documents": tally(docs, "ocrShown"), "variants": tally(var, "ocrShown")},
         "private_layout_best_case": {"documents": tally(docs, "bestShown"), "variants": tally(var, "bestShown")},
         "private_layout_label_faithful_model": {"documents": tally(docs, "faithfulShown"), "variants": tally(var, "faithfulShown")},
+        "label_rule_no_model": {"documents": tally(docs, "faithfulShown"), "variants": tally(var, "faithfulShown")},
+        "approval_word_rule_no_model": {"documents": tally(docs, "wordRuleShown"), "variants": tally(var, "wordRuleShown")},
         "private_layout_any_model": {
             "documents_with_a_wrong_value_possible": sum(r["sweep"]["wrongShown"] > 0 for r in docs),
             "documents_list": [r["file"] for r in docs if r["sweep"]["wrongShown"] > 0],
