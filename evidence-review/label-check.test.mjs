@@ -49,3 +49,15 @@ test("the sweep counts every answer the label check could give", () => {
   assert.equal(parseLabelAnswer("b"), "B");
   assert.equal(parseLabelAnswer("maybe"), null);
 });
+
+test("a label with a word the vocabulary dropped is never asked about or shown", () => {
+  const layout = page([["Bed", "booking", "confirmation", "no.:", "BB-48213"]]);
+  assert.deepEqual(labelQuestions(layout, ocr), []);
+  assert.equal(resolveLayoutSlot('{"slot":"ID-1"}', layout, ocr, { "bed confirmation no": "A" }).candidate, null);
+});
+
+test("a single 'original' or 'revised' approval label holds the page: its partner may not have been read", () => {
+  const layout = page([["Original", "insurer", "clearance", "no.:", "DEMO-PA-240817"], ["Invoice", "no.:", "INV-55120"]]);
+  assert.deepEqual(labelQuestions(layout, ocr), []);
+  assert.equal(resolveLayoutSlot('{"slot":"ID-1"}', layout, ocr, { "original insurer clearance no": "A" }).status, "conflict");
+});

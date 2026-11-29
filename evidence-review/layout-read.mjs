@@ -125,6 +125,7 @@ export function buildLayout(rawLines) {
     const out = [];
     const labelWords = [];
     let segment = [];
+    let gaps = [];
     // A payer label that ended the previous line, for a value that starts this one.
     let carried = pendingLabel;
     pendingLabel = "";
@@ -167,6 +168,10 @@ export function buildLayout(rawLines) {
         const label = lastLabel(segment) || carried;
         carried = "";
         slot.segments.push(label);
+        // Was a word dropped inside this label? (Between the label's first word and the value.)
+        const start = segment.lastIndexOf("::", segment.at(-1) === "::" ? segment.length - 2 : segment.length - 1) + 1;
+        (slot.gaps ??= []).push(gaps.some(at => at > start && at <= segment.length));
+        gaps = [];
         lastSlotAuth = isAuthLabel(label);
         chunkAfterAuthValue = false;
         segment = [];
@@ -193,6 +198,8 @@ export function buildLayout(rawLines) {
         // A broken identifier right after a payer label means the reference can't be read whole.
         // A carried label only reaches a value that starts its line (allowing a speck of OCR noise).
         if (core.length > 2) carried = "";
+        // A word the vocabulary dropped inside a label: that label can't be judged by what it means.
+        if (segment.length && core.length > 2) gaps.push(segment.length);
         const authLabel = isAuthLabel(lastLabel(segment) || carried);
         // An identifier OCR garbled with punctuation ("STXRSECN)3", "ANG29X|BX2") after a payer label.
         const letters = core.replace(/[^A-Za-z0-9]/g, "");
@@ -243,9 +250,11 @@ function approvalWordLabeled(slot) {
   if (NOT_A_PAYER_REFERENCE.test(slot.value)) return false;
   return (slot.segments ?? []).some(labels => APPROVAL_WORD.test(labels) && !AUTH_LABEL.test(labels) && !OTHER_LABEL.test(labels));
 }
+// An unfamiliar label with a word the vocabulary dropped ("bed … confirmation no"): never judged by meaning.
+const incompleteLabel = slot => (slot.segments ?? []).some((labels, index) => APPROVAL_WORD.test(labels) && slot.gaps?.[index]);
 const slotLabel = slot => (slot.segments ?? []).find(labels => APPROVAL_WORD.test(labels)) ?? "";
 export function approvalWordValues(layoutResult) {
-  return layoutResult.slots.filter(approvalWordLabeled).map(slot => slot.value);
+  return layoutResult.slots.filter(slot => approvalWordLabeled(slot) && !incompleteLabel(slot)).map(slot => slot.value);
 }
 
 // The label check: one question per unfamiliar label, holding only the label's form words (never an
@@ -271,7 +280,9 @@ export function parseLabelAnswer(output) {
 // Unfamiliar labels to ask about: only on a page with no known payer label and no OCR reference.
 export function labelQuestions(layoutResult, ocrEvidence = { references: 0 }) {
   if (layoutResult.slots.some(slot => authorizationLabeled(layoutResult, slot)) || ocrEvidence.references > 0) return [];
-  return [...new Set(layoutResult.slots.filter(approvalWordLabeled).map(slotLabel))];
+  const candidates = layoutResult.slots.filter(slot => approvalWordLabeled(slot) && !incompleteLabel(slot));
+  if (candidates.some(slot => CHANGE_WORD.test(slotLabel(slot)))) return [];
+  return [...new Set(candidates.map(slotLabel))];
 }
 
 // Distinct values whose own label says payer authorization. Used to detect conflicts on any route.
@@ -303,11 +314,12 @@ export function resolveLayoutSlot(output, layoutResult, ocrEvidence = { referenc
   // is the only way to a reference. The guard can't pick here, only refuse.
   let semantic = false;
   if (!labeled.length && !(ocrEvidence.references > 0)) {
-    const candidates = layoutResult.slots.filter(approvalWordLabeled);
+    // A label with a dropped word can't be judged, so its value is never a candidate.
+    const candidates = layoutResult.slots.filter(slot => approvalWordLabeled(slot) && !incompleteLabel(slot));
     if (!candidates.length) return { status: "empty", candidate: null, pick };
-    // An original and an amended approval, or the same label twice: two references, hold.
+    // An original or revised approval (its partner may not have been read), or the same label twice: hold.
     const labels = candidates.map(slotLabel);
-    if (candidates.length > 1 && (labels.some(label => CHANGE_WORD.test(label)) || new Set(labels).size < labels.length)) {
+    if (labels.some(label => CHANGE_WORD.test(label)) || new Set(labels).size < labels.length) {
       return { status: "conflict", candidate: null, pick };
     }
     if (ocrEvidence.alternate) {
