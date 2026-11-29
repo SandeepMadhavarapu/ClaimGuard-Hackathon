@@ -348,6 +348,8 @@ export async function runLayoutBenchmark({
             if (!["ON_DEVICE", "IN_CLOUD"].includes(answer.source)) throw new Error("Unverified inference source");
             answers.push(normalizeLabelAnswer ? normalizeLabelAnswer(kind, parseLabelAnswer(answer.text)) : parseLabelAnswer(answer.text));
             labelChecks.push({ label, kind, answer: answers.at(-1), source: answer.source, ms: Number.isFinite(answer.duration) ? Math.round(answer.duration) : null });
+            // One answer that isn't A already decides B: stop asking about this label.
+            if (answers.at(-1) !== "A") break;
           }
           verdicts[label] = labelVerdict ? labelVerdict(answers) : answers[0];
         }

@@ -700,6 +700,7 @@ async function readPrivateLayout() {
         answers.push(normalizeLabelAnswer(kind, parseLabelAnswer(answer.text)));
         labelChecks.push({ label, kind, answer: answers.at(-1), route: answer.source, ms: answer.duration, requestBytes: check.bytes,
           requestSha256: await sha256Hex(question), identifiersInRequest: check.identifiers });
+        if (answers.at(-1) !== "A") break;
       }
       verdicts ??= {};
       verdicts[label] = labelVerdict(answers);
