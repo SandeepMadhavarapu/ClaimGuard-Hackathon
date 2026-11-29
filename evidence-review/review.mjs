@@ -1128,9 +1128,9 @@ async function runLayout(fixtures, readSample, label) {
 }
 
 el("evaluate-heldout").addEventListener("click", async () => {
-  // ?heldout=c, d or e selects the later synthetic sets; set B is the default.
+  // ?heldout=c, d, e, f or g selects the later synthetic sets; set B is the default.
   const requested = new URLSearchParams(location.search).get("heldout");
-  const set = ["c", "d", "e"].includes(requested) ? requested : "b";
+  const set = ["c", "d", "e", "f", "g"].includes(requested) ? requested : "b";
   const response = await fetch(`./heldout/cases-${set}.json`);
   if (!response.ok) { el("eval-layout-status").textContent = "The held-out set could not be loaded."; return; }
   const { documents, variants = [] } = await response.json();
