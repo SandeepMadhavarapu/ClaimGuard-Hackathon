@@ -107,6 +107,15 @@
     </tbody></table>
     <p><code>c21</code> (the wrapped reference set C first missed) is now held: Gemma 4 picked a slot and the guard held the page as a conflict. <code>d354-skew</code>, the skewed table the replay also missed, was wrongly offered live as well, the one miss in 304 must-hold pages; its clean, blurred and low-resolution copies were held. Reports: <code>evaluation/heldout/results-D-chrome-gemma4-0cd939e.json</code> (all 720 rows) and <code>results-C-chrome-gemma4-0cd939e.json</code>.</p>
 
+    <h2>What the model adds</h2>
+    <p>On forms with a known payer label, a rule with no model does as well as Gemma 4 (set D: 285 vs 277 of 350, the same 7 wrong values, 0 wrongly offered), because the guard only accepts the labeled value. The model's job is labels the rule can't read: "Insurer clearance no.", "Payment guarantee no.", "Nambari ya kibali", next to look-alikes such as "Consent form no." or "Order confirmation no.". On a page with no known label, each unfamiliar label gets two identifier-free questions, <em>what is this number?</em> and <em>who issued it?</em>, and a value is shown only if exactly one label gets A from both.</p>
+    <table><thead><tr><th>Blind set H (run once)</th><th>Correct</th><th>Must-hold wrongly offered</th></tr></thead><tbody>
+      <tr><td>Label rule, no model</td><td>26 / 170</td><td>0 / 130</td></tr>
+      <tr><td>Approval-word rule, no model</td><td>90 / 170</td><td><strong>60 / 130</strong></td></tr>
+      <tr><td><strong>Gemma 4 on the device + two label questions</strong></td><td><strong>129 / 170</strong></td><td><strong>2 / 130</strong></td></tr>
+      <tr><td>Perfect model, same guard</td><td>156 / 170</td><td>0 / 130</td></tr>
+    </tbody></table>
+    <p>How we got there, on sets F and G: picking the slot directly, Gemma 4 offered 39 of 130 look-alike pages; one label question brought it to 2; on blind set G's first run it offered 9 of 154, mostly "prescription endorsement code", which the second question (<em>who issued it?</em>) rejects. On set B, on-device and cloud-only gave identical results (41 / 56, 24 / 24 held). Real public forms: on FUNSD's 199 scanned forms nothing was shown under any of 1,251 possible answers, and none of 1,860 number-bearing values reached a prompt. Web only; the iPhone app holds pages without a known payer label.</p>
     <h2>Replay the real-model run, document by document</h2>
     <p class="fine">Every row of the recorded set B run (real Gemini, deployed build <code>28b575a</code>). Click a document to open the exact scan that was read.</p>
     <div class="replay-filters" role="group" aria-label="Filter rows">

@@ -45,6 +45,7 @@ The supporting documents are scanned referral letters and cover sheets that cont
 |---|---|---|
 | Read a patient scan (image) | `ONLY_ON_DEVICE` | The image and its text never fall back to the cloud. |
 | Read a patient scan (private layout) | `PREFER_ON_DEVICE` | Only form words and slot names are sent, so a cloud fallback can't expose values. Both routes are schema-constrained to `{slot}`. Verified on the live site: 12 cloud requests, 0 containing an identifier value. |
+| Judge an unfamiliar label ("Insurer clearance no.") | `PREFER_ON_DEVICE` | Two questions per label, holding only its form words. On the blind set all 662 were answered on the device. |
 | Explain the policy rule | `PREFER_ON_DEVICE` (default) | The text is public, so the cloud is a safe fallback. Clerks on machines without Nano still get an answer. |
 | Explain the policy rule | `ONLY_IN_CLOUD` (option) | Forces the cloud path for comparison. |
 | Suggest the next step | `PREFER_ON_DEVICE` | The input is one of four fixed outcome codes plus a public checklist, so a cloud fallback cannot expose patient data. |
@@ -151,6 +152,47 @@ The check held 33 look-alikes live. Report: [`results-D-chrome-gemma4-6e5d093.js
 
 **Signed receipts:** the proof run and the run log now download as signed receipts: a SHA-256 hash chain over every step, an Ed25519 signature from a non-extractable key that stays in the browser, and a record of every model request labeled by what happened (processed on this device, sent to the cloud, or blocked before sending), with its size, SHA-256 and identifier count, plus what stayed on the device. [`verify.html`](https://claimguard-hackathon.vercel.app/verify.html) checks a receipt in the browser; change one character and it fails. Findings also export as CSV.
 
+## What the model adds, and where it doesn't
+
+We measured this directly, the way a judge would ask it: what does ClaimGuard get with no model at all?
+
+**On forms with a known payer label, the model adds nothing, by design.** The guard only accepts a pick that sits next to a known payer label (preauthorization, authorization, approval, PA, idhini), so a rule that takes that value scores the same as the model. On set D's 600 documents:
+
+| Set D, 350 readable / 250 must-hold | Correct | Wrong value shown | Must-hold wrongly offered |
+|---|---|---|---|
+| OCR rule alone (no model, no layout) | 40 | 5 | 2 |
+| Label rule + guard (no model) | 285 | 7 | 0 |
+| Live Gemma 4 + guard (6e5d093) | 277 | 7 (the same 7) | 0 |
+
+**The model's job is the forms the label rule can't read.** Real forms also say "Insurer clearance no.", "Letter of undertaking", "Payment guarantee no." or "Nambari ya kibali", and they carry look-alikes: "Consent form no.", "Confirmation SMS code", "Prescription endorsement code". On those pages the label rule finds nothing, and a rule that takes any value whose label has an approval word offers the look-alikes. Only reading what a label means separates them.
+
+So for a page with no known payer label, ClaimGuard asks the model about each unfamiliar label on its own, with two questions: *what is that number?* and *who issued it?* Each question holds only the label's form words, never an identifier, and passes the same leak gate. A value is shown only if exactly one label gets A from both questions, and the clerk sees which label the model read. A label with a word the vocabulary dropped, or one saying original/revised, is never judged this way; the page is held.
+
+Three new sets test this. F was used to build the design. G was blind for its first run, and two guard fixes and the second question came from that run. H was generated after the final design was committed and run once.
+
+| Unfamiliar labels | Correct (of readable) | Must-hold wrongly offered |
+|---|---|---|
+| F · label rule, no model | 26 / 170 | 0 / 130 |
+| F · approval-word rule, no model | 88 / 170 | **71 / 130** |
+| F · Gemma 4 picks the slot (first design) | 126 / 170 | 39 / 130 |
+| F · Gemma 4 + one label question | 111 / 170 | 2 / 130 |
+| F · cloud model picks the slot | 136 / 170 | 2 / 130 |
+| G · Gemma 4 + one label question, **blind first run** | 117 / 206 | 9 / 154 |
+| G · after the two fixes (not blind) | 119 / 206 | 10 / 154, every one "prescription endorsement code" |
+| **H · Gemma 4 + two label questions, blind, run once** | **129 / 170** | **2 / 130** |
+| H · same run, 60 degraded copies | 5 / 30 | 0 / 30 |
+| H · label rule, no model | 26 / 170 | 0 / 130 |
+| H · approval-word rule, no model | 90 / 170 | **60 / 130** |
+| H · a perfect model, same guard | 156 / 170 | 0 / 130 |
+
+On the blind set the model finds 129 references the label rule can't (26), while the best rule a judge might write instead offers 60 of 130 pages that must be held. The model's two misses were both "Order confirmation no.", which it said was the payer's approval on both questions. Every shown value still waits for the clerk, and on these pages the clerk is told which label the model read. All 662 label questions on set H were answered on the device. Reports: `evaluation/heldout/results-{F,G,H}-*.json`; the no-model rules are in `results-H-c3792a4.json`.
+
+**On-device vs cloud.** The same layout prompt was sent to the cloud only (`?route=cloud`). It is safe to send because it holds no identifier values. On set B the two routes gave identical results: 41 / 56 correct, 1 wrong, 24 / 24 held, on-device at 1.5 s per read ([device](evaluation/heldout/results-B-chrome-gemma4-c3792a4.json), [cloud](evaluation/heldout/results-B-cloud-be3f3bd.json)). On unfamiliar labels the cloud model picks far better than the on-device model (set F: 2 vs 39 must-hold wrongly offered, 0.7 s vs 2.4 s); the two-question check brings the device to the same 2 while keeping every request on the laptop. A cloud run of set G stopped at the free tier's daily request limit, so it is not reported.
+
+**Real public forms, not written by us.** [FUNSD](https://guillaumejaume.github.io/FUNSD/) is 199 real scanned business forms. None holds an SHA payer reference, so the right answer is to show nothing. Across all 199, under every possible model answer (1,251 picks tried), nothing was shown. 1,860 different values containing numbers were read by OCR, and none reached a model prompt. 23 of the forms carry an "approved" or "authorization" label. FUNSD's images are not redistributed here; [`evaluation/public/run_funsd.sh`](evaluation/public/run_funsd.sh) downloads them and reruns both checks ([`funsd-leak.json`](evaluation/public/funsd-leak.json), [`results-FUNSD-0490b06.json`](evaluation/heldout/results-FUNSD-0490b06.json)).
+
+The unfamiliar-label path is Web only; the iPhone app holds any page without a known payer label.
+
 ## Measured results (Web)
 
 Live site, Nov 27–28, 2026, same 12 synthetic scans (6 with a payer reference, 6 that require abstention):
@@ -172,7 +214,7 @@ Reading the whole image with Nano varies by machine and model build; the private
 node --experimental-vm-modules --test "evidence-review/*.test.mjs" "tools/*.test.mjs"
 ```
 
-94 Web tests (plus 23 iOS tests) cover evidence parsing and abstention, the private layout redaction (including a randomized check that no identifier value or out-of-vocabulary word can reach a prompt), the benchmark scorer, scan tools, the privacy meter, and inference routing against a simulated Firebase SDK, plus a stress suite built from public formats in the SHA claims guide (preauth and provider tokens, CR, SHA, FID, PUID and intervention codes, claim UUIDs), Kenyan ID, phone and KRA PIN shapes, prompt injection, Kiswahili labels, OCR splits, line wraps and Unicode dashes: under every possible model answer, no wrong value is shown and no identifier reaches a prompt. The routing tests check that private canaries only reach on-device calls and that only the public prompt reaches cloud or hybrid calls.
+104 Web tests (plus 23 iOS tests) cover the unfamiliar-label check (two identifier-free questions, dropped-word and original/revised holds), the glyph-shape look-alike check, evidence parsing and abstention, the private layout redaction (including a randomized check that no identifier value or out-of-vocabulary word can reach a prompt), the benchmark scorer, scan tools, the privacy meter, and inference routing against a simulated Firebase SDK, plus a stress suite built from public formats in the SHA claims guide (preauth and provider tokens, CR, SHA, FID, PUID and intervention codes, claim UUIDs), Kenyan ID, phone and KRA PIN shapes, prompt injection, Kiswahili labels, OCR splits, line wraps and Unicode dashes: under every possible model answer, no wrong value is shown and no identifier reaches a prompt. The routing tests check that private canaries only reach on-device calls and that only the public prompt reaches cloud or hybrid calls.
 
 ## Built with
 
