@@ -6,7 +6,9 @@
 
 Entry for [#BuildHybridAI 2026](https://firebasehybridaihackathon.devpost.com/). Platforms: **Web (Chrome) with Gemini Nano** and **iOS (iPhone) with Apple Foundation Models**, both through Firebase AI Logic.
 
-**Live demo:** https://claimguard-hackathon.vercel.app/?judge=1 (desktop Chrome) · **Measured results, including misses:** https://claimguard-hackathon.vercel.app/evaluation.html
+**Demo video (2:23):** https://youtu.be/xeK5fRvlBDI · **Live demo:** https://claimguard-hackathon.vercel.app/?judge=1 (desktop Chrome) · **Measured results, including misses:** https://claimguard-hackathon.vercel.app/evaluation.html
+
+**Which on-device model?** ClaimGuard calls Chrome's built-in model through Firebase AI Logic and doesn't hard-code one. On a standard Chrome that is **Gemini Nano**, which is what judges will get; measured on blind set B with `nano_v3_gpu_high_tier_model` (Chrome 158): 20/32 extracted, 18/18 must-hold pages held, 0 wrongly offered, all 50 reads on-device. The video and the larger benchmarks ran on **Gemma 4**, Chrome's experimental built-in model (enabled via `chrome://flags`), through the same Firebase AI Logic calls.
 
 ## Judge quickstart (90 seconds, any desktop Chrome, no flags)
 
@@ -15,7 +17,7 @@ Entry for [#BuildHybridAI 2026](https://firebasehybridaihackathon.devpost.com/).
 | 0–60 s | Open the [live demo](https://claimguard-hackathon.vercel.app/?judge=1) and click **Run the 60-second proof** | One pass through a clean scan and a conflict: the SDK-reported route, the exact request's size and SHA-256 with 0 identifiers, Gemini's pick, the guard's decision, your own confirmation, the claim verdict (Ready, then Hold), and a downloadable receipt. |
 | *Or step by step:* | | |
 | 0–15 s | Open the [live demo](https://claimguard-hackathon.vercel.app/?judge=1), keep **Specialist referral** selected, click **Read with Gemini · private layout** | The status shows where Firebase AI Logic ran (on-device or cloud) and which slot Gemini picked. The reference is highlighted on the scan. |
-| 15–30 s | Open **View the exact private-layout request** | The leak gate line (`0 identifiers in N outbound bytes · SHA-256 …`) and the exact text sent: form words and slots like `[ID-2]`, never the values. |
+| 15–30 s | Open **View the exact private-layout request** | The leak gate line (`0 identifiers in the N-byte model input · SHA-256 … · inference ran on this device`, or the cloud route if Nano isn't ready) and the exact text sent: form words and slots like `[ID-2]`, never the values. |
 | 30–45 s | Click **Conflicting references**, then read it the same way | The finding stays open and the claim pre-check says **Hold: conflicting payer references on the scan**. **Next step** shows only an approved action and the app's reason; no generated text is shown on a held claim, so **Suggest next step** is disabled by design. |
 | 45–60 s | Go back to **Specialist referral**, read it, tick the box and click **Record reference**. The claim turns **Ready to submit** and **Suggest next step** unlocks; pick Kiswahili and click it | Generated guidance only appears for a ready claim. Kiswahili runs in the cloud by design (Chrome's built-in model can't write it); English is on-device first. |
 | 60–90 s | Open **Benchmark** and click **Run held-out set B** (or open [measured results](https://claimguard-hackathon.vercel.app/evaluation.html)) | 50 documents never seen during development: readable versus held, and anything wrongly offered as ready, with the stage where each miss happened. |

@@ -675,12 +675,12 @@ async function readPrivateLayout() {
     const hash = await sha256Hex(prompt);
     Object.assign(step, { requestBytes: gate.bytes, requestSha256: hash, identifiersInRequest: gate.identifiers, slots: layout.slots.length });
     el("layout-receipt").textContent = gate.ok
-      ? `Leak gate passed: 0 identifiers in ${gate.bytes} outbound bytes · SHA-256 ${hash.slice(0, 16)}…`
-      : `Leak gate blocked the call: ${gate.identifiers} identifier(s) found in the outbound text.`;
+      ? `Leak gate passed: 0 identifiers in the ${gate.bytes}-byte model input · SHA-256 ${hash.slice(0, 16)}…`
+      : `Leak gate blocked the call: ${gate.identifiers} identifier(s) found in the model input.`;
     el("layout-receipt").dataset.ok = String(gate.ok);
     if (!gate.ok) {
       recordTrace("Read private layout", "UNCONFIRMED", "Blocked by leak gate");
-      localStatus.textContent = "The leak gate found an identifier in the outbound text, so nothing was sent. Use local OCR or enter the reference manually.";
+      localStatus.textContent = "The leak gate found an identifier in the model input, so nothing was sent. Use local OCR or enter the reference manually.";
       setOutcome("NEEDS_REVIEW");
       return { ...step, blocked: "leak gate" };
     }
@@ -716,6 +716,7 @@ async function readPrivateLayout() {
       message = `Held: ${which}. Check the original before manual entry.`;
     }
     const route = response.source === "ON_DEVICE" ? "Chrome built-in model on this device" : "Cloud fallback · values stayed on this device";
+    if (gate.ok) el("layout-receipt").textContent += response.source === "ON_DEVICE" ? " · inference ran on this device, nothing uploaded" : " · sent to Gemini in the cloud (slots only, no values)";
     localStatus.textContent = `${sourceAndTime(response)} · ${route} · Picked ${decision.pick ?? "nothing usable"} · ${message}`;
     recordTrace("Read private layout", response.source, outcome, response.duration);
     present(decision.candidate, "Confirmed after private layout read", `Gemini slot ${decision.pick} + local OCR`, decision.box);
