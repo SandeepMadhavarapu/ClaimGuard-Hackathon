@@ -10,6 +10,17 @@ Entry for [#BuildHybridAI 2026](https://firebasehybridaihackathon.devpost.com/).
 
 **Which on-device model?** ClaimGuard calls Chrome's built-in model through Firebase AI Logic and doesn't hard-code one. On a standard Chrome that is **Gemini Nano**, which is what judges will get; measured on blind set B with `nano_v3_gpu_high_tier_model` (Chrome 158): 20/32 extracted, 18/18 must-hold pages held, 0 wrongly offered, all 50 reads on-device. The video and the larger benchmarks ran on **Gemma 4**, Chrome's experimental built-in model (enabled via `chrome://flags`), through the same Firebase AI Logic calls.
 
+## System overview
+
+[Watch the demo ↗](https://youtu.be/xeK5fRvlBDI) · [More projects](https://github.com/SandeepMadhavarapu)
+
+```mermaid
+flowchart LR
+  A["Local OCR"] --> B["Masked layout"] --> C["Validate or defer"]
+```
+
+On 50 held-out test pages, Gemini Nano read 20 of 32 readable references correctly, deferred seven and misread five. It deferred all 18 cases that required review. Similar characters like O and 0 remain a challenge.
+
 ## Judge quickstart (90 seconds, any desktop Chrome, no flags)
 
 | Time | Do this | What to look for |
