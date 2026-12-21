@@ -1,3 +1,7 @@
+![ClaimGuard project overview](docs/project-banner.svg)
+
+[Evaluation](https://claimguard-hackathon.vercel.app/evaluation.html) · [Engineering guide](ENGINEERING.md) · [Contribute](CONTRIBUTING.md) · [Security](SECURITY.md)
+
 # ClaimGuard Evidence Review
 
 [![Web tests](https://github.com/SandeepMadhavarapu/ClaimGuard-Hackathon/actions/workflows/web-tests.yml/badge.svg)](https://github.com/SandeepMadhavarapu/ClaimGuard-Hackathon/actions/workflows/web-tests.yml) [![iOS build and tests](https://github.com/SandeepMadhavarapu/ClaimGuard-Hackathon/actions/workflows/claimguard-ios.yml/badge.svg)](https://github.com/SandeepMadhavarapu/ClaimGuard-Hackathon/actions/workflows/claimguard-ios.yml)
