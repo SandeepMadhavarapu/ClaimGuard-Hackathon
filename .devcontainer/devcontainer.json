@@ -1,0 +1,12 @@
+{
+  "name": "ClaimGuard-Hackathon · Reproduction",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
+  "postCreateCommand": "node --version",
+  "customizations": {
+    "codespaces": {
+      "openFiles": [
+        "ENGINEERING.md"
+      ]
+    }
+  }
+}
