@@ -1,4 +1,17 @@
-![ClaimGuard project overview](docs/project-banner.svg)
+![ClaimGuard system flow](https://raw.githubusercontent.com/SandeepMadhavarapu/SandeepMadhavarapu/main/field/system1.gif)
+
+<details>
+<summary>Engineering X-ray · Architecture, trade-offs and tests</summary>
+
+A clerk needs the right reference even when several numbers look alike. I built a review flow that reads locally and validates a proposed slot before showing a value.
+
+**Design decision** — A confident extraction can still point at the wrong number. Masking keeps identifiers local, while the validation step can send an uncertain document back to a reviewer.
+
+**Evidence** — In synthetic set B, Nano gave five wrong answers among 32 readable references. A separate 300-document evaluation recorded 109 correct suggestions out of 170 targets and zero wrong suggestions. Different sets cannot establish an improvement. [Held-out evaluations](evaluation/heldout)
+
+**Try it** — Compare wrong suggestions, correct suggestions and deferrals separately. Check the mandatory holds before interpreting accuracy. [Setup and test commands](ENGINEERING.md#reproduce-a-check) · [Static system diagram](docs/project-banner.svg)
+
+</details>
 
 [Evaluation](https://claimguard-hackathon.vercel.app/evaluation.html) · [Engineering guide](ENGINEERING.md) · [Contribute](CONTRIBUTING.md) · [Security](SECURITY.md)
 
