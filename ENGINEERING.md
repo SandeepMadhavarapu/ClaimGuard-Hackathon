@@ -19,11 +19,16 @@ On synthetic set B, on-device Gemini Nano read 20 of 32 readable references corr
 
 ## Reproduce a check
 
-Start in the repository root after completing the README setup. Use a recent Node.js version that supports test globs.
+[Configure a Codespace](https://codespaces.new/SandeepMadhavarapu/ClaimGuard-Hackathon) · [Clean runner logs](https://github.com/SandeepMadhavarapu/SandeepMadhavarapu/actions/workflows/reproduce.yml)
+
+From the repository root, use Node 22 and a Bash shell. Codespaces runs the installation line during setup. Check your account quota before starting a workspace.
 
 ```sh
+node --version
 node --experimental-vm-modules --test "evidence-review/*.test.mjs" "tools/*.test.mjs"
 ```
+
+Tests run without patient data. A device benchmark requires a compatible browser and model.
 
 Use synthetic scans only. Include look-alike characters, conflicting references and cases requiring human review. Report wrong offers separately from deferrals.
 
