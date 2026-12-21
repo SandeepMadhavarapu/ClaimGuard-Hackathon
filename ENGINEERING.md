@@ -11,6 +11,8 @@ flowchart LR
  A["Local OCR"] --> B["Masked layout"] --> C["Validate or defer"]
 ```
 
+ClaimGuard masks identifiers so optional cloud inference can choose a slot without seeing the original values. Local code checks the selection and can defer a case for human review.
+
 ## Evidence and scope
 
 On synthetic set B, on-device Gemini Nano read 20 of 32 readable references correctly, misread five and deferred seven. All 18 mandatory review cases were held. This is a project snapshot. Use the repository’s Actions history for recent automated checks.
