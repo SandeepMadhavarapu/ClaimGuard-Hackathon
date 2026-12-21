@@ -1,4 +1,6 @@
-![ClaimGuard system flow](https://raw.githubusercontent.com/SandeepMadhavarapu/SandeepMadhavarapu/main/field/system1.gif)
+[![Constrain the model to document slots · animated illustration](https://raw.githubusercontent.com/SandeepMadhavarapu/SandeepMadhavarapu/main/covers/2.gif)](engineering/decisions/01.md)
+
+[**Engineering challenge**](engineering/decisions/01.md) · [View data](engineering/results.csv) · [Inspect code](https://github.com/SandeepMadhavarapu/ClaimGuard-Hackathon/blob/ea9b55b602db237cd0ffd7cc2965da8d9cdee4d4/evidence-review/firebase-ai.mjs#L101-L124) · [Run checks](engineering/decisions/01.md#reproduce)
 
 [**Live demo**](https://claimguard-hackathon.vercel.app/evaluation.html) · [Inspect architecture](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/os/#engineer/1) · [Reproduce results](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/os/#engineer/1/run) · [Try an edge case](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/os/#play/1)
 
