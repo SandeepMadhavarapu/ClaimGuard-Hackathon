@@ -1,5 +1,7 @@
 ![ClaimGuard system flow](https://raw.githubusercontent.com/SandeepMadhavarapu/SandeepMadhavarapu/main/field/system1.gif)
 
+[**Live demo**](https://claimguard-hackathon.vercel.app/evaluation.html) · [Inspect architecture](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/os/#engineer/1) · [Reproduce results](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/os/#engineer/1/run) · [Try an edge case](https://sandeepmadhavarapu.github.io/SandeepMadhavarapu/os/#play/1)
+
 <details>
 <summary>Engineering X-ray · Architecture, trade-offs and tests</summary>
 
